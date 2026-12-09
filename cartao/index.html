@@ -13,7 +13,8 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--branco);background:#8d5a5a;-webkit-font-smoothing:antialiased}
-  body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('fundo.png') center/cover no-repeat}
+  body::before{content:'';position:fixed;inset:0;z-index:-3;background:url('fundo.png') center/cover no-repeat}
+  .fundo-video{position:fixed;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
   body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.45)}
   .pagina{max-width:448px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 24px}
   header.topo{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 8px 24px;text-align:center}
@@ -48,7 +49,7 @@
   .aviso.visivel{opacity:1;transform:translate(-50%,0)}
   @media print{
     body{background:#fff;color:#222}
-    body::before,body::after{display:none}
+    body::before,body::after,.fundo-video{display:none}
     .pagina{max-width:100%}
     .topo h1,.topo p{color:#222}
     .btn,.cartao{background:#fff !important;color:#222 !important;border:1px solid #d9c3c3}
@@ -62,6 +63,9 @@
 </style>
 </head>
 <body>
+<video class="fundo-video" autoplay muted loop playsinline preload="auto" poster="fundo.png" aria-hidden="true" tabindex="-1">
+  <source src="reel.mp4" type="video/mp4">
+</video>
 <div class="pagina">
 
   <header class="topo">
