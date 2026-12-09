@@ -2,109 +2,189 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Celebrate · Nova coleção · Simone Lit</title>
 <meta name="description" content="Nova coleção Celebrate da Simone Lit: 38 peças em 22 looks. Brilho para o dia, encanto para a noite. Atendimento pelo WhatsApp da loja.">
-<meta name="theme-color" content="#fcf7f6">
+<meta name="theme-color" content="#1a0f11">
 <meta property="og:title" content="Celebrate · Nova coleção · Simone Lit">
 <meta property="og:description" content="38 peças em 22 looks. Brilho para o dia, encanto para a noite.">
+<meta property="og:image" content="simonelit/capa-reel.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --bg: #fcf7f6;
-  --bg-alt: #f5e9e7;
-  --text: #2a1719;
-  --text-muted: #6e5659;
-  --text-subtle: #a3898c;
-  --accent: #c2516a;
-  --accent-ink: #ffffff;
-  --border: #ecdcd9;
-  --radius: 24px;
-  --gutter: clamp(20px, 5vw, 40px);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-weight: 400;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-img { display: block; max-width: 100%; height: auto; }
-p, h1, h2, h3 { margin: 0; }
-a { color: inherit; }
+  :root {
+    --font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --bg: #fcf7f6;
+    --bg-alt: #f5e9e7;
+    --text: #2a1719;
+    --text-muted: #6e5659;
+    --text-subtle: #a3898c;
+    --accent: #c2516a;
+    --accent-ink: #ffffff;
+    --border: #ecdcd9;
+    --radius: 24px;
+    --gutter: clamp(20px, 5vw, 40px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  p, h1, h2, h3 { margin: 0; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 var(--gutter); }
 
-.wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px var(--gutter);
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .topbar-name { font-size: .78rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+  .topbar-link {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--text-subtle); text-decoration: none;
+    border-bottom: 1px solid transparent; padding-bottom: 2px;
+  }
+  .topbar-link:hover { color: var(--text-muted); border-bottom-color: var(--border); }
 
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px var(--gutter); max-width: 980px; margin: 0 auto;
-}
-.topbar-name { font-size: .78rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
-.topbar-link { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-subtle); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
-.topbar-link:hover { color: var(--text-muted); border-bottom-color: var(--border); }
+  /* abertura em vídeo */
+  .opening { background: #1a0f11; }
+  .stage {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 460px;
+    overflow: hidden;
+  }
+  .stage video,
+  .stage .poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .stage .poster { display: none; }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20,10,12,.46) 0%, rgba(20,10,12,.06) 26%, rgba(20,10,12,.10) 58%, rgba(20,10,12,.72) 100%);
+  }
+  .stage .topbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    color: #fff;
+  }
+  .stage .topbar-name { color: #fff; }
+  .stage .topbar-link { color: rgba(255,255,255,.74); }
+  .stage .topbar-link:hover { color: #fff; border-bottom-color: rgba(255,255,255,.45); }
+  .cue {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 2;
+    text-align: center;
+    color: rgba(255,255,255,.88);
+    font-size: .64rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+  }
+  .cue i {
+    display: block;
+    width: 1px; height: 28px;
+    margin: 12px auto 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+  }
 
-.hero { padding: clamp(24px, 5vw, 56px) 0 clamp(32px, 6vw, 64px); }
-.eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--text-subtle); }
-.title {
-  margin-top: 14px;
-  font-size: clamp(2.6rem, 11vw, 5rem);
-  font-weight: 300;
-  letter-spacing: -.02em;
-  line-height: .98;
-}
-.title span { display: block; font-size: .3em; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--text-subtle); margin-top: 16px; }
-.tagline {
-  margin-top: 22px; max-width: 46ch;
-  font-size: clamp(1rem, 2.6vw, 1.15rem); line-height: 1.6; color: var(--text-muted);
-}
-.actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-.button {
-  display: inline-block; padding: 15px 30px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-ink);
-  font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  text-decoration: none; border: 1px solid var(--accent);
-  transition: opacity .2s ease, transform .2s ease;
-}
-.button:hover { opacity: .88; transform: translateY(-1px); }
-.button.is-secondary { background: transparent; color: var(--text); border-color: var(--border); }
-.button.is-secondary:hover { border-color: var(--text-subtle); }
-.button:focus-visible, .topbar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hero { padding: clamp(28px, 5vw, 56px) 0 clamp(32px, 6vw, 64px); }
+  .eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--text-subtle); }
+  .title { margin-top: 14px; font-size: clamp(2.6rem, 11vw, 5rem); font-weight: 300; letter-spacing: -.02em; line-height: .98; }
+  .title span { display: block; font-size: .3em; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--text-subtle); margin-top: 16px; }
+  .tagline { margin-top: 22px; max-width: 46ch; font-size: clamp(1rem, 2.6vw, 1.15rem); line-height: 1.6; color: var(--text-muted); }
+  .actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .button {
+    display: inline-block; padding: 15px 30px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--accent);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .button:hover { opacity: .88; transform: translateY(-1px); }
+  .button.is-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .button.is-secondary:hover { border-color: var(--text-subtle); }
+  .button:focus-visible, .topbar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .strip { margin-top: clamp(32px, 6vw, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .strip img { width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: center 18%; border-radius: 14px; background: var(--bg-alt); }
 
-.strip { margin-top: clamp(32px, 6vw, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.strip img { width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: center 18%; border-radius: 14px; background: var(--bg-alt); }
+  .band { background: var(--bg-alt); padding: clamp(40px, 7vw, 72px) 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 26px; }
+  .facts span { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+  .headline { font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 400; letter-spacing: -.01em; line-height: 1.2; max-width: 26ch; }
+  .lede { margin-top: 16px; max-width: 52ch; font-size: 1rem; line-height: 1.65; color: var(--text-muted); }
 
-.band { background: var(--bg-alt); padding: clamp(40px, 7vw, 72px) 0; }
-.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 26px; }
-.facts span { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
-.headline { font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 400; letter-spacing: -.01em; line-height: 1.2; max-width: 26ch; }
-.lede { margin-top: 16px; max-width: 52ch; font-size: 1rem; line-height: 1.65; color: var(--text-muted); }
+  .foot { padding: 34px 0 46px; }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-subtle); }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--text-muted); }
 
-.foot { padding: 34px 0 46px; }
-.foot-inner { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-subtle); }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--text-muted); }
-
-@media (max-width: 520px) {
-  .strip { grid-template-columns: 1fr 1fr; }
-  .strip img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 4.2; }
-  .actions .button { flex: 1 1 100%; text-align: center; }
-}
+  /* desktop: vídeo vertical centralizado, como na abertura da SIMONELIT */
+  @media (min-width: 760px) {
+    .stage video,
+    .stage .poster {
+      left: 50%; right: auto;
+      width: min(56.25vh, 100vw);
+      transform: translateX(-50%);
+      box-shadow: 0 0 80px rgba(0,0,0,.5);
+    }
+    .stage .topbar,
+    .cue {
+      left: 50%; right: auto;
+      width: min(56.25vh, 100vw);
+      transform: translateX(-50%);
+    }
+  }
+  @media (max-width: 520px) {
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 4.2; }
+    .actions .button { flex: 1 1 100%; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage video { display: none; }
+    .stage .poster { display: block; }
+    .button { transition: none; }
+  }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <span class="topbar-name">Simone Lit</span>
-  <a class="topbar-link" href="simonelit/">Abertura</a>
-</div>
+<section class="opening">
+  <div class="stage">
+    <video id="reel" autoplay muted loop playsinline preload="auto" poster="simonelit/capa-reel.jpg" aria-hidden="true" tabindex="-1">
+      <source src="simonelit/reel-celebrate.mp4" type="video/mp4">
+    </video>
+    <img class="poster" src="simonelit/capa-reel.jpg" alt="" width="720" height="1280">
+    <div class="veil"></div>
+    <div class="topbar">
+      <span class="topbar-name">Simone Lit</span>
+      <a class="topbar-link" href="simonelit/">Abertura</a>
+    </div>
+    <p class="cue">Role para ver a coleção<i></i></p>
+  </div>
+</section>
 
 <main>
   <header class="hero">
@@ -147,5 +227,20 @@ a { color: inherit; }
   </div>
 </footer>
 
+<script>
+  (function () {
+    var v = document.getElementById('reel');
+    if (!v) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function play() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    if (!reduce.matches) play();
+    reduce.addEventListener('change', function (e) {
+      if (e.matches) { v.pause(); } else { play(); }
+    });
+  })();
+</script>
 </body>
 </html>
