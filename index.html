@@ -10,105 +10,58 @@
 <meta property="og:description" content="Aberturas, catálogos e vitrines feitos para lojas.">
 <meta property="og:type" content="website">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: #1a0f11;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    display: flex;
-    flex-direction: column;
-    padding: 56px 24px calc(40px + env(safe-area-inset-bottom));
-  }
-  p, h1 { margin: 0; }
-
-  .hub-head { width: 100%; max-width: 1040px; margin: 0 auto 40px; }
-  .hub-eyebrow {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: .34em; text-transform: uppercase;
-    color: rgba(255,255,255,.5);
-  }
-  .hub-title {
-    margin-top: 12px;
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    font-weight: 500; letter-spacing: .01em; line-height: 1.15;
-  }
-  .hub-sub {
-    margin-top: 12px;
-    max-width: 48ch;
-    font-size: .95rem; line-height: 1.5;
-    color: rgba(255,255,255,.6);
-  }
-
-  .hub-grid {
-    width: 100%; max-width: 1040px; margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 24px;
-  }
-
-  .card {
-    display: flex; flex-direction: column;
-    text-decoration: none; color: inherit;
-    border-radius: 18px; overflow: hidden;
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.10);
-    transition: transform .2s ease, border-color .2s ease, background .2s ease;
-  }
-  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); }
-  .card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-  .card-thumb { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #2a1719; }
-  .card-thumb img {
-    display: block; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 22%;
-    transition: transform .5s ease;
-  }
-  .card:hover .card-thumb img { transform: scale(1.03); }
-
-  .card-body { padding: 18px 18px 20px; }
-  .card-kicker {
-    font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-    color: rgba(255,255,255,.45);
-  }
-  .card-name {
-    margin-top: 6px;
-    font-size: 1.05rem; font-weight: 600;
-    letter-spacing: .12em; text-transform: uppercase;
-  }
-  .card-desc { margin-top: 8px; font-size: .85rem; line-height: 1.45; color: rgba(255,255,255,.62); }
-  .card-go { margin-top: 14px; font-size: .8rem; font-weight: 600; letter-spacing: .04em; }
-
-  .hub-foot {
-    width: 100%; max-width: 1040px; margin: 48px auto 0;
-    font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-    color: rgba(255,255,255,.35);
-  }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #1a0f11; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; padding: 56px 24px calc(40px + env(safe-area-inset-bottom)); }
+p, h1 { margin: 0; }
+.hub-head { width: 100%; max-width: 1040px; margin: 0 auto 40px; }
+.hub-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.hub-title { margin-top: 12px; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 500; letter-spacing: .01em; line-height: 1.15; }
+.hub-sub { margin-top: 12px; max-width: 48ch; font-size: .95rem; line-height: 1.5; color: rgba(255,255,255,.6); }
+.hub-grid { width: 100%; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); }
+.card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.card-thumb { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #2a1719; }
+.card-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform .5s ease; }
+.card:hover .card-thumb img { transform: scale(1.03); }
+.card-body { padding: 18px 18px 20px; }
+.card-kicker { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.card-name { margin-top: 6px; font-size: 1.05rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.card-desc { margin-top: 8px; font-size: .85rem; line-height: 1.45; color: rgba(255,255,255,.62); }
+.card-go { margin-top: 14px; font-size: .8rem; font-weight: 600; letter-spacing: .04em; }
+.hub-foot { width: 100%; max-width: 1040px; margin: 48px auto 0; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.35); }
 </style>
 </head>
 <body>
-  <header class="hub-head">
-    <p class="hub-eyebrow">Portfólio</p>
-    <h1 class="hub-title">Páginas de demonstração</h1>
-    <p class="hub-sub">Aberturas, catálogos e vitrines feitos para lojas. Cada página é uma peça de apresentação: sem preço e sem carrinho.</p>
-  </header>
-
-  <main class="hub-grid">
-    <a class="card" href="simonelit/">
-      <div class="card-thumb">
-        <img src="simonelit/capa-reel.jpg" alt="Abertura da cápsula Celebrate da Simonelit" width="720" height="1280">
-      </div>
-      <div class="card-body">
-        <p class="card-kicker">Abertura</p>
-        <p class="card-name">Simonelit</p>
-        <p class="card-desc">Cápsula Celebrate · vídeo de abertura com botão para o site da loja.</p>
-        <p class="card-go">Ver página →</p>
-      </div>
-    </a>
-  </main>
-
-  <footer class="hub-foot">Demonstração · página de portfólio</footer>
+<header class="hub-head">
+<p class="hub-eyebrow">Portfólio</p>
+<h1 class="hub-title">Páginas de demonstração</h1>
+<p class="hub-sub">Aberturas, catálogos e vitrines feitos para lojas. Cada página é uma peça de apresentação: sem preço e sem carrinho.</p>
+</header>
+<main class="hub-grid">
+<a class="card" href="simonelit/">
+<div class="card-thumb">
+<img src="simonelit/capa-reel.jpg" alt="Abertura da cápsula Celebrate da Simonelit" width="720" height="1280">
+</div>
+<div class="card-body">
+<p class="card-kicker">Abertura</p>
+<p class="card-name">Simonelit</p>
+<p class="card-desc">Cápsula Celebrate · vídeo de abertura com botão para o site da loja.</p>
+<p class="card-go">Ver página →</p>
+</div>
+</a>
+<a class="card" href="celebrate/">
+<div class="card-thumb">
+<img src="celebrate/img/p05_0.jpg" alt="Lojinha da cápsula Celebrate da Simonelit" width="720" height="1280">
+</div>
+<div class="card-body">
+<p class="card-kicker">Lojinha</p>
+<p class="card-name">Celebrate</p>
+<p class="card-desc">Cápsula Celebrate · 38 peças em 22 looks, com sacola e pedido pelo WhatsApp.</p>
+<p class="card-go">Ver página →</p>
+</div>
+</a>
+</main>
+<footer class="hub-foot">Demonstração · página de portfólio</footer>
 </body>
 </html>
