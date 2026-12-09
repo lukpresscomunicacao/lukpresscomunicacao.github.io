@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celebrate · Cápsula · Simone Lit</title>
+<meta name="description" content="Cápsula Celebrate da Simone Lit: 38 peças em 22 looks. Fotos do lookbook, tecidos e cores. Preço e tamanhos com a loja.">
+<meta property="og:title" content="Celebrate · Cápsula · Simone Lit">
+<meta property="og:description" content="38 peças em 22 looks. Fotos do lookbook, tecidos e cores.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcf7f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Jota Sites design system 1.0. Editorial report pages: centered sections, one takeaway headline each, big light numbers,
+   thick pill bars. Pick a palette with <body data-palette>; status colors (data-status) mean urgency; compose pages from the classes below. */
+
+/* Fraunces (SIL OFL 1.1, The Fraunces Project Authors): display face of the warm palettes */
+
+:root {
+	--font-display: var(--font);
+	--font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+	/* Jota Design System primitives (Figma "Jota Design System", Primitives). Pages never use them directly. */
+	--preto-50: #f5f5f5; --preto-100: #eef0f1; --preto-200: #d8dcdf; --preto-300: #aeb5ba; --preto-400: #7f8990;
+	--preto-500: #5a656d; --preto-600: #262e33; --preto-700: #1c2327; --preto-800: #14191c; --preto-900: #0e1417;
+	--creme-50: #fefefd; --creme-400: #f6f3e5; --creme-600: #d1cebc; --creme-700: #aaa799;
+	--vermelho-100: #ffe4e8; --vermelho-300: #ffa5b3; --vermelho-500: #ff4b66; --vermelho-600: #db4158; --vermelho-700: #b33547;
+	--ambar-100: #fff6da; --ambar-500: #ffc107; --ambar-800: #8a6804; --ambar-900: #614903;
+	--azul-100: #d9ebff; --azul-500: #007bfc; --azul-600: #006ad9;
+	--verde-100: #e2f0e4; --verde-300: #9ecda7; --verde-500: #3c9a4e; --verde-600: #348443;
+
+	/* Semantic, from the DS light mode: background/surface, /primary, /secondary, /inverted; content/primary, /secondary */
+	--bg: var(--preto-50);
+	--bg-alt: var(--preto-100);
+	--bg-dark: var(--preto-600);
+	--surface: var(--creme-50);
+	--border: color-mix(in srgb, var(--preto-600) 10%, transparent);
+	--rule: var(--preto-600);
+	--text: var(--preto-700);
+	--text-muted: var(--preto-500);
+	--text-subtle: var(--preto-400);
+
+	/* Neutral on purpose (graphite and creme, no brand yellow): the status colors are the only colors */
+	--accent: var(--creme-700);
+	--accent-ink: var(--preto-700);
+
+	--positive: var(--verde-600);
+	--negative: var(--vermelho-600);
+	--bar: var(--preto-200);
+	--bar-focus: var(--preto-600);
+	--bar-alt: var(--creme-700);
+
+	/* Status: the same four levels on cards, bands, rows and counts. The solid tone fills dots, pills and bars;
+	   -ink is its text on light backgrounds (DS content/negative, content/positive); -soft tints a card (DS background/*). */
+	--critical: var(--vermelho-500); --critical-ink: var(--vermelho-700); --critical-soft: var(--vermelho-100);
+	--warning: var(--ambar-500); --warning-ink: var(--ambar-800); --warning-soft: var(--ambar-100);
+	--info: var(--azul-500); --info-ink: var(--azul-600); --info-soft: var(--azul-100);
+	--ok: var(--verde-500); --ok-ink: var(--verde-600); --ok-soft: var(--verde-100);
+
+	/* DS space/* and radius/* (4 8 12 16 24 40 96; radius m 16, l 24) */
+	--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+	--space-6: 32px; --space-7: 40px; --space-8: 64px; --space-9: 96px;
+	--radius: 24px;
+	--width: 880px;
+	--gutter: clamp(24px, 5vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5;
+	font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+img, svg, canvas { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong { font-weight: 500; color: var(--text); }
+mark { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 22%, transparent) 60%); color: inherit; white-space: nowrap; }
+
+/* Top navigation */
+.topnav { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--gutter);
+	background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); font-size: 13px; }
+.topnav-title { font-weight: 500; white-space: nowrap; justify-self: start; min-width: 0; max-width: 100%; overflow: hidden; }
+.topnav-links { grid-column: 2; display: flex; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; }
+.topnav-cta { grid-column: 3; justify-self: end; }
+.topnav-links a { color: var(--text-muted); text-decoration: none; white-space: nowrap; }
+.topnav-links a:hover { color: var(--text); }
+.topnav-cta { display: inline-flex; align-items: center; gap: var(--space-2); padding: 7px 14px; border-radius: 999px; background: var(--text);
+	color: #fff; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.topnav-cta:has(.count) { padding-right: 6px; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--critical);
+	color: #fff; font-size: 12px; font-weight: 700; }
+
+/* Sections: full-width bands with a centered column */
+.band { padding: var(--space-9) var(--gutter); }
+.band.is-alt { background: var(--bg-alt); }
+.band.is-dark { background: var(--bg-dark); color: var(--preto-50); --text: var(--preto-50); --text-muted: var(--preto-300); --text-subtle: var(--preto-400);
+	--border: color-mix(in srgb, var(--preto-100) 10%, transparent); --bar: var(--preto-500); --bar-focus: var(--preto-50); --positive: var(--verde-300);
+	--negative: var(--vermelho-300); --accent: var(--creme-600); --accent-ink: var(--preto-700); }
+.wrap { max-width: var(--width); margin: 0 auto; }
+.band-head { display: grid; justify-items: center; gap: var(--space-4); text-align: center; margin-bottom: var(--space-8); }
+.eyebrow { display: inline-block; max-width: 48ch; text-wrap: balance; font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+	text-transform: uppercase; color: var(--text-muted); }
+.eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: var(--space-2); vertical-align: 1px; border-radius: 50%; background: var(--accent); }
+.headline { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance; }
+.lede { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); color: var(--text-muted); max-width: 44ch; text-wrap: balance; }
+.subhead { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); font-weight: 500; letter-spacing: -0.02em; text-align: center; margin: var(--space-8) 0 var(--space-3); }
+.note { margin-top: var(--space-5); font-size: 12px; color: var(--text-muted); max-width: 62ch; }
+.note.is-center { margin-inline: auto; text-align: center; }
+
+/* Hero figure: the page's one giant number */
+.hero { padding-top: var(--space-8); text-align: center; }
+.hero .wrap > .eyebrow { display: table; margin: 0 auto var(--space-3); }
+.hero .wrap > .hero-title { margin-bottom: var(--space-5); }
+.hero .band-head { margin-bottom: 0; gap: var(--space-3); }
+.band-head:has(+ .big-number) { margin-bottom: 0; }
+.hero-title { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 500; letter-spacing: -0.02em; }
+.big-number { display: flex; align-items: flex-start; justify-content: center; font-weight: 400; letter-spacing: -0.06em; line-height: 0.9;
+	font-size: clamp(4.25rem, 1.5rem + 11vw, 10rem); white-space: nowrap; }
+.big-number .cur { font-size: 0.32em; letter-spacing: -0.02em; color: var(--text-muted); margin: 0.12em 0.08em 0 0; }
+.big-number .dec { align-self: flex-end; font-size: 0.32em; letter-spacing: -0.02em; color: var(--text-muted); margin: 0 0 0.04em 0.02em; }
+.big-number.is-negative { color: var(--negative); }
+.big-number.is-positive { color: var(--positive); }
+.band.is-dark .big-number.is-negative { background: linear-gradient(180deg, #fff 0%, var(--negative) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.band-head + .big-number { margin-top: var(--space-6); }
+.big-caption { max-width: 40ch; margin: var(--space-5) auto 0; text-align: center; color: var(--text-muted); font-size: 1.0625rem; text-wrap: balance; }
+
+/* Stat row: secondary figures, divided, no boxes */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: var(--space-7); }
+.stat { display: grid; justify-items: center; align-content: start; gap: var(--space-1); padding: 0 var(--space-4); text-align: center; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.stat-value { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); letter-spacing: -0.03em; white-space: nowrap; }
+.stat-note { font-size: 11.5px; color: var(--text-muted); max-width: 20ch; }
+a.stat.is-alerts { color: inherit; text-decoration: none; }
+.stat.is-alerts .stat-value { display: inline-flex; align-items: center; gap: var(--space-2); border-bottom: 2px solid var(--critical); }
+.stat.is-alerts .stat-value b { display: inline-grid; place-items: center; min-width: 1.3em; height: 1.3em; padding: 0 0.3em; border-radius: 999px;
+	background: var(--critical); color: #fff; font-weight: 500; font-size: 0.85em; }
+.stat.is-alerts:hover .stat-value, .stat.is-alerts:focus-visible .stat-value { border-bottom-color: var(--text); }
+.band[data-status="critical"] .eyebrow::before { background: var(--critical); }
+.band[data-status="warning"] .eyebrow::before { background: var(--warning); }
+.band[data-status="info"] .eyebrow::before { background: var(--info); }
+.band[data-status="ok"] .eyebrow::before { background: var(--ok); }
+.band:target .band-head .eyebrow::before { animation: jota-ping 1.2s ease-out 2; }
+@keyframes jota-ping { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 40%, transparent); } }
+
+/* Split: two shares of a whole as big blocks */
+.split { display: flex; gap: var(--space-1); margin-top: var(--space-7); text-align: left; }
+.split-part { flex: 0 0 calc(var(--share) - 2px); min-width: 0; display: flex; flex-direction: column; }
+.split-part > .split-label { flex: 1; }
+.split-label { font-size: 12px; font-weight: 500; }
+.split-label small { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.split-block { margin-top: var(--space-2); height: clamp(64px, 9vw, 88px); border-radius: 14px; background: var(--bar-focus); color: var(--bg);
+	display: flex; align-items: flex-end; padding: var(--space-3) var(--space-4); font-size: clamp(1.25rem, 1rem + 1vw, 2rem); letter-spacing: -0.04em; }
+.split-part.is-accent .split-block { background: var(--accent); color: var(--accent-ink); }
+
+/* Decisions: 2x2 grid, the most urgent first, each colored by its status */
+.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.decision { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); border-radius: var(--radius); background: var(--surface);
+	border: 1px solid var(--border); }
+.decision[data-status] { --status: var(--info); --status-ink: var(--info-ink); --status-soft: var(--info-soft); --status-on: #fff;
+	background: linear-gradient(var(--status-soft), var(--surface) 70%); border-color: color-mix(in srgb, var(--status) 28%, var(--border));
+	box-shadow: inset 4px 0 0 var(--status); }
+.decision[data-status="critical"] { --status: var(--critical); --status-ink: var(--critical-ink); --status-soft: var(--critical-soft); }
+.decision[data-status="warning"] { --status: var(--warning); --status-ink: var(--warning-ink); --status-soft: var(--warning-soft); --status-on: var(--ambar-900); }
+.decision[data-status="ok"] { --status: var(--ok); --status-ink: var(--ok-ink); --status-soft: var(--ok-soft); }
+.decision[data-status] .decision-kind { color: var(--status-ink); }
+.decision[data-status] .decision-kind b { background: var(--status); color: var(--status-on); }
+.decision[data-status] .decision-kind::after { margin-left: auto; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--status); color: var(--status-on);
+	font-weight: 700; letter-spacing: 0.08em; content: "● Acompanhar"; }
+.decision[data-status="critical"] .decision-kind::after { content: "● Urgente"; }
+.decision[data-status="warning"] .decision-kind::after { content: "● Atenção"; }
+.decision[data-status="ok"] .decision-kind::after { content: "● Em dia"; }
+.decision[data-status] .decision-figure { color: var(--status-ink); }
+.decision-kind { display: flex; align-items: center; gap: var(--space-2); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.decision-kind b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg);
+	font-size: 11px; letter-spacing: 0; }
+.decision-title { margin-top: var(--space-3); font-size: 1.1875rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; }
+.decision-figure { margin-top: var(--space-2); font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+.decision-unit { font-size: 12px; color: var(--text-muted); }
+.decision-text { font-size: 13px; color: var(--text-muted); max-width: 42ch; }
+.proof { margin-top: auto; padding-top: var(--space-5); font-size: 12.5px; font-weight: 500; text-decoration: none; }
+.proof span { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.proof::after { content: " ↓"; }
+
+/* Ranked bars: one row per item, label | thick pill bar | value */
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); font-size: 11.5px; color: var(--text-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--key, var(--bar)); }
+.rows { border-top: 1px solid var(--border); }
+.row { display: grid; grid-template-columns: minmax(110px, 2fr) minmax(0, 5fr) minmax(88px, auto); gap: var(--space-5); align-items: center;
+	padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.row-label { font-size: 13.5px; font-weight: 500; min-width: 0; }
+.row-label small, .row-value small { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.row-value { text-align: right; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.bar { height: 14px; width: max(14px, var(--value)); border-radius: 999px; background: var(--bar); }
+.row[data-tone="focus"] .bar { background: var(--bar-focus); }
+.row[data-tone="accent"] .bar { background: var(--accent); }
+.row[data-tone="alt"] .bar { background: var(--bar-alt); }
+.row[data-tone="negative"] .bar { background: var(--negative); }
+.row[data-tone="negative"] .row-label, .row[data-tone="negative"] .row-value { color: var(--negative); }
+.row[data-tone="positive"] .bar { background: var(--positive); }
+.row[data-tone="warning"] .bar, .row[data-tone="warning"] .span { background: var(--warning); }
+.row[data-tone="warning"] .row-value { color: var(--warning-ink); }
+.row.is-total { border-top: 1px solid var(--rule); }
+.row.is-total .bar { background: var(--bar-focus); }
+
+/* Diverging bars around zero: --value is the share of the half */
+.row.is-diverge .track { position: relative; height: 14px; }
+.row.is-diverge .track::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1px solid var(--text-subtle); }
+.row.is-diverge .bar { position: absolute; top: 0; left: 50%; width: max(14px, calc(var(--value) / 2)); background: var(--positive); }
+.row.is-diverge[data-tone="negative"] .bar { left: auto; right: 50%; background: var(--negative); }
+
+/* Paired bars: before (top, muted) and now (bottom) */
+.pair { display: grid; gap: 5px; }
+.pair .bar { height: 8px; }
+.row .pair .bar { background: var(--bar); }
+.row .pair .bar + .bar { background: var(--bar-focus); }
+.row[data-tone="negative"] .pair .bar + .bar { background: var(--negative); }
+
+/* Timeline bars: from today to a date (--to), as a share of the axis */
+.span { height: 14px; width: max(14px, var(--to)); border-radius: 999px; background: var(--bar); }
+.row[data-tone="focus"] .span { background: var(--bar-focus); }
+.axis { display: flex; justify-content: space-between; grid-column: 2; font-size: 10.5px; color: var(--text-subtle); padding-top: var(--space-2); }
+
+/* Composition: one segmented bar of pills, then two columns of rows */
+.stack { display: flex; gap: 3px; height: 16px; }
+.stack i { flex: 0 0 calc(var(--share) - 3px); border-radius: 999px; background: var(--seg, var(--bar-focus)); }
+.stack-caption { display: flex; justify-content: space-between; margin-top: var(--space-2); font-size: 11px; color: var(--text-muted); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); margin-top: var(--space-7); }
+.column-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--rule); font-size: 14px; font-weight: 500; }
+.column-head small { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.columns .rows { border-top: 0; }
+.columns .row { grid-template-columns: minmax(80px, 1.2fr) minmax(0, 2fr) auto; gap: var(--space-4); }
+
+/* Notes and definitions */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.card { padding: var(--space-5); border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.card-kind { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.card-title { margin: var(--space-1) 0; font-size: 15px; font-weight: 500; }
+.card p:last-child { font-size: 12.5px; color: var(--text-muted); }
+.terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-7); }
+.term { border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+.term h3 { font-size: 13.5px; font-weight: 500; margin-bottom: var(--space-1); }
+.term p { font-size: 12.5px; color: var(--text-muted); }
+
+/* Data behind the page */
+details.data { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--border); }
+details.data > summary { display: flex; justify-content: space-between; padding: var(--space-4) 0; cursor: pointer; list-style: none; font-weight: 500; }
+details.data > summary::-webkit-details-marker { display: none; }
+details.data > summary::after { content: "⌄"; color: var(--text-muted); }
+details.data[open] > summary::after { content: "⌃"; }
+.table-wrap { overflow-x: auto; padding-bottom: var(--space-5); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); padding: var(--space-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: var(--space-2); border-bottom: 1px solid var(--border); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.sources { margin-top: var(--space-6); display: grid; gap: var(--space-2); font-size: 11.5px; color: var(--text-muted); max-width: 64ch; }
+
+/* Display face: titles and dish names */
+.headline, .subhead, .hero-title, .biz-name, .feature h3, .menu-name { font-family: var(--font-display); }
+
+/* Palettes: <body data-palette="..."> picks one; never set these tokens by hand */
+[data-palette="cantina"], [data-palette="cafe"] { --font-display: "Fraunces", Georgia, "Times New Roman", serif; }
+[data-palette="cantina"] :is(.headline, .biz-name, .subhead), [data-palette="cafe"] :is(.headline, .biz-name, .subhead) { font-weight: 400; letter-spacing: -0.02em; }
+[data-palette="cantina"] { --bg: #fbf6ee; --bg-alt: #f3eadb; --bg-dark: #2b1a14; --border: #e6d9c4; --rule: #3a2a20;
+	--text: #2b1a14; --text-muted: #6f5a4b; --text-subtle: #a08a78; --accent: #b3352a; --accent-ink: #fff8ef;
+	--bar-focus: #2b1a14; --bar-alt: #5f6f3a; --bar: #cdbfaa; }
+[data-palette="cafe"] { --bg: #f8f4ee; --bg-alt: #efe6da; --bg-dark: #1f1612; --border: #e3d8c9; --rule: #33261f;
+	--text: #241a15; --text-muted: #6b5a4f; --text-subtle: #9c8b7e; --accent: #c8873a; --accent-ink: #1f1612;
+	--bar-focus: #3b2a20; --bar-alt: #8a5a2b; --bar: #d4c7b6; }
+[data-palette="natural"] { --bg: #f6f7f2; --bg-alt: #e9ede2; --bg-dark: #1c2a20; --border: #dde3d4; --rule: #24342a;
+	--text: #1c2a20; --text-muted: #56655a; --text-subtle: #8c998f; --accent: #3f7a4f; --accent-ink: #ffffff;
+	--bar-focus: #1c2a20; --bar-alt: #8a9a5b; --bar: #c7d0c0; }
+[data-palette="oceano"] { --bg: #f5f8fa; --bg-alt: #e7eef3; --bg-dark: #0f1d2b; --border: #d8e2ea; --rule: #1b2c3d;
+	--text: #10202f; --text-muted: #51626f; --text-subtle: #8a99a6; --accent: #1f6fa8; --accent-ink: #ffffff;
+	--bar-focus: #10202f; --bar-alt: #4f9bc4; --bar: #c4d2dd; }
+[data-palette="rosa"] { --bg: #fcf7f6; --bg-alt: #f5e9e7; --bg-dark: #2a1719; --border: #ecdcd9; --rule: #3a2427;
+	--text: #2a1719; --text-muted: #6e5659; --text-subtle: #a3898c; --accent: #c2516a; --accent-ink: #ffffff;
+	--bar-focus: #2a1719; --bar-alt: #b88a5a; --bar: #dcc9c6; }
+
+/* Business pages: a place, a menu, a product */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-6);
+	border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 500; text-decoration: none; }
+.button.is-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--rule); }
+.biz-hero { padding-top: var(--space-9); text-align: center; }
+.biz-hero .eyebrow { display: table; margin: 0 auto var(--space-5); }
+.biz-name { font-size: clamp(2.75rem, 1.4rem + 5.5vw, 6rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
+.biz-tagline { max-width: 34ch; margin: var(--space-5) auto 0; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); color: var(--text-muted); text-wrap: balance; }
+.biz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+.biz-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-6); font-size: 13px; color: var(--text-muted); }
+.biz-facts span + span::before { content: "·"; margin-right: var(--space-5); color: var(--text-subtle); }
+.photo { margin: var(--space-7) 0 0; }
+.photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.photo figcaption { margin-top: var(--space-2); font-size: 11.5px; color: var(--text-subtle); }
+
+.menu { columns: 2; column-gap: var(--space-8); max-width: 920px; margin-inline: auto; }
+.menu-section { break-inside: avoid; margin-bottom: var(--space-8); }
+.menu-section.is-wide { column-span: all; }
+.menu-item > :not(.menu-name):not(.menu-price) { display: none; }
+.menu-title { padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-item { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.menu-item::after { content: ""; order: 1; flex: 1; min-width: var(--space-5); border-bottom: 1px dotted var(--text-subtle); transform: translateY(-4px); }
+.menu-name { order: 0; font-size: 1.0625rem; font-weight: 500; }
+.menu-name small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.menu-price { order: 2; font-size: 1.0625rem; white-space: nowrap; }
+.menu-item.is-signature .menu-name::before { content: "★ "; color: var(--accent); }
+
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.feature { border-top: 2px solid var(--accent); padding-top: var(--space-4); }
+.feature h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: var(--space-2); }
+.feature p { font-size: 13.5px; color: var(--text-muted); }
+
+.visit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.visit-item { padding: var(--space-5); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.band.is-dark .visit-item { background: rgb(255 255 255 / 0.05); }
+.visit-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.visit-value { margin-top: var(--space-2); font-size: 1.1875rem; font-weight: 500; }
+.visit-note { margin-top: var(--space-1); font-size: 12.5px; color: var(--text-muted); }
+.hours { list-style: none; margin: var(--space-2) 0 0; padding: 0; font-size: 13.5px; }
+.hours li { display: flex; justify-content: space-between; gap: var(--space-3); padding: 6px 0; border-bottom: 1px solid var(--border); }
+.hours li:last-child { border-bottom: 0; }
+.hours .is-closed { color: var(--text-subtle); }
+.visit + .cta, .menu + .cta, .features + .cta { margin-top: var(--space-7); }
+.cta { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+
+/* Signed values */
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+
+@media (max-width: 720px) {
+	body { font-size: 14px; }
+	.band { padding: var(--space-8) var(--gutter); }
+	.band-head { margin-bottom: var(--space-6); }
+	.topnav { grid-template-columns: 1fr auto; }
+	.topnav-links { display: none; }
+	.topnav-cta { grid-column: 2; }
+	.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
+	.stat:nth-child(odd) { border-left: 0; }
+	.decisions, .cards, .columns { grid-template-columns: minmax(0, 1fr); }
+	.decision { padding: var(--space-5); }
+	.terms { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+	.row, .columns .row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); }
+	.row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+	.axis { grid-column: 1 / -1; }
+	.features, .visit { grid-template-columns: minmax(0, 1fr); }
+	.menu { columns: 1; }
+	.biz-facts span + span::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* ---- Celebrate: lojinha sobre a estrutura da soft bloom ---- */
+.colecao-word { display: block; margin-top: .4em; font-size: .26em; font-weight: 500; letter-spacing: .36em; text-indent: .36em; text-transform: uppercase; color: var(--text-muted); }
+.hero-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-8); }
+.hero-strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; }
+.topnav-cta { border: 0; cursor: pointer; font: inherit; }
+.topnav-cta .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--bg); color: var(--text); font-size: 11px; font-weight: 600; }
+.looks { display: grid; gap: var(--space-9); }
+.look { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+.look:nth-child(even) .look-photos { order: 2; }
+.look-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+.look-photos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.look-foto { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--bg-alt); border-radius: 16px; overflow: hidden; cursor: pointer; }
+.look-foto img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.look-foto:hover img { transform: scale(1.03); }
+.peca-num { position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 999px; background: var(--bg); color: var(--text); font-size: 10.5px; font-weight: 600; letter-spacing: .06em; box-shadow: 0 1px 4px rgb(0 0 0 / 14%); }
+.look-photos figcaption { margin-top: var(--space-2); font-size: 11.5px; color: var(--text-subtle); }
+.look-num { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-subtle); }
+.look-name { font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 500; letter-spacing: -.03em; margin-top: 2px; }
+.pieces { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.piece { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.piece-name { grid-column: 1; font-size: 14.5px; font-weight: 500; }
+.piece-name b { margin-right: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: var(--text-subtle); }
+.piece-fabric { grid-column: 1; font-size: 12.5px; color: var(--text-muted); }
+.piece-add { grid-column: 2; grid-row: 1 / span 2; padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.piece-add:hover { background: var(--text); color: var(--bg); }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+.swatches .rotulo { margin-right: 2px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); }
+.swatch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 11.5px; color: var(--text-muted); }
+.swatch i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%); }
+.look-link { display: inline-block; margin-top: var(--space-4); padding-bottom: 2px; border-bottom: 1px solid var(--rule); font-size: 12.5px; color: var(--text); text-decoration: none; }
+.contato { display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: var(--space-8); align-items: center; }
+.contato-lista { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.contato-item { display: block; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.contato-item span { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); }
+.contato-item strong { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; }
+.qr-caixa { text-align: center; }
+.qr { width: 190px; height: 190px; display: block; border-radius: 12px; }
+.qr-caixa p { margin-top: var(--space-3); font-size: 11.5px; color: var(--text-muted); max-width: 20ch; }
+.sacola { position: fixed; inset: 0; z-index: 60; display: none; }
+.sacola.aberta { display: block; }
+.sacola-fundo { position: absolute; inset: 0; background: rgb(20 10 12 / 35%); backdrop-filter: blur(2px); }
+.sacola-painel { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(430px, 100%); height: 100%; background: var(--bg); box-shadow: -20px 0 50px rgb(0 0 0 / 12%); }
+.sacola-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid var(--border); }
+.sacola-topo h2 { font-size: 18px; font-weight: 500; }
+.sacola-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--bg-alt); color: var(--text); font-size: 16px; cursor: pointer; }
+.sacola-itens { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); }
+.sacola-vazia { padding: var(--space-7) 0; font-size: 13.5px; color: var(--text-muted); text-align: center; }
+.item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.item img { width: 56px; height: 74px; object-fit: cover; border-radius: 8px; }
+.item-nome { font-size: 13.5px; font-weight: 500; }
+.item-cat { font-size: 11px; color: var(--text-subtle); }
+.item-qtd { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; border: 1px solid var(--border); border-radius: 999px; }
+.item-qtd button { width: 24px; height: 24px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.item-qtd span { min-width: 16px; font-size: 12.5px; text-align: center; }
+.item-x { border: 0; background: transparent; color: var(--text-subtle); font-size: 11px; text-decoration: underline; cursor: pointer; }
+.sacola-pe { padding: var(--space-4) var(--space-5) var(--space-5); border-top: 1px solid var(--border); background: var(--bg-alt); }
+.sacola-sub { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.sacola-sub strong { font-size: 18px; font-weight: 500; }
+.sacola-obs { margin-top: var(--space-2); font-size: 11.5px; color: var(--text-muted); }
+.sacola-pe .button { width: 100%; margin-top: var(--space-4); }
+.barra { position: fixed; left: 50%; bottom: 18px; z-index: 50; display: none; align-items: center; gap: var(--space-4); padding: 10px 12px 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg); box-shadow: 0 12px 30px rgb(0 0 0 / 22%); transform: translateX(-50%); }
+.barra.visivel { display: flex; }
+.barra span { font-size: 13px; }
+.barra button { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.detalhe { position: fixed; inset: 0; z-index: 70; display: none; }
+.detalhe.aberta { display: block; }
+.detalhe-fundo { position: absolute; inset: 0; background: rgb(20 10 12 / 45%); }
+.detalhe-caixa { position: absolute; top: 50%; left: 50%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); width: min(780px, calc(100% - 32px)); max-height: calc(100% - 48px); overflow: hidden; border-radius: 20px; background: var(--bg); transform: translate(-50%, -50%); }
+.detalhe-caixa img { width: 100%; height: 100%; max-height: 78vh; object-fit: cover; }
+.detalhe-txt { padding: var(--space-6); overflow-y: auto; }
+.detalhe-txt h3 { font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -.02em; margin-top: 4px; }
+.detalhe-txt p { margin-top: var(--space-3); font-size: 13.5px; color: var(--text-muted); }
+.detalhe-caixa .detalhe-cor { display: none; margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.detalhe-caixa .detalhe-cor.visivel { display: grid; gap: var(--space-3); }
+.detalhe-caixa .detalhe-cor img { width: 100%; height: auto; max-height: 190px; object-fit: cover; border-radius: 12px; }
+.detalhe-caixa .detalhe-cor p { margin-top: var(--space-2); font-size: 12px; color: var(--text-subtle); }
+.detalhe-acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.detalhe-acoes .button { min-height: 44px; padding: 0 var(--space-5); font-size: 13.5px; }
+.detalhe-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bg-alt); color: var(--text); font-size: 16px; cursor: pointer; }
+.aviso { position: fixed; left: 50%; bottom: 84px; z-index: 80; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 13px; opacity: 0; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+.foot { padding: var(--space-6) var(--gutter); border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-subtle); text-align: center; }
+.foot p + p { margin-top: var(--space-1); }
+.foot .demo { margin-top: var(--space-3); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); opacity: .8; }
+@media (max-width: 900px) {
+  .look { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .look:nth-child(even) .look-photos { order: 0; }
+  .look-photos.n1 { grid-template-columns: minmax(0, 1fr); }
+  .looks { gap: var(--space-8); }
+  .contato { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); justify-items: center; text-align: center; }
+  .contato-lista { width: 100%; }
+  .detalhe-caixa { grid-template-columns: minmax(0, 1fr); max-height: calc(100% - 32px); }
+  .detalhe-caixa img { max-height: 42vh; }
+  .hero-strip { gap: var(--space-2); }
+  .qr { width: 160px; height: 160px; }
+}
+
+</style>
+</head>
+<body data-palette="rosa">
+
+<nav class="topnav">
+  <span class="topnav-title">Simone Lit</span>
+  <div class="topnav-links">
+    <a href="#colecao">A coleção</a>
+    <a href="#looks">Os 22 looks</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <button class="topnav-cta" type="button" id="abrir-sacola">Sacola <span class="count" id="contador" style="display:none">0</span></button>
+</nav>
+
+<main>
+  <header class="band biz-hero" id="topo">
+    <div class="wrap">
+      <p class="eyebrow">Simone Lit · Cápsula</p>
+      <h1 class="biz-name">Celebrate<span class="colecao-word">Cápsula</span></h1>
+      <p class="biz-tagline">Uma coleção que celebra a vida com brilho, leveza e encanto: 38 peças em 22 looks.</p>
+      <div class="biz-actions">
+        <a class="button" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20a%20c%C3%A1psula%20Celebrate%20da%20Simone%20Lit." target="_blank" rel="noopener">SAIBA MAIS</a>
+        <a class="button is-secondary" href="https://www.instagram.com/simonelit_loja/" target="_blank" rel="noopener">DIRECT</a>
+      </div>
+      <div class="biz-facts">
+        <span>22 looks</span>
+        <span>38 peças</span>
+        <span>Preço e tamanhos com a loja</span>
+      </div>
+      <div class="hero-strip"><img src="img/p05_0.jpg" width="1218" height="2164" alt="Look Naty, macacão em crepe" decoding="async"><img src="img/p16_0.jpg" width="1108" height="1968" alt="Look Malibu, vestido Genova" decoding="async"><img src="img/p10_0.jpg" width="830" height="1474" alt="Look Nancy, vestido em chiffon" decoding="async"></div>
+    </div>
+  </header>
+
+  <section class="band is-alt" id="colecao">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">A coleção</p>
+        <h2 class="headline">Brilho para o dia, encanto para a noite.</h2>
+        <p class="lede">Alfaiataria leve, crepe com toque de seda, linho bordado, paetê e lurex: peças pensadas para compor entre si.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <h3>Do dia à noite</h3>
+          <p>Alfaiataria e crepe para o dia; paetê, lurex e linho bordado para a noite, na mesma coleção.</p>
+        </div>
+        <div class="feature">
+          <h3>Peças que compõem</h3>
+          <p>Cada look reúne peças que também funcionam separadas. Parte da coleção tem segunda cor.</p>
+        </div>
+        <div class="feature">
+          <h3>Atendimento direto</h3>
+          <p>Preço, tamanho e reserva são combinados no WhatsApp da loja, peça por peça.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="looks">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">Os 22 looks</p>
+        <h2 class="headline">Look por look, peça por peça.</h2>
+        <p class="lede">Fotos do lookbook da coleção. Toque em uma peça para ver o tecido e as outras cores.</p>
+      </div>
+      <div class="looks">
+<article class="look" id="look-naty"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="naty" aria-label="Ver Macacão Naty"><img src="img/p05_0.jpg" width="1218" height="2164" alt="Macacão Naty" loading="lazy" decoding="async"><span class="peca-num">01</span></button><figcaption>Macacão Naty</figcaption></figure></div><div class="look-text"><p class="look-num">Look 01</p><h3 class="look-name">Naty</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>01</b>Macacão Naty</span><span class="piece-fabric">Crepe com toque de seda e elastano, forrado</span><button class="piece-add" type="button" data-add="naty">Adicionar</button></li></ul><div class="swatches"><span class="rotulo">Também em</span><span class="swatch"><i style="background:#26221f"></i>Preto</span></div><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Naty%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-blair"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="blair-regata" aria-label="Ver Regata Blair"><img src="img/p08_0.jpg" width="1205" height="2142" alt="Regata Blair" loading="lazy" decoding="async"><span class="peca-num">02</span></button><figcaption>Regata Blair</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="blair-calca" aria-label="Ver Calça Blair"><img src="img/p09_0.jpg" width="1035" height="1840" alt="Calça Blair" loading="lazy" decoding="async"><span class="peca-num">03</span></button><figcaption>Calça Blair</figcaption></figure></div><div class="look-text"><p class="look-num">Look 02</p><h3 class="look-name">Blair</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>02</b>Regata Blair</span><span class="piece-fabric">Base em tule com micro paetê, forrada em crepe</span><button class="piece-add" type="button" data-add="blair-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>03</b>Calça Blair</span><span class="piece-fabric">Pantalona em crepe tecnológico, forrada</span><button class="piece-add" type="button" data-add="blair-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Blair%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-nancy"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="nancy" aria-label="Ver Vestido Nancy"><img src="img/p10_0.jpg" width="830" height="1474" alt="Vestido Nancy" loading="lazy" decoding="async"><span class="peca-num">04</span></button><figcaption>Vestido Nancy</figcaption></figure></div><div class="look-text"><p class="look-num">Look 03</p><h3 class="look-name">Nancy</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>04</b>Vestido Nancy</span><span class="piece-fabric">Chiffon estampado com fio lurex, longuete, forrado</span><button class="piece-add" type="button" data-add="nancy">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Nancy%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-solare"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="solare-regata" aria-label="Ver Regata Solare"><img src="img/p12_0.jpg" width="1113" height="1978" alt="Regata Solare" loading="lazy" decoding="async"><span class="peca-num">05</span></button><figcaption>Regata Solare</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="solare-short" aria-label="Ver Short Solare"><img src="img/p13_0.jpg" width="881" height="1565" alt="Short Solare" loading="lazy" decoding="async"><span class="peca-num">06</span></button><figcaption>Short Solare</figcaption></figure></div><div class="look-text"><p class="look-num">Look 04</p><h3 class="look-name">Solare</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>05</b>Regata Solare</span><span class="piece-fabric">Forrada em tafetá, tela rebordada com paetê</span><button class="piece-add" type="button" data-add="solare-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>06</b>Short Solare</span><span class="piece-fabric">Tecido Portinari com poliamida, meio de coxa</span><button class="piece-add" type="button" data-add="solare-short">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Solare%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-grace"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="grace" aria-label="Ver Blusa Grace"><img src="img/p14_0.jpg" width="907" height="1610" alt="Blusa Grace" loading="lazy" decoding="async"><span class="peca-num">07</span></button><figcaption>Blusa Grace</figcaption></figure></div><div class="look-text"><p class="look-num">Look 05</p><h3 class="look-name">Grace</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>07</b>Blusa Grace</span><span class="piece-fabric">Tricot fio rayon acetinado com micro paetê</span><button class="piece-add" type="button" data-add="grace">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Grace%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-malibu"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="malibu" aria-label="Ver Vestido Malibu"><img src="img/p16_0.jpg" width="1108" height="1968" alt="Vestido Malibu" loading="lazy" decoding="async"><span class="peca-num">08</span></button><figcaption>Vestido Malibu</figcaption></figure></div><div class="look-text"><p class="look-num">Look 06</p><h3 class="look-name">Malibu</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>08</b>Vestido Malibu</span><span class="piece-fabric">Genova, crepe de média gramatura com elastano, forrado</span><button class="piece-add" type="button" data-add="malibu">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Malibu%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-ohanna"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="ohanna-camisa" aria-label="Ver Camisa Ohanna"><img src="img/p18_0.jpg" width="1238" height="2201" alt="Camisa Ohanna" loading="lazy" decoding="async"><span class="peca-num">09</span></button><figcaption>Camisa Ohanna</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="ohanna-short" aria-label="Ver Short Ohanna"><img src="img/p19_0.jpg" width="941" height="1672" alt="Short Ohanna" loading="lazy" decoding="async"><span class="peca-num">10</span></button><figcaption>Short Ohanna</figcaption></figure></div><div class="look-text"><p class="look-num">Look 07</p><h3 class="look-name">Ohanna</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>09</b>Camisa Ohanna</span><span class="piece-fabric">Tricoline com elastano, padronagem listrada, oversized</span><button class="piece-add" type="button" data-add="ohanna-camisa">Adicionar</button></li><li class="piece"><span class="piece-name"><b>10</b>Short Ohanna</span><span class="piece-fabric">Jeans médio, comprimento meio de coxa</span><button class="piece-add" type="button" data-add="ohanna-short">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Ohanna%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-dominique"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="dom-cropped" aria-label="Ver Cropped Dominique"><img src="img/p20_0.jpg" width="1111" height="1973" alt="Cropped Dominique" loading="lazy" decoding="async"><span class="peca-num">11</span></button><figcaption>Cropped Dominique</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="dom-saia" aria-label="Ver Saia Dominique"><img src="img/p21_0.jpg" width="929" height="1651" alt="Saia Dominique" loading="lazy" decoding="async"><span class="peca-num">12</span></button><figcaption>Saia Dominique</figcaption></figure></div><div class="look-text"><p class="look-num">Look 08</p><h3 class="look-name">Dominique</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>11</b>Cropped Dominique</span><span class="piece-fabric">Sensoriale duplo com lastex nas costas</span><button class="piece-add" type="button" data-add="dom-cropped">Adicionar</button></li><li class="piece"><span class="piece-name"><b>12</b>Saia Dominique</span><span class="piece-fabric">Sensorialle, crepe de média gramatura, com forro, midi</span><button class="piece-add" type="button" data-add="dom-saia">Adicionar</button></li></ul><div class="swatches"><span class="rotulo">Também em</span><span class="swatch"><i style="background:#b3242a"></i>Vermelho</span><span class="swatch"><i style="background:#e8c33a"></i>Amarelo</span></div><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Dominique%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-dominique-bata"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="dom-bata" aria-label="Ver Bata Dominique"><img src="img/p23_0.jpg" width="1137" height="2018" alt="Bata Dominique" loading="lazy" decoding="async"><span class="peca-num">13</span></button><figcaption>Bata Dominique</figcaption></figure></div><div class="look-text"><p class="look-num">Look 09</p><h3 class="look-name">Dominique Bata</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>13</b>Bata Dominique</span><span class="piece-fabric">Crepe de viscose, detalhe no decote em guipir</span><button class="piece-add" type="button" data-add="dom-bata">Adicionar</button></li></ul><div class="swatches"><span class="rotulo">Também em</span><span class="swatch"><i style="background:#e8c33a"></i>Amarelo</span></div><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Dominique%20Bata%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-halley"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="halley-regata" aria-label="Ver Regata Halley"><img src="img/p26_0.jpg" width="1223" height="2174" alt="Regata Halley" loading="lazy" decoding="async"><span class="peca-num">14</span></button><figcaption>Regata Halley</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="halley-calca" aria-label="Ver Calça Halley"><img src="img/p27_0.jpg" width="1101" height="1955" alt="Calça Halley" loading="lazy" decoding="async"><span class="peca-num">15</span></button><figcaption>Calça Halley</figcaption></figure></div><div class="look-text"><p class="look-num">Look 10</p><h3 class="look-name">Halley</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>14</b>Regata Halley</span><span class="piece-fabric">Malha texturizada com lurex e aviamento metalizado</span><button class="piece-add" type="button" data-add="halley-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>15</b>Calça Halley</span><span class="piece-fabric">Malha texturizada com lurex, modelagem reta, forrada</span><button class="piece-add" type="button" data-add="halley-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Halley%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-audrey"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="audrey-corset" aria-label="Ver Corset Audrey"><img src="img/p28_0.jpg" width="1156" height="2054" alt="Corset Audrey" loading="lazy" decoding="async"><span class="peca-num">16</span></button><figcaption>Corset Audrey</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="audrey-saia" aria-label="Ver Saia Audrey"><img src="img/p29_0.jpg" width="1108" height="1969" alt="Saia Audrey" loading="lazy" decoding="async"><span class="peca-num">17</span></button><figcaption>Saia Audrey</figcaption></figure></div><div class="look-text"><p class="look-num">Look 11</p><h3 class="look-name">Audrey</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>16</b>Corset Audrey</span><span class="piece-fabric">Alfaiataria de média gramatura com elastano, todo duplo</span><button class="piece-add" type="button" data-add="audrey-corset">Adicionar</button></li><li class="piece"><span class="piece-name"><b>17</b>Saia Audrey</span><span class="piece-fabric">Alfaiataria acetinada, modelagem sereia, longa</span><button class="piece-add" type="button" data-add="audrey-saia">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Audrey%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-eden"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="eden-regata" aria-label="Ver Regata Éden"><img src="img/p30_0.jpg" width="1192" height="2117" alt="Regata Éden" loading="lazy" decoding="async"><span class="peca-num">18</span></button><figcaption>Regata Éden</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="eden-calca" aria-label="Ver Calça Éden"><img src="img/p31_0.jpg" width="995" height="1768" alt="Calça Éden" loading="lazy" decoding="async"><span class="peca-num">19</span></button><figcaption>Calça Éden</figcaption></figure></div><div class="look-text"><p class="look-num">Look 12</p><h3 class="look-name">Éden</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>18</b>Regata Éden</span><span class="piece-fabric">Viscose com poliamida, toda rebordada por pétalas</span><button class="piece-add" type="button" data-add="eden-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>19</b>Calça Éden</span><span class="piece-fabric">Viscose com poliamida, modelagem reta</span><button class="piece-add" type="button" data-add="eden-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20%C3%89den%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-agatha"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="agatha-regata" aria-label="Ver Regata Ágatha"><img src="img/p32_0.jpg" width="1098" height="1951" alt="Regata Ágatha" loading="lazy" decoding="async"><span class="peca-num">20</span></button><figcaption>Regata Ágatha</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="agatha-calca" aria-label="Ver Calça Ágatha"><img src="img/p33_0.jpg" width="894" height="1588" alt="Calça Ágatha" loading="lazy" decoding="async"><span class="peca-num">21</span></button><figcaption>Calça Ágatha</figcaption></figure></div><div class="look-text"><p class="look-num">Look 13</p><h3 class="look-name">Ágatha</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>20</b>Regata Ágatha</span><span class="piece-fabric">Crepe Patu com aplicação de renda chantilly</span><button class="piece-add" type="button" data-add="agatha-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>21</b>Calça Ágatha</span><span class="piece-fabric">Crepe Patu, modelagem bootcut</span><button class="piece-add" type="button" data-add="agatha-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20%C3%81gatha%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-bony"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="bony-corset" aria-label="Ver Corset Bony"><img src="img/p34_0.jpg" width="1158" height="2057" alt="Corset Bony" loading="lazy" decoding="async"><span class="peca-num">22</span></button><figcaption>Corset Bony</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="bony-short" aria-label="Ver Short Saia Bony"><img src="img/p35_0.jpg" width="1026" height="1822" alt="Short Saia Bony" loading="lazy" decoding="async"><span class="peca-num">23</span></button><figcaption>Short Saia Bony</figcaption></figure></div><div class="look-text"><p class="look-num">Look 14</p><h3 class="look-name">Bony</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>22</b>Corset Bony</span><span class="piece-fabric">Linho todo bordado</span><button class="piece-add" type="button" data-add="bony-corset">Adicionar</button></li><li class="piece"><span class="piece-name"><b>23</b>Short Saia Bony</span><span class="piece-fabric">Linho todo bordado, forrado</span><button class="piece-add" type="button" data-add="bony-short">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Bony%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-alba"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="alba-cropped" aria-label="Ver Cropped Alba"><img src="img/p36_0.jpg" width="1189" height="2112" alt="Cropped Alba" loading="lazy" decoding="async"><span class="peca-num">24</span></button><figcaption>Cropped Alba</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="alba-calca" aria-label="Ver Calça Alba"><img src="img/p37_0.jpg" width="1160" height="2061" alt="Calça Alba" loading="lazy" decoding="async"><span class="peca-num">25</span></button><figcaption>Calça Alba</figcaption></figure></div><div class="look-text"><p class="look-num">Look 15</p><h3 class="look-name">Alba</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>24</b>Cropped Alba</span><span class="piece-fabric">Alfaiataria Genova com toque aveludado, ombro só</span><button class="piece-add" type="button" data-add="alba-cropped">Adicionar</button></li><li class="piece"><span class="piece-name"><b>25</b>Calça Alba</span><span class="piece-fabric">Alfaiataria Genova com toque aveludado, modelagem reta</span><button class="piece-add" type="button" data-add="alba-calca">Adicionar</button></li></ul><div class="swatches"><span class="rotulo">Também em</span><span class="swatch"><i style="background:#f4f1ea"></i>Branco</span></div><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Alba%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-ramona"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="ramona-regata" aria-label="Ver Regata Ramona"><img src="img/p39_0.jpg" width="1164" height="2067" alt="Regata Ramona" loading="lazy" decoding="async"><span class="peca-num">26</span></button><figcaption>Regata Ramona</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="ramona-calca" aria-label="Ver Calça Ramona"><img src="img/p40_0.jpg" width="1095" height="1944" alt="Calça Ramona" loading="lazy" decoding="async"><span class="peca-num">27</span></button><figcaption>Calça Ramona</figcaption></figure></div><div class="look-text"><p class="look-num">Look 16</p><h3 class="look-name">Ramona</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>26</b>Regata Ramona</span><span class="piece-fabric">Algodão com elastano, peplum</span><button class="piece-add" type="button" data-add="ramona-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>27</b>Calça Ramona</span><span class="piece-fabric">Jeans com elastano, modelagem bootcut</span><button class="piece-add" type="button" data-add="ramona-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Ramona%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-monaco"><div class="look-photos n3"><figure><button class="look-foto" type="button" data-abrir="monaco-camisa" aria-label="Ver Camisa Mônaco"><img src="img/p41_0.jpg" width="1168" height="2075" alt="Camisa Mônaco" loading="lazy" decoding="async"><span class="peca-num">28</span></button><figcaption>Camisa Mônaco</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="monaco-cropped" aria-label="Ver Cropped Mônaco"><img src="img/p44_0.jpg" width="1186" height="2108" alt="Cropped Mônaco" loading="lazy" decoding="async"><span class="peca-num">29</span></button><figcaption>Cropped Mônaco</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="monaco-short" aria-label="Ver Short Mônaco"><img src="img/p45_0.jpg" width="1030" height="1830" alt="Short Mônaco" loading="lazy" decoding="async"><span class="peca-num">30</span></button><figcaption>Short Mônaco</figcaption></figure></div><div class="look-text"><p class="look-num">Look 17</p><h3 class="look-name">Mônaco</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>28</b>Camisa Mônaco</span><span class="piece-fabric">Viscose maquinetada com poliamida, todo duplo</span><button class="piece-add" type="button" data-add="monaco-camisa">Adicionar</button></li><li class="piece"><span class="piece-name"><b>29</b>Cropped Mônaco</span><span class="piece-fabric">Viscose maquinetada com poliamida</span><button class="piece-add" type="button" data-add="monaco-cropped">Adicionar</button></li><li class="piece"><span class="piece-name"><b>30</b>Short Mônaco</span><span class="piece-fabric">Viscose maquinetada com poliamida, forrado</span><button class="piece-add" type="button" data-add="monaco-short">Adicionar</button></li></ul><div class="swatches"><span class="rotulo">Também em</span><span class="swatch"><i style="background:#f4f1ea"></i>Branco</span></div><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20M%C3%B4naco%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-helo"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="helo-body" aria-label="Ver Body Helô"><img src="img/p47_0.jpg" width="1097" height="1947" alt="Body Helô" loading="lazy" decoding="async"><span class="peca-num">31</span></button><figcaption>Body Helô</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="helo-saia" aria-label="Ver Saia Helô"><img src="img/p48_0.jpg" width="993" height="1764" alt="Saia Helô" loading="lazy" decoding="async"><span class="peca-num">32</span></button><figcaption>Saia Helô</figcaption></figure></div><div class="look-text"><p class="look-num">Look 18</p><h3 class="look-name">Helô</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>31</b>Body Helô</span><span class="piece-fabric">Poliamida duplo com aplicação de touch</span><button class="piece-add" type="button" data-add="helo-body">Adicionar</button></li><li class="piece"><span class="piece-name"><b>32</b>Saia Helô</span><span class="piece-fabric">Jeans 100%, modelagem tubular midi</span><button class="piece-add" type="button" data-add="helo-saia">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Hel%C3%B4%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-eloise"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="eloise-blusa" aria-label="Ver Blusa Eloise"><img src="img/p50_0.jpg" width="1245" height="2210" alt="Blusa Eloise" loading="lazy" decoding="async"><span class="peca-num">33</span></button><figcaption>Blusa Eloise</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="eloise-calca" aria-label="Ver Calça Eloise"><img src="img/p51_0.jpg" width="1084" height="1925" alt="Calça Eloise" loading="lazy" decoding="async"><span class="peca-num">34</span></button><figcaption>Calça Eloise</figcaption></figure></div><div class="look-text"><p class="look-num">Look 19</p><h3 class="look-name">Eloise</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>33</b>Blusa Eloise</span><span class="piece-fabric">Cotton com sobreposição de tule</span><button class="piece-add" type="button" data-add="eloise-blusa">Adicionar</button></li><li class="piece"><span class="piece-name"><b>34</b>Calça Eloise</span><span class="piece-fabric">Jeans 100%, modelagem barrel</span><button class="piece-add" type="button" data-add="eloise-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Eloise%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-clarice"><div class="look-photos n2"><figure><button class="look-foto" type="button" data-abrir="clarice-regata" aria-label="Ver Regata Clarice"><img src="img/p53_0.jpg" width="1277" height="2269" alt="Regata Clarice" loading="lazy" decoding="async"><span class="peca-num">35</span></button><figcaption>Regata Clarice</figcaption></figure><figure><button class="look-foto" type="button" data-abrir="clarice-calca" aria-label="Ver Calça Clarice"><img src="img/p54_0.jpg" width="1004" height="1784" alt="Calça Clarice" loading="lazy" decoding="async"><span class="peca-num">36</span></button><figcaption>Calça Clarice</figcaption></figure></div><div class="look-text"><p class="look-num">Look 20</p><h3 class="look-name">Clarice</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>35</b>Regata Clarice</span><span class="piece-fabric">Alfaiataria de média gramatura com elastano</span><button class="piece-add" type="button" data-add="clarice-regata">Adicionar</button></li><li class="piece"><span class="piece-name"><b>36</b>Calça Clarice</span><span class="piece-fabric">Alfaiataria de média gramatura, modelagem reta</span><button class="piece-add" type="button" data-add="clarice-calca">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Clarice%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-isadora"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="isadora" aria-label="Ver Vestido Isadora"><img src="img/p55_0.jpg" width="657" height="1167" alt="Vestido Isadora" loading="lazy" decoding="async"><span class="peca-num">37</span></button><figcaption>Vestido Isadora</figcaption></figure></div><div class="look-text"><p class="look-num">Look 21</p><h3 class="look-name">Isadora</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>37</b>Vestido Isadora</span><span class="piece-fabric">Crepe com toque de seda, forrado, com tassel</span><button class="piece-add" type="button" data-add="isadora">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Isadora%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+<article class="look" id="look-valentina"><div class="look-photos n1"><figure><button class="look-foto" type="button" data-abrir="valentina" aria-label="Ver Vestido Valentina"><img src="img/p58_0.jpg" width="802" height="1427" alt="Vestido Valentina" loading="lazy" decoding="async"><span class="peca-num">38</span></button><figcaption>Vestido Valentina</figcaption></figure></div><div class="look-text"><p class="look-num">Look 22</p><h3 class="look-name">Valentina</h3><ul class="pieces"><li class="piece"><span class="piece-name"><b>38</b>Vestido Valentina</span><span class="piece-fabric">Crepe com toque de seda, forrado, longuete</span><button class="piece-add" type="button" data-add="valentina">Adicionar</button></li></ul><a class="look-link" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20o%20look%20Valentina%20da%20c%C3%A1psula%20Celebrate." target="_blank" rel="noopener">Saiba mais sobre este look</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band is-alt" id="contato">
+    <div class="wrap contato">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2 class="headline">Fale com a loja.</h2>
+        <div class="contato-lista">
+          <a class="contato-item" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20a%20c%C3%A1psula%20Celebrate%20da%20Simone%20Lit." target="_blank" rel="noopener"><span>WhatsApp</span><strong>(31) 3284-3022</strong></a>
+          <a class="contato-item" href="https://www.instagram.com/simonelit_loja/" target="_blank" rel="noopener"><span>Instagram</span><strong>@simonelit_loja</strong></a>
+          <div class="contato-item"><span>Coleção</span><strong>Celebrate · 22 looks · 38 peças</strong></div>
+        </div>
+        <div class="biz-actions" style="justify-content:flex-start;margin-top:var(--space-5)">
+          <a class="button" href="https://wa.me/553132843022?text=Ol%C3%A1!%20Queria%20saber%20mais%20sobre%20a%20c%C3%A1psula%20Celebrate%20da%20Simone%20Lit." target="_blank" rel="noopener">SAIBA MAIS</a>
+          <a class="button is-secondary" href="https://www.instagram.com/simonelit_loja/" target="_blank" rel="noopener">DIRECT</a>
+        </div>
+      </div>
+      <div class="qr-caixa">
+        <svg class="qr" viewBox="0 0 33 33" role="img" aria-label="QR code do WhatsApp da loja" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path fill="#2a1719" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z"/></svg>
+        <p>Leia o QR para falar com a loja no WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Simone Lit · Cápsula Celebrate</p>
+  <p>Fotos e descrições do lookbook da coleção. Preço e tamanhos com a loja.</p>
+  <p class="demo">Demonstração · página de portfólio</p>
+</footer>
+
+<div class="barra" id="barra">
+  <span id="barra-txt">0 peças na sacola</span>
+  <button type="button" onclick="document.getElementById('abrir-sacola').click()">Ver sacola</button>
+</div>
+
+<div class="sacola" id="sacola" role="dialog" aria-modal="true" aria-label="Sacola">
+  <div class="sacola-fundo" id="sacola-fundo"></div>
+  <div class="sacola-painel">
+    <div class="sacola-topo">
+      <h2>Sua sacola</h2>
+      <button class="sacola-x" type="button" id="fechar-sacola" aria-label="Fechar">×</button>
+    </div>
+    <div class="sacola-itens" id="sacola-itens"></div>
+    <div class="sacola-pe">
+      <div class="sacola-sub"><span>Peças escolhidas</span><strong id="sacola-total">0 peças</strong></div>
+      <p class="sacola-obs">Preço, tamanho e reserva são combinados no WhatsApp da loja.</p>
+      <button class="button" type="button" id="btn-finalizar">ENVIAR PEDIDO NO WHATSAPP</button>
+    </div>
+  </div>
+</div>
+
+<div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-label="Detalhe da peça">
+  <div class="detalhe-fundo" id="detalhe-fundo"></div>
+  <div class="detalhe-caixa">
+    <img id="detalhe-img" src="" alt="">
+    <div class="detalhe-txt">
+      <p class="look-num" id="detalhe-cat"></p>
+      <h3 id="detalhe-nome"></h3>
+      <p id="detalhe-tec"></p>
+      <div class="detalhe-cor" id="detalhe-cor"></div>
+      <div class="detalhe-acoes">
+        <button class="button" type="button" id="detalhe-add" data-add="">ADICIONAR À SACOLA</button>
+        <a class="button is-secondary" id="detalhe-zap" href="#" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
+      </div>
+    </div>
+    <button class="detalhe-x" type="button" id="fechar-detalhe" aria-label="Fechar">×</button>
+  </div>
+</div>
+
+<div class="aviso" id="aviso"></div>
+
+<script>
+
+const PECAS = {"naty": {"nome": "Macacão Naty", "cat": "Macacões", "tec": "Crepe com toque de seda e elastano, forrado", "foto": "img/p05_0.jpg", "look": 1, "extras": [{"foto": "img/p07_0.jpg", "cor": "preto"}], "num": "01"}, "blair-regata": {"nome": "Regata Blair", "cat": "Regatas", "tec": "Base em tule com micro paetê, forrada em crepe", "foto": "img/p08_0.jpg", "look": 2, "num": "02"}, "blair-calca": {"nome": "Calça Blair", "cat": "Calças", "tec": "Pantalona em crepe tecnológico, forrada", "foto": "img/p09_0.jpg", "look": 2, "num": "03"}, "nancy": {"nome": "Vestido Nancy", "cat": "Vestidos", "tec": "Chiffon estampado com fio lurex, longuete, forrado", "foto": "img/p10_0.jpg", "look": 3, "num": "04"}, "solare-regata": {"nome": "Regata Solare", "cat": "Regatas", "tec": "Forrada em tafetá, tela rebordada com paetê", "foto": "img/p12_0.jpg", "look": 4, "num": "05"}, "solare-short": {"nome": "Short Solare", "cat": "Shorts", "tec": "Tecido Portinari com poliamida, meio de coxa", "foto": "img/p13_0.jpg", "look": 4, "num": "06"}, "grace": {"nome": "Blusa Grace", "cat": "Blusas e camisas", "tec": "Tricot fio rayon acetinado com micro paetê", "foto": "img/p14_0.jpg", "look": 5, "num": "07"}, "malibu": {"nome": "Vestido Malibu", "cat": "Vestidos", "tec": "Genova, crepe de média gramatura com elastano, forrado", "foto": "img/p16_0.jpg", "look": 6, "num": "08"}, "ohanna-camisa": {"nome": "Camisa Ohanna", "cat": "Blusas e camisas", "tec": "Tricoline com elastano, padronagem listrada, oversized", "foto": "img/p18_0.jpg", "look": 7, "num": "09"}, "ohanna-short": {"nome": "Short Ohanna", "cat": "Shorts", "tec": "Jeans médio, comprimento meio de coxa", "foto": "img/p19_0.jpg", "look": 7, "num": "10"}, "dom-cropped": {"nome": "Cropped Dominique", "cat": "Croppeds", "tec": "Sensoriale duplo com lastex nas costas", "foto": "img/p20_0.jpg", "look": 8, "extras": [{"foto": "img/p22_2.jpg", "cor": "vermelho"}], "num": "11"}, "dom-saia": {"nome": "Saia Dominique", "cat": "Saias", "tec": "Sensorialle, crepe de média gramatura, com forro, midi", "foto": "img/p21_0.jpg", "look": 8, "extras": [{"foto": "img/p22_2.jpg", "cor": "vermelho"}, {"foto": "img/p25_1.jpg", "cor": "amarelo"}], "num": "12"}, "dom-bata": {"nome": "Bata Dominique", "cat": "Blusas e camisas", "tec": "Crepe de viscose, detalhe no decote em guipir", "foto": "img/p23_0.jpg", "look": 9, "extras": [{"foto": "img/p25_1.jpg", "cor": "amarelo"}], "num": "13"}, "halley-regata": {"nome": "Regata Halley", "cat": "Regatas", "tec": "Malha texturizada com lurex e aviamento metalizado", "foto": "img/p26_0.jpg", "look": 10, "num": "14"}, "halley-calca": {"nome": "Calça Halley", "cat": "Calças", "tec": "Malha texturizada com lurex, modelagem reta, forrada", "foto": "img/p27_0.jpg", "look": 10, "num": "15"}, "audrey-corset": {"nome": "Corset Audrey", "cat": "Corsets", "tec": "Alfaiataria de média gramatura com elastano, todo duplo", "foto": "img/p28_0.jpg", "look": 11, "num": "16"}, "audrey-saia": {"nome": "Saia Audrey", "cat": "Saias", "tec": "Alfaiataria acetinada, modelagem sereia, longa", "foto": "img/p29_0.jpg", "look": 11, "num": "17"}, "eden-regata": {"nome": "Regata Éden", "cat": "Regatas", "tec": "Viscose com poliamida, toda rebordada por pétalas", "foto": "img/p30_0.jpg", "look": 12, "num": "18"}, "eden-calca": {"nome": "Calça Éden", "cat": "Calças", "tec": "Viscose com poliamida, modelagem reta", "foto": "img/p31_0.jpg", "look": 12, "num": "19"}, "agatha-regata": {"nome": "Regata Ágatha", "cat": "Regatas", "tec": "Crepe Patu com aplicação de renda chantilly", "foto": "img/p32_0.jpg", "look": 13, "num": "20"}, "agatha-calca": {"nome": "Calça Ágatha", "cat": "Calças", "tec": "Crepe Patu, modelagem bootcut", "foto": "img/p33_0.jpg", "look": 13, "num": "21"}, "bony-corset": {"nome": "Corset Bony", "cat": "Corsets", "tec": "Linho todo bordado", "foto": "img/p34_0.jpg", "look": 14, "num": "22"}, "bony-short": {"nome": "Short Saia Bony", "cat": "Shorts", "tec": "Linho todo bordado, forrado", "foto": "img/p35_0.jpg", "look": 14, "num": "23"}, "alba-cropped": {"nome": "Cropped Alba", "cat": "Croppeds", "tec": "Alfaiataria Genova com toque aveludado, ombro só", "foto": "img/p36_0.jpg", "look": 15, "extras": [{"foto": "img/p38_2.jpg", "cor": "branco"}], "num": "24"}, "alba-calca": {"nome": "Calça Alba", "cat": "Calças", "tec": "Alfaiataria Genova com toque aveludado, modelagem reta", "foto": "img/p37_0.jpg", "look": 15, "extras": [{"foto": "img/p38_2.jpg", "cor": "branco"}], "num": "25"}, "ramona-regata": {"nome": "Regata Ramona", "cat": "Regatas", "tec": "Algodão com elastano, peplum", "foto": "img/p39_0.jpg", "look": 16, "num": "26"}, "ramona-calca": {"nome": "Calça Ramona", "cat": "Calças", "tec": "Jeans com elastano, modelagem bootcut", "foto": "img/p40_0.jpg", "look": 16, "num": "27"}, "monaco-camisa": {"nome": "Camisa Mônaco", "cat": "Blusas e camisas", "tec": "Viscose maquinetada com poliamida, todo duplo", "foto": "img/p41_0.jpg", "look": 17, "extras": [{"foto": "img/p43_0.jpg", "cor": "branco"}], "num": "28"}, "monaco-cropped": {"nome": "Cropped Mônaco", "cat": "Croppeds", "tec": "Viscose maquinetada com poliamida", "foto": "img/p44_0.jpg", "look": 17, "extras": [{"foto": "img/p46_0.jpg", "cor": "branco"}], "num": "29"}, "monaco-short": {"nome": "Short Mônaco", "cat": "Shorts", "tec": "Viscose maquinetada com poliamida, forrado", "foto": "img/p45_0.jpg", "look": 17, "extras": [{"foto": "img/p46_0.jpg", "cor": "branco"}], "num": "30"}, "helo-body": {"nome": "Body Helô", "cat": "Bodies", "tec": "Poliamida duplo com aplicação de touch", "foto": "img/p47_0.jpg", "look": 18, "num": "31"}, "helo-saia": {"nome": "Saia Helô", "cat": "Saias", "tec": "Jeans 100%, modelagem tubular midi", "foto": "img/p48_0.jpg", "look": 18, "num": "32"}, "eloise-blusa": {"nome": "Blusa Eloise", "cat": "Blusas e camisas", "tec": "Cotton com sobreposição de tule", "foto": "img/p50_0.jpg", "look": 19, "num": "33"}, "eloise-calca": {"nome": "Calça Eloise", "cat": "Calças", "tec": "Jeans 100%, modelagem barrel", "foto": "img/p51_0.jpg", "look": 19, "num": "34"}, "clarice-regata": {"nome": "Regata Clarice", "cat": "Regatas", "tec": "Alfaiataria de média gramatura com elastano", "foto": "img/p53_0.jpg", "look": 20, "num": "35"}, "clarice-calca": {"nome": "Calça Clarice", "cat": "Calças", "tec": "Alfaiataria de média gramatura, modelagem reta", "foto": "img/p54_0.jpg", "look": 20, "num": "36"}, "isadora": {"nome": "Vestido Isadora", "cat": "Vestidos", "tec": "Crepe com toque de seda, forrado, com tassel", "foto": "img/p55_0.jpg", "look": 21, "num": "37"}, "valentina": {"nome": "Vestido Valentina", "cat": "Vestidos", "tec": "Crepe com toque de seda, forrado, longuete", "foto": "img/p58_0.jpg", "look": 22, "num": "38"}};
+const CHAVE = 'simonelit-celebrate-sacola';
+const ZAP = '553132843022';
+let sacola = {};
+try { sacola = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { sacola = {}; }
+
+const $ = (s, r) => (r || document).querySelector(s);
+
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(sacola)); } catch (e) {} }
+function contar() { return Object.keys(sacola).reduce((t, id) => t + sacola[id], 0); }
+
+function aviso(txt) {
+  const el = $('#aviso');
+  el.textContent = txt;
+  el.classList.add('visivel');
+  clearTimeout(aviso.t);
+  aviso.t = setTimeout(() => el.classList.remove('visivel'), 2200);
+}
+
+function addItem(id) {
+  sacola[id] = (sacola[id] || 0) + 1;
+  salvar(); render();
+  aviso('Nº ' + PECAS[id].num + ' · ' + PECAS[id].nome + ' na sacola');
+}
+
+function mudarQtd(id, delta) {
+  sacola[id] = (sacola[id] || 0) + delta;
+  if (sacola[id] <= 0) delete sacola[id];
+  salvar(); render();
+}
+
+function tirar(id) { delete sacola[id]; salvar(); render(); }
+
+function render() {
+  const n = contar();
+  const contador = $('#contador');
+  contador.textContent = n;
+  contador.style.display = n ? 'inline-grid' : 'none';
+  $('#barra').classList.toggle('visivel', n > 0 && !$('#sacola').classList.contains('aberta'));
+  $('#barra-txt').textContent = n === 1 ? '1 peça na sacola' : n + ' peças na sacola';
+
+  const lista = $('#sacola-itens');
+  const ids = Object.keys(sacola);
+  if (!ids.length) {
+    lista.innerHTML = '<p class="sacola-vazia">Sua sacola está vazia. Escolha as peças nos looks.</p>';
+  } else {
+    lista.innerHTML = ids.map(id => {
+      const p = PECAS[id];
+      return '<div class="item">' +
+        '<img src="' + p.foto + '" alt="' + p.nome + '">' +
+        '<div><p class="item-nome">Nº ' + p.num + ' · ' + p.nome + '</p><p class="item-cat">' + p.cat + '</p>' +
+        '<span class="item-qtd"><button type="button" data-menos="' + id + '" aria-label="Tirar uma">−</button>' +
+        '<span>' + sacola[id] + '</span>' +
+        '<button type="button" data-mais="' + id + '" aria-label="Somar uma">+</button></span></div>' +
+        '<button type="button" class="item-x" data-tirar="' + id + '">remover</button>' +
+        '</div>';
+    }).join('');
+  }
+  $('#sacola-total').textContent = n === 1 ? '1 peça' : n + ' peças';
+  $('#btn-finalizar').disabled = !n;
+  $('#btn-finalizar').style.opacity = n ? 1 : .45;
+  $('#btn-finalizar').style.pointerEvents = n ? 'auto' : 'none';
+}
+
+function msgPedido() {
+  const linhas = Object.keys(sacola).map(id => '• Nº ' + PECAS[id].num + ' · ' + PECAS[id].nome + ' (' + sacola[id] + 'x)');
+  const n = contar();
+  return 'Olá! Vim pela lojinha da cápsula Celebrate e quero encomendar:\n' + linhas.join('\n') +
+    '\n\nSão ' + n + (n === 1 ? ' peça' : ' peças') + '. Pode me passar preço e tamanhos disponíveis?';
+}
+
+function linkPedido() { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msgPedido()); }
+
+function abrirSacola() { $('#sacola').classList.add('aberta'); render(); }
+function fecharSacola() { $('#sacola').classList.remove('aberta'); render(); }
+
+function abrirDetalhe(id) {
+  const p = PECAS[id];
+  $('#detalhe-img').src = p.foto;
+  $('#detalhe-img').alt = p.nome;
+  $('#detalhe-cat').textContent = p.cat + ' · Nº ' + p.num;
+  $('#detalhe-nome').textContent = p.nome;
+  $('#detalhe-tec').textContent = p.tec;
+  const blocoCor = $('#detalhe-cor');
+  const extras = p.extras || [];
+  if (extras.length) {
+    blocoCor.innerHTML = extras.map(function (e) {
+      return '<div><img src="' + e.foto + '" alt="' + p.nome + ' em ' + e.cor + '">' +
+        '<p>Também em ' + e.cor + '</p></div>';
+    }).join('');
+    blocoCor.classList.add('visivel');
+  } else {
+    blocoCor.classList.remove('visivel');
+    blocoCor.innerHTML = '';
+  }
+  $('#detalhe-add').dataset.add = id;
+  $('#detalhe-zap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Olá! Queria saber mais sobre a peça Nº ' + p.num + ' · ' + p.nome + ' da cápsula Celebrate.');
+  $('#detalhe').classList.add('aberta');
+}
+function fecharDetalhe() { $('#detalhe').classList.remove('aberta'); }
+
+document.addEventListener('click', function (ev) {
+  const t = ev.target.closest('[data-add],[data-abrir],[data-mais],[data-menos],[data-tirar]');
+  if (!t) return;
+  if (t.dataset.add) { addItem(t.dataset.add); if (t.id !== 'detalhe-add') fecharDetalhe(); }
+  else if (t.dataset.abrir) abrirDetalhe(t.dataset.abrir);
+  else if (t.dataset.mais) mudarQtd(t.dataset.mais, 1);
+  else if (t.dataset.menos) mudarQtd(t.dataset.menos, -1);
+  else if (t.dataset.tirar) tirar(t.dataset.tirar);
+});
+
+$('#abrir-sacola').addEventListener('click', abrirSacola);
+$('#fechar-sacola').addEventListener('click', fecharSacola);
+$('#sacola-fundo').addEventListener('click', fecharSacola);
+$('#fechar-detalhe').addEventListener('click', fecharDetalhe);
+$('#detalhe-fundo').addEventListener('click', fecharDetalhe);
+$('#btn-finalizar').addEventListener('click', function () { window.open(linkPedido(), '_blank', 'noopener'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fecharSacola(); fecharDetalhe(); } });
+
+render();
+
+</script>
+</body>
+</html>
