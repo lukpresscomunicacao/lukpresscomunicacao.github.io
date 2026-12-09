@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a86363">
+<title>Espaço LZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#a86363;--rosa-claro:#b87373;--branco:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--branco);background:#8d5a5a;-webkit-font-smoothing:antialiased}
+  body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('fundo.png') center/cover no-repeat}
+  body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.45)}
+  .pagina{max-width:448px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 24px}
+  header.topo{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 8px 24px;text-align:center}
+  .logo{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .logo img{width:100%;height:auto;display:block}
+  .topo h1{font-size:26px;font-weight:700;letter-spacing:.2px}
+  .topo p{font-size:14px;font-weight:400;opacity:.95}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;background:rgba(168,99,99,.88);border:0;border-radius:10px;color:#fff;font-family:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s ease}
+  .btn:hover{background:rgba(184,115,115,.95)}
+  .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .btn.largo{grid-column:1 / -1}
+  .btn.estreito{grid-column:1 / -1;justify-self:center;min-height:40px;padding:8px 18px;font-size:13px;background:rgba(168,99,99,.75)}
+  .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .cartao{margin-top:12px;padding:16px;border-radius:12px;background:rgba(168,99,99,.85)}
+  .cartao .rotulo{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin-bottom:10px}
+  .cartao .rotulo svg{width:16px;height:16px}
+  .cartao p{font-size:13.5px;line-height:1.5}
+  .cartao .btn{background:rgba(255,255,255,.16);margin-top:10px;width:100%}
+  .cartao .btn:hover{background:rgba(255,255,255,.24)}
+  .mapa{margin-top:12px;border-radius:8px;overflow:hidden;line-height:0;background:rgba(0,0,0,.15)}
+  .mapa iframe{width:100%;height:170px;border:0;display:block}
+  .ver-mapa{display:inline-block;margin-top:10px;font-size:12.5px;color:#fff;text-decoration:underline;text-underline-offset:2px}
+  .telefone{display:inline-block;margin-top:6px;color:#fff;text-decoration:none;font-size:13.5px}
+  .qr-bloco{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .qr-bloco img{width:180px;height:180px;display:block;border-radius:6px;background:#fff;padding:6px}
+  .qr-bloco span{font-size:12.5px;opacity:.95}
+  footer{margin-top:auto;padding:22px 8px 4px;text-align:center;font-size:12px}
+  footer a{color:#fff;text-decoration:none;opacity:.9}
+  footer a:hover{text-decoration:underline}
+  .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(0,0,0,.82);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:10}
+  .aviso.visivel{opacity:1;transform:translate(-50%,0)}
+  @media print{
+    body{background:#fff;color:#222}
+    body::before,body::after{display:none}
+    .pagina{max-width:100%}
+    .topo h1,.topo p{color:#222}
+    .btn,.cartao{background:#fff !important;color:#222 !important;border:1px solid #d9c3c3}
+    .btn svg{color:#a86363}
+    .cartao .btn{background:#f7eeee !important}
+    .acoes,.aviso{display:none !important}
+    .mapa iframe{height:150px}
+    footer a{color:#222}
+    a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <div class="logo"><img src="logo.png" alt="Espaço LZ"></div>
+    <h1>Espaço LZ</h1>
+    <p>Loja de moda feminina</p>
+  </header>
+
+  <nav class="grade" aria-label="Links do cartão">
+    <a class="btn" href="http://www.espacolz.com.br/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 2.6 15.3 0 18"/><path d="M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
+      Ver site
+    </a>
+    <a class="btn" href="https://tr.ee/g19HbjiiXz" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.3-4.5A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9.2 8.9c.4 0 .8.7 1 1.4.1.4-.5.7-.5 1.1 0 .7 1.5 2.2 2.2 2.2.4 0 .7-.6 1.1-.5.7.2 1.4.6 1.4 1 0 .9-.9 1.3-1.8 1.3-2.5 0-5-2.5-5-5 0-.9.4-1.5 1.6-1.5z"/></svg>
+      WhatsApp
+    </a>
+    <a class="btn" href="https://maps.app.goo.gl/zQ6ZPXqEaEUt2N1d9?g_st=ac" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a class="btn" href="https://www.facebook.com/share/1922aiXpKg/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h-2.2C10.7 4 9.5 5.3 9.5 7.4V10H7v3h2.5v7h3v-7h2.4l.5-3h-2.9V7.6c0-.4.2-.6.6-.6H15z"/></svg>
+      Facebook
+    </a>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-19.938119%2C-43.936369" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 3.8 10.4l7 2.8 2.8 7z"/></svg>
+      Rota
+    </a>
+    <a class="btn" href="https://tr.ee/JyqRQc-WJf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M5 18 4 9l5 3 3-6 3 6 5-3-1 9"/></svg>
+      Grupo Vip
+    </a>
+  </nav>
+
+  <div class="acoes">
+    <button class="btn largo" type="button" id="compartilhar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="12" r="2.3"/><circle cx="17.5" cy="5.8" r="2.3"/><circle cx="17.5" cy="18.2" r="2.3"/><path d="M8.1 10.9 15.4 7M8.1 13.1l7.3 3.9"/></svg>
+      Compartilhar cartão
+    </button>
+    <button class="btn largo" type="button" id="salvar-contato">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10"/><path d="M8.5 10 12 13.5 15.5 10"/><path d="M4.5 16.5v2.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></svg>
+      Salvar contato no celular
+    </button>
+    <button class="btn estreito" type="button" id="salvar-pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 13h5M9.5 16.5h5"/></svg>
+      Salvar em PDF
+    </button>
+  </div>
+
+  <section class="cartao">
+    <div class="rotulo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>
+      Vídeo
+    </div>
+    <a class="btn" href="https://www.instagram.com/p/DfxWcUulABh/?knvt=ZmI3YnM0cWg0aG9y" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></svg>
+      Conheça a nossa Loja
+    </a>
+  </section>
+
+  <section class="cartao">
+    <div class="rotulo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      Endereço
+    </div>
+    <p>R. Antônio de Albuquerque, 607 - Funcionários, Belo Horizonte - MG, 30112-011, Brasil</p>
+    <a class="telefone" href="tel:+553136564850">(31) 3656-4850</a>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps?q=-19.938119%2C-43.936369&amp;output=embed" loading="lazy" title="Mapa do Espaço LZ" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <a class="ver-mapa" href="https://maps.google.com/?cid=6385428750888853263&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Ver no mapa</a>
+  </section>
+
+  <section class="cartao qr-bloco">
+    <div class="rotulo" style="align-self:flex-start">Compartilhe este cartão</div>
+    <img src="qr.png" alt="QR Code do cartão">
+    <span>Aponte a câmera do celular para abrir.</span>
+  </section>
+
+  <footer>
+    <a href="https://www.instagram.com/lukpresscomunicacao/" target="_blank" rel="noopener">Desenvolvido por Lukpress Comunicação</a>
+  </footer>
+</div>
+
+<div class="aviso" id="aviso">Link copiado</div>
+
+<script>
+(function(){
+  var url = 'https://lukpresscomunicacao.github.io/cartao/';
+  var aviso = document.getElementById('aviso');
+  var timer = null;
+
+  function mostrarAviso(texto){
+    aviso.textContent = texto;
+    aviso.classList.add('visivel');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ aviso.classList.remove('visivel'); }, 2200);
+  }
+
+  document.getElementById('compartilhar').addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({title:'Espaço LZ', text:'Cartão de visitas digital', url:url}).catch(function(){});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ mostrarAviso('Link copiado'); },
+        function(){ mostrarAviso(url); });
+      return;
+    }
+    mostrarAviso(url);
+  });
+
+  document.getElementById('salvar-contato').addEventListener('click', function(){
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Espaço LZ',
+      'ORG:Espaço LZ',
+      'TEL;TYPE=WORK,VOICE:+553136564850',
+      'URL:http://www.espacolz.com.br/',
+      'ADR;TYPE=WORK:;;R. Antônio de Albuquerque, 607 - Funcionários;Belo Horizonte;MG;30112-011;Brasil',
+      'NOTE:Loja de moda feminina',
+      'END:VCARD'
+    ].join('\r\n');
+    var blob = new Blob([vcard], {type:'text/vcard;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'espaco-lz.vcf';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    mostrarAviso('Contato baixado');
+  });
+
+  document.getElementById('salvar-pdf').addEventListener('click', function(){
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
