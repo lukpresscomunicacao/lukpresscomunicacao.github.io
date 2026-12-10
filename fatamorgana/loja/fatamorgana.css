@@ -25,3 +25,9 @@
 .detalhe-peca button:hover{background:var(--text);color:var(--bg)}
 .contato-lista .contato-item strong{font-size:14px}
 @media (max-width:640px){.detalhe-peca button{padding:6px 11px;font-size:11px}}
+
+/* GRUPO VIP: os três botões de contato lado a lado no celular */
+@media (max-width:480px){
+  .biz-actions{gap:var(--space-2)}
+  .biz-actions .button{padding:0 var(--space-4);font-size:13px;min-height:44px}
+}
