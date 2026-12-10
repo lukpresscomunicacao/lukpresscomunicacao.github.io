@@ -7,10 +7,357 @@
 <meta name="description" content="A coleção Riviera, fim de ano da Farfalle: 28 peças em 17 looks, com as fotos do lookbook e os preços. Tamanhos e entrega com a loja.">
 <meta property="og:title" content="Coleção Riviera · Farfalle">
 <meta property="og:description" content="28 peças em 17 looks. Fim de ano da Farfalle.">
-<meta property="og:image" content="img/p02_0.jpg">
+<meta property="og:image" content="p02_0.jpg">
 <meta name="theme-color" content="#2b1d18">
-<link rel="stylesheet" href="/_assets/jota-sites-1.0.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ---- base: design system ---- */
+
+/* Jota Sites design system 1.0. Editorial report pages: centered sections, one takeaway headline each, big light numbers,
+   thick pill bars. Pick a palette with <body data-palette>; status colors (data-status) mean urgency; compose pages from the classes below. */
+
+/* Fraunces (SIL OFL 1.1, The Fraunces Project Authors): display face of the warm palettes */
+
+:root {
+	--font-display: var(--font);
+	--font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+	/* Jota Design System primitives (Figma "Jota Design System", Primitives). Pages never use them directly. */
+	--preto-50: #f5f5f5; --preto-100: #eef0f1; --preto-200: #d8dcdf; --preto-300: #aeb5ba; --preto-400: #7f8990;
+	--preto-500: #5a656d; --preto-600: #262e33; --preto-700: #1c2327; --preto-800: #14191c; --preto-900: #0e1417;
+	--creme-50: #fefefd; --creme-400: #f6f3e5; --creme-600: #d1cebc; --creme-700: #aaa799;
+	--vermelho-100: #ffe4e8; --vermelho-300: #ffa5b3; --vermelho-500: #ff4b66; --vermelho-600: #db4158; --vermelho-700: #b33547;
+	--ambar-100: #fff6da; --ambar-500: #ffc107; --ambar-800: #8a6804; --ambar-900: #614903;
+	--azul-100: #d9ebff; --azul-500: #007bfc; --azul-600: #006ad9;
+	--verde-100: #e2f0e4; --verde-300: #9ecda7; --verde-500: #3c9a4e; --verde-600: #348443;
+
+	/* Semantic, from the DS light mode: background/surface, /primary, /secondary, /inverted; content/primary, /secondary */
+	--bg: var(--preto-50);
+	--bg-alt: var(--preto-100);
+	--bg-dark: var(--preto-600);
+	--surface: var(--creme-50);
+	--border: color-mix(in srgb, var(--preto-600) 10%, transparent);
+	--rule: var(--preto-600);
+	--text: var(--preto-700);
+	--text-muted: var(--preto-500);
+	--text-subtle: var(--preto-400);
+
+	/* Neutral on purpose (graphite and creme, no brand yellow): the status colors are the only colors */
+	--accent: var(--creme-700);
+	--accent-ink: var(--preto-700);
+
+	--positive: var(--verde-600);
+	--negative: var(--vermelho-600);
+	--bar: var(--preto-200);
+	--bar-focus: var(--preto-600);
+	--bar-alt: var(--creme-700);
+
+	/* Status: the same four levels on cards, bands, rows and counts. The solid tone fills dots, pills and bars;
+	   -ink is its text on light backgrounds (DS content/negative, content/positive); -soft tints a card (DS background/*). */
+	--critical: var(--vermelho-500); --critical-ink: var(--vermelho-700); --critical-soft: var(--vermelho-100);
+	--warning: var(--ambar-500); --warning-ink: var(--ambar-800); --warning-soft: var(--ambar-100);
+	--info: var(--azul-500); --info-ink: var(--azul-600); --info-soft: var(--azul-100);
+	--ok: var(--verde-500); --ok-ink: var(--verde-600); --ok-soft: var(--verde-100);
+
+	/* DS space/* and radius/* (4 8 12 16 24 40 96; radius m 16, l 24) */
+	--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+	--space-6: 32px; --space-7: 40px; --space-8: 64px; --space-9: 96px;
+	--radius: 24px;
+	--width: 880px;
+	--gutter: clamp(24px, 5vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5;
+	font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+img, svg, canvas { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong { font-weight: 500; color: var(--text); }
+mark { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 22%, transparent) 60%); color: inherit; white-space: nowrap; }
+
+/* Top navigation */
+.topnav { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-5); padding: calc(var(--space-3) + env(safe-area-inset-top)) calc(var(--gutter) + env(safe-area-inset-right)) var(--space-3) calc(var(--gutter) + env(safe-area-inset-left));
+	background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); font-size: 13px; }
+.topnav-title { font-weight: 500; white-space: nowrap; justify-self: start; min-width: 0; max-width: 100%; overflow: hidden; }
+.topnav-links { grid-column: 2; display: flex; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; }
+.topnav-cta { grid-column: 3; justify-self: end; }
+.topnav-links a { color: var(--text-muted); text-decoration: none; white-space: nowrap; }
+.topnav-links a:hover { color: var(--text); }
+.topnav-cta { display: inline-flex; align-items: center; gap: var(--space-2); padding: 7px 14px; border-radius: 999px; background: var(--text);
+	color: #fff; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.topnav-cta:has(.count) { padding-right: 6px; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--critical);
+	color: #fff; font-size: 12px; font-weight: 700; }
+
+/* Sections: full-width bands with a centered column */
+.band { padding: var(--space-9) var(--gutter); }
+.band.is-alt { background: var(--bg-alt); }
+.band.is-dark { background: var(--bg-dark); color: var(--preto-50); --text: var(--preto-50); --text-muted: var(--preto-300); --text-subtle: var(--preto-400);
+	--border: color-mix(in srgb, var(--preto-100) 10%, transparent); --bar: var(--preto-500); --bar-focus: var(--preto-50); --positive: var(--verde-300);
+	--negative: var(--vermelho-300); --accent: var(--creme-600); --accent-ink: var(--preto-700); }
+.wrap { max-width: var(--width); margin: 0 auto; }
+.band-head { display: grid; justify-items: center; gap: var(--space-4); text-align: center; margin-bottom: var(--space-8); }
+.eyebrow { display: inline-block; max-width: 48ch; text-wrap: balance; font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+	text-transform: uppercase; color: var(--text-muted); }
+.eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: var(--space-2); vertical-align: 1px; border-radius: 50%; background: var(--accent); }
+.headline { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance; }
+.lede { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); color: var(--text-muted); max-width: 44ch; text-wrap: balance; }
+.subhead { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); font-weight: 500; letter-spacing: -0.02em; text-align: center; margin: var(--space-8) 0 var(--space-3); }
+.note { margin-top: var(--space-5); font-size: 12px; color: var(--text-muted); max-width: 62ch; }
+.note.is-center { margin-inline: auto; text-align: center; }
+
+/* Hero figure: the page's one giant number */
+.hero { padding-top: var(--space-8); text-align: center; }
+.hero .wrap > .eyebrow { display: table; margin: 0 auto var(--space-3); }
+.hero .wrap > .hero-title { margin-bottom: var(--space-5); }
+.hero .band-head { margin-bottom: 0; gap: var(--space-3); }
+.band-head:has(+ .big-number) { margin-bottom: 0; }
+.hero-title { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 500; letter-spacing: -0.02em; }
+.big-number { display: flex; align-items: flex-start; justify-content: center; font-weight: 400; letter-spacing: -0.06em; line-height: 0.9;
+	font-size: clamp(4.25rem, 1.5rem + 11vw, 10rem); white-space: nowrap; }
+.big-number .cur { font-size: 0.32em; letter-spacing: -0.02em; color: var(--text-muted); margin: 0.12em 0.08em 0 0; }
+.big-number .dec { align-self: flex-end; font-size: 0.32em; letter-spacing: -0.02em; color: var(--text-muted); margin: 0 0 0.04em 0.02em; }
+.big-number.is-negative { color: var(--negative); }
+.big-number.is-positive { color: var(--positive); }
+.band.is-dark .big-number.is-negative { background: linear-gradient(180deg, #fff 0%, var(--negative) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.band-head + .big-number { margin-top: var(--space-6); }
+.big-caption { max-width: 40ch; margin: var(--space-5) auto 0; text-align: center; color: var(--text-muted); font-size: 1.0625rem; text-wrap: balance; }
+
+/* Stat row: secondary figures, divided, no boxes */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: var(--space-7); }
+.stat { display: grid; justify-items: center; align-content: start; gap: var(--space-1); padding: 0 var(--space-4); text-align: center; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.stat-value { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); letter-spacing: -0.03em; white-space: nowrap; }
+.stat-note { font-size: 11.5px; color: var(--text-muted); max-width: 20ch; }
+a.stat.is-alerts { color: inherit; text-decoration: none; }
+.stat.is-alerts .stat-value { display: inline-flex; align-items: center; gap: var(--space-2); border-bottom: 2px solid var(--critical); }
+.stat.is-alerts .stat-value b { display: inline-grid; place-items: center; min-width: 1.3em; height: 1.3em; padding: 0 0.3em; border-radius: 999px;
+	background: var(--critical); color: #fff; font-weight: 500; font-size: 0.85em; }
+.stat.is-alerts:hover .stat-value, .stat.is-alerts:focus-visible .stat-value { border-bottom-color: var(--text); }
+.band[data-status="critical"] .eyebrow::before { background: var(--critical); }
+.band[data-status="warning"] .eyebrow::before { background: var(--warning); }
+.band[data-status="info"] .eyebrow::before { background: var(--info); }
+.band[data-status="ok"] .eyebrow::before { background: var(--ok); }
+.band:target .band-head .eyebrow::before { animation: jota-ping 1.2s ease-out 2; }
+@keyframes jota-ping { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 40%, transparent); } }
+
+/* Split: two shares of a whole as big blocks */
+.split { display: flex; gap: var(--space-1); margin-top: var(--space-7); text-align: left; }
+.split-part { flex: 0 0 calc(var(--share) - 2px); min-width: 0; display: flex; flex-direction: column; }
+.split-part > .split-label { flex: 1; }
+.split-label { font-size: 12px; font-weight: 500; }
+.split-label small { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.split-block { margin-top: var(--space-2); height: clamp(64px, 9vw, 88px); border-radius: 14px; background: var(--bar-focus); color: var(--bg);
+	display: flex; align-items: flex-end; padding: var(--space-3) var(--space-4); font-size: clamp(1.25rem, 1rem + 1vw, 2rem); letter-spacing: -0.04em; }
+.split-part.is-accent .split-block { background: var(--accent); color: var(--accent-ink); }
+
+/* Decisions: 2x2 grid, the most urgent first, each colored by its status */
+.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.decision { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); border-radius: var(--radius); background: var(--surface);
+	border: 1px solid var(--border); }
+.decision[data-status] { --status: var(--info); --status-ink: var(--info-ink); --status-soft: var(--info-soft); --status-on: #fff;
+	background: linear-gradient(var(--status-soft), var(--surface) 70%); border-color: color-mix(in srgb, var(--status) 28%, var(--border));
+	box-shadow: inset 4px 0 0 var(--status); }
+.decision[data-status="critical"] { --status: var(--critical); --status-ink: var(--critical-ink); --status-soft: var(--critical-soft); }
+.decision[data-status="warning"] { --status: var(--warning); --status-ink: var(--warning-ink); --status-soft: var(--warning-soft); --status-on: var(--ambar-900); }
+.decision[data-status="ok"] { --status: var(--ok); --status-ink: var(--ok-ink); --status-soft: var(--ok-soft); }
+.decision[data-status] .decision-kind { color: var(--status-ink); }
+.decision[data-status] .decision-kind b { background: var(--status); color: var(--status-on); }
+.decision[data-status] .decision-kind::after { margin-left: auto; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--status); color: var(--status-on);
+	font-weight: 700; letter-spacing: 0.08em; content: "● Acompanhar"; }
+.decision[data-status="critical"] .decision-kind::after { content: "● Urgente"; }
+.decision[data-status="warning"] .decision-kind::after { content: "● Atenção"; }
+.decision[data-status="ok"] .decision-kind::after { content: "● Em dia"; }
+.decision[data-status] .decision-figure { color: var(--status-ink); }
+.decision-kind { display: flex; align-items: center; gap: var(--space-2); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.decision-kind b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg);
+	font-size: 11px; letter-spacing: 0; }
+.decision-title { margin-top: var(--space-3); font-size: 1.1875rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; }
+.decision-figure { margin-top: var(--space-2); font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+.decision-unit { font-size: 12px; color: var(--text-muted); }
+.decision-text { font-size: 13px; color: var(--text-muted); max-width: 42ch; }
+.proof { margin-top: auto; padding-top: var(--space-5); font-size: 12.5px; font-weight: 500; text-decoration: none; }
+.proof span { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.proof::after { content: " ↓"; }
+
+/* Ranked bars: one row per item, label | thick pill bar | value */
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); font-size: 11.5px; color: var(--text-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--key, var(--bar)); }
+.rows { border-top: 1px solid var(--border); }
+.row { display: grid; grid-template-columns: minmax(110px, 2fr) minmax(0, 5fr) minmax(88px, auto); gap: var(--space-5); align-items: center;
+	padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.row-label { font-size: 13.5px; font-weight: 500; min-width: 0; }
+.row-label small, .row-value small { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.row-value { text-align: right; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.bar { height: 14px; width: max(14px, var(--value)); border-radius: 999px; background: var(--bar); }
+.row[data-tone="focus"] .bar { background: var(--bar-focus); }
+.row[data-tone="accent"] .bar { background: var(--accent); }
+.row[data-tone="alt"] .bar { background: var(--bar-alt); }
+.row[data-tone="negative"] .bar { background: var(--negative); }
+.row[data-tone="negative"] .row-label, .row[data-tone="negative"] .row-value { color: var(--negative); }
+.row[data-tone="positive"] .bar { background: var(--positive); }
+.row[data-tone="warning"] .bar, .row[data-tone="warning"] .span { background: var(--warning); }
+.row[data-tone="warning"] .row-value { color: var(--warning-ink); }
+.row.is-total { border-top: 1px solid var(--rule); }
+.row.is-total .bar { background: var(--bar-focus); }
+
+/* Diverging bars around zero: --value is the share of the half */
+.row.is-diverge .track { position: relative; height: 14px; }
+.row.is-diverge .track::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1px solid var(--text-subtle); }
+.row.is-diverge .bar { position: absolute; top: 0; left: 50%; width: max(14px, calc(var(--value) / 2)); background: var(--positive); }
+.row.is-diverge[data-tone="negative"] .bar { left: auto; right: 50%; background: var(--negative); }
+
+/* Paired bars: before (top, muted) and now (bottom) */
+.pair { display: grid; gap: 5px; }
+.pair .bar { height: 8px; }
+.row .pair .bar { background: var(--bar); }
+.row .pair .bar + .bar { background: var(--bar-focus); }
+.row[data-tone="negative"] .pair .bar + .bar { background: var(--negative); }
+
+/* Timeline bars: from today to a date (--to), as a share of the axis */
+.span { height: 14px; width: max(14px, var(--to)); border-radius: 999px; background: var(--bar); }
+.row[data-tone="focus"] .span { background: var(--bar-focus); }
+.axis { display: flex; justify-content: space-between; grid-column: 2; font-size: 10.5px; color: var(--text-subtle); padding-top: var(--space-2); }
+
+/* Composition: one segmented bar of pills, then two columns of rows */
+.stack { display: flex; gap: 3px; height: 16px; }
+.stack i { flex: 0 0 calc(var(--share) - 3px); border-radius: 999px; background: var(--seg, var(--bar-focus)); }
+.stack-caption { display: flex; justify-content: space-between; margin-top: var(--space-2); font-size: 11px; color: var(--text-muted); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); margin-top: var(--space-7); }
+.column-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--rule); font-size: 14px; font-weight: 500; }
+.column-head small { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.columns .rows { border-top: 0; }
+.columns .row { grid-template-columns: minmax(80px, 1.2fr) minmax(0, 2fr) auto; gap: var(--space-4); }
+
+/* Notes and definitions */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.card { padding: var(--space-5); border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.card-kind { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.card-title { margin: var(--space-1) 0; font-size: 15px; font-weight: 500; }
+.card p:last-child { font-size: 12.5px; color: var(--text-muted); }
+.terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-7); }
+.term { border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+.term h3 { font-size: 13.5px; font-weight: 500; margin-bottom: var(--space-1); }
+.term p { font-size: 12.5px; color: var(--text-muted); }
+
+/* Data behind the page */
+details.data { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--border); }
+details.data > summary { display: flex; justify-content: space-between; padding: var(--space-4) 0; cursor: pointer; list-style: none; font-weight: 500; }
+details.data > summary::-webkit-details-marker { display: none; }
+details.data > summary::after { content: "⌄"; color: var(--text-muted); }
+details.data[open] > summary::after { content: "⌃"; }
+.table-wrap { overflow-x: auto; padding-bottom: var(--space-5); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); padding: var(--space-2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: var(--space-2); border-bottom: 1px solid var(--border); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.sources { margin-top: var(--space-6); display: grid; gap: var(--space-2); font-size: 11.5px; color: var(--text-muted); max-width: 64ch; }
+
+/* Display face: titles and dish names */
+.headline, .subhead, .hero-title, .biz-name, .feature h3, .menu-name { font-family: var(--font-display); }
+
+/* Palettes: <body data-palette="..."> picks one; never set these tokens by hand */
+[data-palette="cantina"], [data-palette="cafe"] { --font-display: "Fraunces", Georgia, "Times New Roman", serif; }
+[data-palette="cantina"] :is(.headline, .biz-name, .subhead), [data-palette="cafe"] :is(.headline, .biz-name, .subhead) { font-weight: 400; letter-spacing: -0.02em; }
+[data-palette="cantina"] { --bg: #fbf6ee; --bg-alt: #f3eadb; --bg-dark: #2b1a14; --border: #e6d9c4; --rule: #3a2a20;
+	--text: #2b1a14; --text-muted: #6f5a4b; --text-subtle: #a08a78; --accent: #b3352a; --accent-ink: #fff8ef;
+	--bar-focus: #2b1a14; --bar-alt: #5f6f3a; --bar: #cdbfaa; }
+[data-palette="cafe"] { --bg: #f8f4ee; --bg-alt: #efe6da; --bg-dark: #1f1612; --border: #e3d8c9; --rule: #33261f;
+	--text: #241a15; --text-muted: #6b5a4f; --text-subtle: #9c8b7e; --accent: #c8873a; --accent-ink: #1f1612;
+	--bar-focus: #3b2a20; --bar-alt: #8a5a2b; --bar: #d4c7b6; }
+[data-palette="natural"] { --bg: #f6f7f2; --bg-alt: #e9ede2; --bg-dark: #1c2a20; --border: #dde3d4; --rule: #24342a;
+	--text: #1c2a20; --text-muted: #56655a; --text-subtle: #8c998f; --accent: #3f7a4f; --accent-ink: #ffffff;
+	--bar-focus: #1c2a20; --bar-alt: #8a9a5b; --bar: #c7d0c0; }
+[data-palette="oceano"] { --bg: #f5f8fa; --bg-alt: #e7eef3; --bg-dark: #0f1d2b; --border: #d8e2ea; --rule: #1b2c3d;
+	--text: #10202f; --text-muted: #51626f; --text-subtle: #8a99a6; --accent: #1f6fa8; --accent-ink: #ffffff;
+	--bar-focus: #10202f; --bar-alt: #4f9bc4; --bar: #c4d2dd; }
+[data-palette="rosa"] { --bg: #fcf7f6; --bg-alt: #f5e9e7; --bg-dark: #2a1719; --border: #ecdcd9; --rule: #3a2427;
+	--text: #2a1719; --text-muted: #6e5659; --text-subtle: #a3898c; --accent: #c2516a; --accent-ink: #ffffff;
+	--bar-focus: #2a1719; --bar-alt: #b88a5a; --bar: #dcc9c6; }
+
+/* Business pages: a place, a menu, a product */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-6);
+	border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 500; text-decoration: none; }
+.button.is-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--rule); }
+.biz-hero { padding-top: var(--space-9); text-align: center; }
+.biz-hero .eyebrow { display: table; margin: 0 auto var(--space-5); }
+.biz-name { font-size: clamp(2.75rem, 1.4rem + 5.5vw, 6rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
+.biz-tagline { max-width: 34ch; margin: var(--space-5) auto 0; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem); color: var(--text-muted); text-wrap: balance; }
+.biz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+.biz-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-6); font-size: 13px; color: var(--text-muted); }
+.biz-facts span + span::before { content: "·"; margin-right: var(--space-5); color: var(--text-subtle); }
+.photo { margin: var(--space-7) 0 0; }
+.photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.photo figcaption { margin-top: var(--space-2); font-size: 11.5px; color: var(--text-subtle); }
+
+.menu { columns: 2; column-gap: var(--space-8); max-width: 920px; margin-inline: auto; }
+.menu-section { break-inside: avoid; margin-bottom: var(--space-8); }
+.menu-section.is-wide { column-span: all; }
+.menu-item > :not(.menu-name):not(.menu-price) { display: none; }
+.menu-title { padding-bottom: var(--space-3); border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-item { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.menu-item::after { content: ""; order: 1; flex: 1; min-width: var(--space-5); border-bottom: 1px dotted var(--text-subtle); transform: translateY(-4px); }
+.menu-name { order: 0; font-size: 1.0625rem; font-weight: 500; }
+.menu-name small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.menu-price { order: 2; font-size: 1.0625rem; white-space: nowrap; }
+.menu-item.is-signature .menu-name::before { content: "★ "; color: var(--accent); }
+
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.feature { border-top: 2px solid var(--accent); padding-top: var(--space-4); }
+.feature h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: var(--space-2); }
+.feature p { font-size: 13.5px; color: var(--text-muted); }
+
+.visit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.visit-item { padding: var(--space-5); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.band.is-dark .visit-item { background: rgb(255 255 255 / 0.05); }
+.visit-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-subtle); }
+.visit-value { margin-top: var(--space-2); font-size: 1.1875rem; font-weight: 500; }
+.visit-note { margin-top: var(--space-1); font-size: 12.5px; color: var(--text-muted); }
+.hours { list-style: none; margin: var(--space-2) 0 0; padding: 0; font-size: 13.5px; }
+.hours li { display: flex; justify-content: space-between; gap: var(--space-3); padding: 6px 0; border-bottom: 1px solid var(--border); }
+.hours li:last-child { border-bottom: 0; }
+.hours .is-closed { color: var(--text-subtle); }
+.visit + .cta, .menu + .cta, .features + .cta { margin-top: var(--space-7); }
+.cta { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+
+/* Signed values */
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+
+@media (max-width: 720px) {
+	body { font-size: 14px; }
+	.band { padding: var(--space-8) var(--gutter); }
+	.band-head { margin-bottom: var(--space-6); }
+	.topnav { grid-template-columns: 1fr auto; }
+	.topnav-links { display: none; }
+	.topnav-cta { grid-column: 2; }
+	.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
+	.stat:nth-child(odd) { border-left: 0; }
+	.decisions, .cards, .columns { grid-template-columns: minmax(0, 1fr); }
+	.decision { padding: var(--space-5); }
+	.terms { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+	.row, .columns .row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); }
+	.row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+	.axis { grid-column: 1 / -1; }
+	.features, .visit { grid-template-columns: minmax(0, 1fr); }
+	.menu { columns: 1; }
+	.biz-facts span + span::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+
+/* ---- Farfalle ---- */
+
 :root {
   --bg: #f8f3ea; --bg-alt: #efe4d4; --surface: #fffdf8;
   --text: #2b1d18; --text-muted: #6d5a4c; --text-subtle: #9c8877;
@@ -154,9 +501,9 @@ body { background: var(--bg); color: var(--text); }
       <span>Preço no lookbook</span>
     </p>
     <div class="hero-strip">
-      <img src="img/p02_0.jpg" width="1080" height="1440" alt="Conjunto Antonia">
-      <img src="img/p13_0.jpg" width="1080" height="1440" alt="Vestido Lorena">
-      <img src="img/p25_0.jpg" width="1080" height="1440" alt="Vestido Luciana">
+      <img src="p02_0.jpg" width="1080" height="1440" alt="Conjunto Antonia">
+      <img src="p13_0.jpg" width="1080" height="1440" alt="Vestido Lorena">
+      <img src="p25_0.jpg" width="1080" height="1440" alt="Vestido Luciana">
     </div>
   </header>
 
@@ -205,7 +552,7 @@ body { background: var(--bg); color: var(--text); }
       <div class="grade">
       <article class="peca" data-cat="Conjuntos">
         <button class="peca-foto" type="button" data-abrir="conjunto-antonia" aria-label="Ver Conjunto Antonia">
-          <img src="img/p02_0.jpg" alt="Conjunto Antonia" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p02_0.jpg" alt="Conjunto Antonia" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">01</span>
         </button>
         <p class="peca-cat">Conjuntos</p>
@@ -216,7 +563,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Corsets">
         <button class="peca-foto" type="button" data-abrir="corset-nathalia" aria-label="Ver Corset Nathalia">
-          <img src="img/p03_0.jpg" alt="Corset Nathalia" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p03_0.jpg" alt="Corset Nathalia" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">02</span>
         </button>
         <p class="peca-cat">Corsets</p>
@@ -227,7 +574,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-estampada-liz" aria-label="Ver Calça Estampada Liz">
-          <img src="img/p03_0.jpg" alt="Calça Estampada Liz" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p03_0.jpg" alt="Calça Estampada Liz" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">03</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -238,7 +585,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-sasha" aria-label="Ver Blusa Sasha">
-          <img src="img/p05_0.jpg" alt="Blusa Sasha" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p05_0.jpg" alt="Blusa Sasha" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">04</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -249,7 +596,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-cibele" aria-label="Ver Calça Cibele">
-          <img src="img/p05_0.jpg" alt="Calça Cibele" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p05_0.jpg" alt="Calça Cibele" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">05</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -260,7 +607,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-guipir-lorena" aria-label="Ver Blusa Guipir Lorena">
-          <img src="img/p07_0.jpg" alt="Blusa Guipir Lorena" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p07_0.jpg" alt="Blusa Guipir Lorena" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">06</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -271,7 +618,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-samantha" aria-label="Ver Calça Samantha">
-          <img src="img/p07_0.jpg" alt="Calça Samantha" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p07_0.jpg" alt="Calça Samantha" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">07</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -282,7 +629,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-renda-laura" aria-label="Ver Blusa Renda Laura">
-          <img src="img/p09_0.jpg" alt="Blusa Renda Laura" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p09_0.jpg" alt="Blusa Renda Laura" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">08</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -293,7 +640,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-renda-anne" aria-label="Ver Calça Renda Anne">
-          <img src="img/p09_0.jpg" alt="Calça Renda Anne" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p09_0.jpg" alt="Calça Renda Anne" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">09</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -304,7 +651,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-renda-amanda" aria-label="Ver Blusa Renda Amanda">
-          <img src="img/p11_0.jpg" alt="Blusa Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p11_0.jpg" alt="Blusa Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">10</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -315,7 +662,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-renda-amanda" aria-label="Ver Calça Renda Amanda">
-          <img src="img/p11_0.jpg" alt="Calça Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p11_0.jpg" alt="Calça Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">11</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -326,7 +673,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Vestidos">
         <button class="peca-foto" type="button" data-abrir="vestido-lorena" aria-label="Ver Vestido Lorena">
-          <img src="img/p13_0.jpg" alt="Vestido Lorena" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p13_0.jpg" alt="Vestido Lorena" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">12</span>
         </button>
         <p class="peca-cat">Vestidos</p>
@@ -337,7 +684,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Conjuntos">
         <button class="peca-foto" type="button" data-abrir="conjunto-jane" aria-label="Ver Conjunto Jane">
-          <img src="img/p15_0.jpg" alt="Conjunto Jane" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p15_0.jpg" alt="Conjunto Jane" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">13</span>
         </button>
         <p class="peca-cat">Conjuntos</p>
@@ -348,7 +695,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Regatas">
         <button class="peca-foto" type="button" data-abrir="regata-camila" aria-label="Ver Regata Camila">
-          <img src="img/p17_0.jpg" alt="Regata Camila" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p17_0.jpg" alt="Regata Camila" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">14</span>
         </button>
         <p class="peca-cat">Regatas</p>
@@ -359,7 +706,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-camila" aria-label="Ver Calça Camila">
-          <img src="img/p17_0.jpg" alt="Calça Camila" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p17_0.jpg" alt="Calça Camila" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">15</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -370,7 +717,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-katia" aria-label="Ver Blusa Katia">
-          <img src="img/p19_0.jpg" alt="Blusa Katia" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p19_0.jpg" alt="Blusa Katia" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">16</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -381,7 +728,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-katia" aria-label="Ver Calça Katia">
-          <img src="img/p19_0.jpg" alt="Calça Katia" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p19_0.jpg" alt="Calça Katia" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">17</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -392,7 +739,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-oriental-helena" aria-label="Ver Blusa Oriental Helena">
-          <img src="img/p21_0.jpg" alt="Blusa Oriental Helena" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p21_0.jpg" alt="Blusa Oriental Helena" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">18</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -403,7 +750,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Shorts">
         <button class="peca-foto" type="button" data-abrir="bermuda-lisa" aria-label="Ver Bermuda Lisa">
-          <img src="img/p21_0.jpg" alt="Bermuda Lisa" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p21_0.jpg" alt="Bermuda Lisa" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">19</span>
         </button>
         <p class="peca-cat">Shorts</p>
@@ -414,7 +761,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Vestidos">
         <button class="peca-foto" type="button" data-abrir="vestido-duda" aria-label="Ver Vestido Duda">
-          <img src="img/p23_0.jpg" alt="Vestido Duda" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p23_0.jpg" alt="Vestido Duda" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">20</span>
         </button>
         <p class="peca-cat">Vestidos</p>
@@ -425,7 +772,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Vestidos">
         <button class="peca-foto" type="button" data-abrir="vestido-luciana" aria-label="Ver Vestido Luciana">
-          <img src="img/p25_0.jpg" alt="Vestido Luciana" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p25_0.jpg" alt="Vestido Luciana" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">21</span>
         </button>
         <p class="peca-cat">Vestidos</p>
@@ -436,7 +783,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="casaqueto-tafeta-thamires" aria-label="Ver Casaqueto Tafetá Thamires">
-          <img src="img/p27_0.jpg" alt="Casaqueto Tafetá Thamires" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p27_0.jpg" alt="Casaqueto Tafetá Thamires" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">22</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -447,7 +794,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-lavinia" aria-label="Ver Calça Lavínia">
-          <img src="img/p28_0.jpg" alt="Calça Lavínia" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p28_0.jpg" alt="Calça Lavínia" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">23</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -458,7 +805,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Kimonos">
         <button class="peca-foto" type="button" data-abrir="kimono-malu" aria-label="Ver Kimono Malu">
-          <img src="img/p29_0.jpg" alt="Kimono Malu" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p29_0.jpg" alt="Kimono Malu" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">24</span>
         </button>
         <p class="peca-cat">Kimonos</p>
@@ -469,7 +816,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-nara" aria-label="Ver Blusa Nara">
-          <img src="img/p31_0.jpg" alt="Blusa Nara" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p31_0.jpg" alt="Blusa Nara" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">25</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -480,7 +827,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-fran" aria-label="Ver Calça Fran">
-          <img src="img/p31_0.jpg" alt="Calça Fran" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p31_0.jpg" alt="Calça Fran" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">26</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -491,7 +838,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Blusas e camisas">
         <button class="peca-foto" type="button" data-abrir="blusa-baby" aria-label="Ver Blusa Baby">
-          <img src="img/p33_0.jpg" alt="Blusa Baby" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p33_0.jpg" alt="Blusa Baby" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">27</span>
         </button>
         <p class="peca-cat">Blusas e camisas</p>
@@ -502,7 +849,7 @@ body { background: var(--bg); color: var(--text); }
       </article>
       <article class="peca" data-cat="Calças">
         <button class="peca-foto" type="button" data-abrir="calca-maria" aria-label="Ver Calça Maria">
-          <img src="img/p33_0.jpg" alt="Calça Maria" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="p33_0.jpg" alt="Calça Maria" width="1080" height="1440" loading="lazy" decoding="async">
         <span class="peca-num">28</span>
         </button>
         <p class="peca-cat">Calças</p>
@@ -538,7 +885,7 @@ body { background: var(--bg); color: var(--text); }
           </div>
         </div>
         <div class="qr-caixa">
-          <img class="qr" src="img/qr.png" width="400" height="400" alt="QR code do WhatsApp da Farfalle">
+          <img class="qr" src="qr.png" width="400" height="400" alt="QR code do WhatsApp da Farfalle">
           <p>Aponte a câmera para abrir o WhatsApp da loja.</p>
         </div>
       </div>
@@ -601,7 +948,7 @@ const PECAS = {
 "cat": "Conjuntos",
 "tec": "Conjunto em renda bordada, com top e calça pantalona",
 "preco": 829.9,
-"foto": "img/p02_0.jpg",
+"foto": "p02_0.jpg",
 "look": "1"
 },
 "corset-nathalia": {
@@ -610,7 +957,7 @@ const PECAS = {
 "cat": "Corsets",
 "tec": "Corset em alfaiataria com barbatanas e amarração",
 "preco": 249.9,
-"foto": "img/p03_0.jpg",
+"foto": "p03_0.jpg",
 "look": "2"
 },
 "calca-estampada-liz": {
@@ -619,7 +966,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça pantalona em crepe com estampa exclusiva",
 "preco": 449.9,
-"foto": "img/p03_0.jpg",
+"foto": "p03_0.jpg",
 "look": "2"
 },
 "blusa-sasha": {
@@ -628,7 +975,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em paetê bronze com decote V",
 "preco": 219.9,
-"foto": "img/p05_0.jpg",
+"foto": "p05_0.jpg",
 "look": "3"
 },
 "calca-cibele": {
@@ -637,7 +984,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça pantalona em alfaiataria de média gramatura",
 "preco": 389.9,
-"foto": "img/p05_0.jpg",
+"foto": "p05_0.jpg",
 "look": "3"
 },
 "blusa-guipir-lorena": {
@@ -646,7 +993,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em guipir de algodão com manga curta",
 "preco": 319.9,
-"foto": "img/p07_0.jpg",
+"foto": "p07_0.jpg",
 "look": "4"
 },
 "calca-samantha": {
@@ -655,7 +1002,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça reta em linho com cinto de corrente",
 "preco": 479.9,
-"foto": "img/p07_0.jpg",
+"foto": "p07_0.jpg",
 "look": "4"
 },
 "blusa-renda-laura": {
@@ -664,7 +1011,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em renda preta com manga longa",
 "preco": 289.9,
-"foto": "img/p09_0.jpg",
+"foto": "p09_0.jpg",
 "look": "5"
 },
 "calca-renda-anne": {
@@ -673,7 +1020,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça jeans com barra em renda",
 "preco": 549.9,
-"foto": "img/p09_0.jpg",
+"foto": "p09_0.jpg",
 "look": "5"
 },
 "blusa-renda-amanda": {
@@ -682,7 +1029,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em renda creme com manga curta",
 "preco": 279.9,
-"foto": "img/p11_0.jpg",
+"foto": "p11_0.jpg",
 "look": "6"
 },
 "calca-renda-amanda": {
@@ -691,7 +1038,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça em renda creme com forro",
 "preco": 389.9,
-"foto": "img/p11_0.jpg",
+"foto": "p11_0.jpg",
 "look": "6"
 },
 "vestido-lorena": {
@@ -700,7 +1047,7 @@ const PECAS = {
 "cat": "Vestidos",
 "tec": "Vestido longo em crepe com listras douradas",
 "preco": 489.9,
-"foto": "img/p13_0.jpg",
+"foto": "p13_0.jpg",
 "look": "7"
 },
 "conjunto-jane": {
@@ -709,7 +1056,7 @@ const PECAS = {
 "cat": "Conjuntos",
 "tec": "Conjunto em crepe com top e calça pantalona",
 "preco": 589.9,
-"foto": "img/p15_0.jpg",
+"foto": "p15_0.jpg",
 "look": "8"
 },
 "regata-camila": {
@@ -718,7 +1065,7 @@ const PECAS = {
 "cat": "Regatas",
 "tec": "Regata em malha canelada com decote quadrado",
 "preco": 189.9,
-"foto": "img/p17_0.jpg",
+"foto": "p17_0.jpg",
 "look": "9"
 },
 "calca-camila": {
@@ -727,7 +1074,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça pantalona em malha canelada",
 "preco": 329.9,
-"foto": "img/p17_0.jpg",
+"foto": "p17_0.jpg",
 "look": "9"
 },
 "blusa-katia": {
@@ -736,7 +1083,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em crepe com amarração e manga curta",
 "preco": 229.9,
-"foto": "img/p19_0.jpg",
+"foto": "p19_0.jpg",
 "look": "10"
 },
 "calca-katia": {
@@ -745,7 +1092,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça pantalona em crepe com cinto",
 "preco": 389.9,
-"foto": "img/p19_0.jpg",
+"foto": "p19_0.jpg",
 "look": "10"
 },
 "blusa-oriental-helena": {
@@ -754,7 +1101,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em crepe com detalhe oriental",
 "preco": 289.9,
-"foto": "img/p21_0.jpg",
+"foto": "p21_0.jpg",
 "look": "11"
 },
 "bermuda-lisa": {
@@ -763,7 +1110,7 @@ const PECAS = {
 "cat": "Shorts",
 "tec": "Bermuda em alfaiataria com pregas",
 "preco": 294.9,
-"foto": "img/p21_0.jpg",
+"foto": "p21_0.jpg",
 "look": "11"
 },
 "vestido-duda": {
@@ -772,7 +1119,7 @@ const PECAS = {
 "cat": "Vestidos",
 "tec": "Vestido midi em crepe com estampa floral",
 "preco": 479.9,
-"foto": "img/p23_0.jpg",
+"foto": "p23_0.jpg",
 "look": "12"
 },
 "vestido-luciana": {
@@ -781,7 +1128,7 @@ const PECAS = {
 "cat": "Vestidos",
 "tec": "Vestido curto em crepe com decote V",
 "preco": 339.9,
-"foto": "img/p25_0.jpg",
+"foto": "p25_0.jpg",
 "look": "13"
 },
 "casaqueto-tafeta-thamires": {
@@ -790,7 +1137,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Casaqueto em tafetá com estampa exclusiva",
 "preco": 319.9,
-"foto": "img/p27_0.jpg",
+"foto": "p27_0.jpg",
 "look": "14"
 },
 "calca-lavinia": {
@@ -799,7 +1146,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça jeans barrel com lavagem clara",
 "preco": 459.9,
-"foto": "img/p28_0.jpg",
+"foto": "p28_0.jpg",
 "look": "14"
 },
 "kimono-malu": {
@@ -808,7 +1155,7 @@ const PECAS = {
 "cat": "Kimonos",
 "tec": "Kimono em crochê com franjas",
 "preco": 439.9,
-"foto": "img/p29_0.jpg",
+"foto": "p29_0.jpg",
 "look": "15"
 },
 "blusa-nara": {
@@ -817,7 +1164,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em crepe com manga bufante",
 "preco": 329.9,
-"foto": "img/p31_0.jpg",
+"foto": "p31_0.jpg",
 "look": "16"
 },
 "calca-fran": {
@@ -826,7 +1173,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça jeans escuro com cintura alta",
 "preco": 459.9,
-"foto": "img/p31_0.jpg",
+"foto": "p31_0.jpg",
 "look": "16"
 },
 "blusa-baby": {
@@ -835,7 +1182,7 @@ const PECAS = {
 "cat": "Blusas e camisas",
 "tec": "Blusa em malha texturizada com lurex",
 "preco": 259.9,
-"foto": "img/p33_0.jpg",
+"foto": "p33_0.jpg",
 "look": "17"
 },
 "calca-maria": {
@@ -844,7 +1191,7 @@ const PECAS = {
 "cat": "Calças",
 "tec": "Calça reta em crepe com pregas",
 "preco": 359.9,
-"foto": "img/p33_0.jpg",
+"foto": "p33_0.jpg",
 "look": "17"
 }
 };
