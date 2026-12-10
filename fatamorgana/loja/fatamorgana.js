@@ -101,7 +101,7 @@ function render() {
 function msgPedido() {
   const linhas = Object.keys(sacola).map(id => '• Nº ' + PECAS[id].num + ' · ' + PECAS[id].nome + ' (' + sacola[id] + 'x)');
   const n = contar();
-  return 'Olá! Vim pela lojinha da Fata Morgana (Verão 27) e quero encomendar:\n' + linhas.join('\n') +
+  return 'Olá! Vim pelo Catálogo Fata Morgana (Verão 27) e quero encomendar:\n' + linhas.join('\n') +
     '\n\nSão ' + n + (n === 1 ? ' peça' : ' peças') + '. Pode me passar o preço e os tamanhos disponíveis?';
 }
 function linkPedido() { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msgPedido()); }
