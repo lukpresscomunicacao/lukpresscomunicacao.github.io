@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nossas Lojas</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#fdf7f9,#f4f1fb 50%,#eef6fb);padding:32px 20px;color:#2b2b33;margin:0}
+h1{font-size:1.5rem;margin:0 0 6px}
+.sub{font-size:.9rem;color:#7a7a88;margin:0 0 28px}
+.menu{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.loja{display:block;text-align:center;padding:20px 18px;border-radius:16px;text-decoration:none;font-size:1.05rem;font-weight:600;color:#2b2b33;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 18px rgba(120,110,150,.1)}
+footer{margin-top:32px;font-size:.75rem;color:#9a9aa8}
+.secao{width:100%;max-width:420px;margin:36px 0 0;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#7a7a88;text-align:center}
+</style>
+</head>
+<body>
+<h1>Nossas Lojas</h1>
+<p class="sub">Escolha a loja que quer visitar</p>
+<nav class="menu">
+<a class="loja" href="https://lukpresscomunicacao.github.io/espacolz/">Espaço LZ</a>
+<a class="loja" href="https://lukpresscomunicacao.github.io/simonelit/">Simone Lit</a>
+<a class="loja" href="https://melhoreslojasdasavassi-hash.github.io/select-oculos/bohmee/">BÖHMEE</a>
+<a class="loja" href="https://sites.jota.ai/fxie56t22s/public/florenza/index.html">Florenza</a>
+<a class="loja" href="https://lukpresscomunicacao.github.io/figurino/">Figurino</a>
+<a class="loja" href="https://lukpresscomunicacao.github.io/cecilla/">CECILLA Festa e Casual</a>
+<a class="loja" href="https://melhoreslojasdasavassi-hash.github.io/select-oculos/arterra/">Arterra Cerâmicas</a>
+<a class="loja" href="https://melhoreslojasdasavassi-hash.github.io/select-oculos/diztinta/">DIZTINTA<span style="display:block;font-size:.78rem;font-weight:400;color:#7a7a88;margin-top:5px;line-height:1.4">Moda autoral · Savassi, BH</span></a>
+<a class="loja" href="https://melhoreslojasdasavassi-hash.github.io/select-oculos/bella-rocca/">Bella Rocca<span style="display:block;font-size:.78rem;font-weight:400;color:#7a7a88;margin-top:5px;line-height:1.4">Moda feminina na Savassi — Rua Antônio de Albuquerque, 603</span></a>
+</nav>
+<h2 class="secao">Lojas E-comerce</h2>
+<nav class="menu" style="margin-top:14px">
+<a class="loja" href="https://lukpresscomunicacao.github.io/farfalle/">Farfalle<span style="display:block;font-size:.78rem;font-weight:400;color:#7a7a88;margin-top:5px;line-height:1.4">Coleção Riviera · 28 peças · Santo Agostinho, BH</span></a>
+<a class="loja" href="https://melhoreslojasdasavassi-hash.github.io/select-oculos/arterra-lojinha/">ArTerra Cerâmicas — Lojinha Virtual<span style="display:block;font-size:.78rem;font-weight:400;color:#7a7a88;margin-top:5px;line-height:1.4">Cerâmica artesanal · carrinho e pedido pelo direct</span></a>
+</nav>
+<footer>Toque no nome da loja para abrir</footer>
+<!-- Bloco de edição (Jota) -->
+<div id="jx-block">
+<style>
+#jx-block{display:contents}
+#jx-edit{position:fixed;right:14px;bottom:14px;z-index:9999;background:#2b2b33;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:600;opacity:.85;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
+#jx-copy,#jx-restore{display:none;position:fixed;right:14px;z-index:9999;background:#2b2b33;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:.85rem;opacity:.85;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
+#jx-copy{bottom:58px}
+#jx-restore{bottom:98px}
+.jx-del{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#2b2b33;color:#fff;border:none;font-size:15px;line-height:26px;padding:0;cursor:pointer;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+body.jx-mode .loja{position:relative}
+</style>
+<button id="jx-edit" type="button">Editar</button>
+<button id="jx-copy" type="button">Copiar HTML</button>
+<button id="jx-restore" type="button">Restaurar</button>
+<script>
+(function(){
+var KEY='lojasOcultas';
+function cards(){return document.querySelectorAll('nav.menu a.loja')}
+function getList(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function saveList(l){localStorage.setItem(KEY,JSON.stringify(l))}
+function applyHidden(){var h=getList();cards().forEach(function(c){if(h.indexOf(c.getAttribute('href'))>-1){c.style.display='none'}})}
+var bE=document.getElementById('jx-edit'),bC=document.getElementById('jx-copy'),bR=document.getElementById('jx-restore');
+var editing=false;
+document.addEventListener('click',function(ev){if(editing&&ev.target.closest&&ev.target.closest('a.loja')&&!ev.target.classList.contains('jx-del')){ev.preventDefault()}},true);
+function nomeDoCard(c){var cc=c.cloneNode(true);var db=cc.querySelector('.jx-del');if(db){db.remove()}return (cc.textContent||'').trim()}
+bE.addEventListener('click',function(){editing=!editing;bE.textContent=editing?'Concluir':'Editar';bC.style.display=editing?'block':'none';bR.style.display=editing?'block':'none';document.body.classList.toggle('jx-mode',editing);cards().forEach(function(c){if(editing){if(c.querySelector('.jx-del')){return}var b=document.createElement('button');b.type='button';b.className='jx-del';b.textContent='×';b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var nome=nomeDoCard(c);if(confirm('Remover o card '+nome+'?')){c.style.display='none';var href=c.getAttribute('href');var l=getList();if(l.indexOf(href)<0){l.push(href);saveList(l)}}});c.appendChild(b)}else{var d=c.querySelector('.jx-del');if(d){d.remove()}}})});
+bR.addEventListener('click',function(){localStorage.removeItem(KEY);cards().forEach(function(c){c.style.display=''})});
+bC.addEventListener('click',function(){var html='';try{var clone=document.documentElement.cloneNode(true);clone.querySelectorAll('.jx-del').forEach(function(b){b.remove()});var blk=clone.querySelector('#jx-block');if(blk){blk.remove()}var bd=clone.querySelector('body');if(bd){bd.classList.remove('jx-mode')}var live=document.querySelectorAll('nav.menu a.loja');var cs=clone.querySelectorAll('nav.menu a.loja');var dead=[];live.forEach(function(c,i){if(c.style.display==='none'&&cs[i]){dead.push(cs[i])}});dead.forEach(function(n){n.remove()});html='<!DOCTYPE html>\n'+clone.outerHTML;}catch(e){}navigator.clipboard.writeText(html).then(function(){alert('HTML copiado. Cole no arquivo lojas.html do GitHub para publicar.')},function(){showT(html)});});
+function showT(html){var t=document.createElement('textarea');t.style.position='fixed';t.style.top='8px';t.style.left='8px';t.style.width='94vw';t.style.height='70vh';t.style.zIndex='99999';t.value=html;document.body.appendChild(t);t.focus();t.select()}
+applyHidden();
+})();
+</script>
+</div>
+</body>
+</html>
