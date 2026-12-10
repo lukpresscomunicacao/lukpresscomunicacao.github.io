@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleção Riviera · Farfalle</title>
+<meta name="description" content="A coleção Riviera, fim de ano da Farfalle: 28 peças em 17 looks, com as fotos do lookbook e os preços. Tamanhos e entrega com a loja.">
+<meta property="og:title" content="Coleção Riviera · Farfalle">
+<meta property="og:description" content="28 peças em 17 looks. Fim de ano da Farfalle.">
+<meta property="og:image" content="img/p02_0.jpg">
+<meta name="theme-color" content="#2b1d18">
+<link rel="stylesheet" href="/_assets/jota-sites-1.0.css">
+<style>
+:root {
+  --bg: #f8f3ea; --bg-alt: #efe4d4; --surface: #fffdf8;
+  --text: #2b1d18; --text-muted: #6d5a4c; --text-subtle: #9c8877;
+  --border: rgba(43,29,24,.14); --rule: #2b1d18;
+  --accent: #a97f52; --accent-ink: #fffdf8;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+body { background: var(--bg); color: var(--text); }
+.topnav { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+.topnav-title { font-family: var(--font-display); font-size: 17px; letter-spacing: .02em; }
+.topnav-cta { border: 0; cursor: pointer; font: inherit; }
+.topnav-cta .rotulo { font-weight: 500; }
+.hero-farfalle { background: #2b1d18; color: #f7efe2; padding-bottom: var(--space-8);
+  --text: #f7efe2; --text-muted: #cbb9a6; --text-subtle: #a08d7b;
+  --border: rgba(247,239,226,.18); --rule: #f7efe2; --accent: #f0e2cd; --accent-ink: #2b1d18; }
+.hero-farfalle .biz-name { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.hero-farfalle .eyebrow { color: #cbb9a6; }
+.hero-farfalle .eyebrow::before { background: #c9a06a; }
+.colecao-word { display: block; margin-top: .3em; font-size: .22em; font-style: italic; font-weight: 400;
+  letter-spacing: .01em; text-transform: none; color: #d9c3a5; }
+.hero-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-8); }
+.hero-strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-6); }
+.filtro { padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent;
+  color: var(--text-muted); font: inherit; font-size: 13px; cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+#pecas .wrap { max-width: 1180px; }
+.grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+.peca { display: flex; flex-direction: column; }
+.peca-foto { position: relative; display: block; padding: 0; border: 0; background: var(--bg-alt); border-radius: 14px; overflow: hidden; cursor: pointer; }
+.peca-num { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; background: var(--bg); color: var(--text);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .06em; box-shadow: 0 1px 4px rgb(0 0 0 / 14%); }
+.peca-foto img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s ease; }
+.peca-foto:hover img { transform: scale(1.03); }
+.peca-cat { margin-top: var(--space-3); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); }
+.peca-nome { margin-top: 2px; font-size: 15px; font-weight: 500; }
+.peca-preco { margin-top: 3px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.peca-tec { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
+.peca-add { margin-top: var(--space-3); align-self: flex-start; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px;
+  background: transparent; color: var(--text); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.peca-add:hover { background: var(--text); color: var(--bg); }
+.contato { display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: var(--space-8); align-items: center; }
+.contato-lista { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.contato-item { display: block; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.contato-item span { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); }
+.contato-item strong { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; }
+.qr-caixa { text-align: center; }
+.qr { width: 190px; height: 190px; display: block; border-radius: 12px; background: #fff; padding: 8px; }
+.qr-caixa p { margin-top: var(--space-3); font-size: 11.5px; color: var(--text-muted); max-width: 20ch; }
+.sacola { position: fixed; inset: 0; z-index: 60; display: none; }
+.sacola.aberta { display: block; }
+.sacola-fundo { position: absolute; inset: 0; background: rgb(20 10 12 / 35%); backdrop-filter: blur(2px); }
+.sacola-painel { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(430px, 100%); height: 100%;
+  background: var(--bg); box-shadow: -20px 0 50px rgb(0 0 0 / 12%); }
+.sacola-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid var(--border); }
+.sacola-topo h2 { font-size: 18px; font-weight: 500; }
+.sacola-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--bg-alt); color: var(--text); font-size: 16px; cursor: pointer; }
+.sacola-itens { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); }
+.sacola-vazia { padding: var(--space-7) 0; font-size: 13.5px; color: var(--text-muted); text-align: center; }
+.item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.item img { width: 56px; height: 74px; object-fit: cover; border-radius: 8px; }
+.item-nome { font-size: 13.5px; font-weight: 500; }
+.item-cat { font-size: 11px; color: var(--text-subtle); }
+.item-preco { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.item-qtd { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; border: 1px solid var(--border); border-radius: 999px; }
+.item-qtd button { width: 24px; height: 24px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.item-qtd span { min-width: 16px; font-size: 12.5px; text-align: center; }
+.item-x { border: 0; background: transparent; color: var(--text-subtle); font-size: 11px; text-decoration: underline; cursor: pointer; }
+.sacola-pe { padding: var(--space-4) var(--space-5) var(--space-5); border-top: 1px solid var(--border); background: var(--bg-alt); }
+.sacola-sub { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.sacola-sub strong { font-size: 20px; font-weight: 600; }
+.sacola-obs { margin-top: var(--space-2); font-size: 11.5px; color: var(--text-muted); }
+.sacola-pe .button { width: 100%; margin-top: var(--space-4); }
+.barra { position: fixed; left: 50%; bottom: 18px; z-index: 50; display: none; align-items: center; gap: var(--space-4);
+  padding: 10px 12px 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg); box-shadow: 0 12px 30px rgb(0 0 0 / 22%);
+  transform: translateX(-50%); }
+.barra.visivel { display: flex; }
+.barra span { font-size: 13px; }
+.barra button { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.detalhe { position: fixed; inset: 0; z-index: 70; display: none; }
+.detalhe.aberta { display: block; }
+.detalhe-fundo { position: absolute; inset: 0; background: rgb(20 10 12 / 45%); }
+.detalhe-caixa { position: absolute; top: 50%; left: 50%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  width: min(780px, calc(100% - 32px)); max-height: calc(100% - 48px); overflow: hidden; border-radius: 20px;
+  background: var(--bg); transform: translate(-50%, -50%); }
+.detalhe-caixa img { width: 100%; height: 100%; max-height: 78vh; object-fit: cover; }
+.detalhe-txt { padding: var(--space-6); overflow-y: auto; }
+.detalhe-txt h3 { font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -.02em; margin-top: 4px; }
+.detalhe-txt p.detalhe-preco { margin-top: var(--space-3); font-size: 22px; font-weight: 600; color: var(--text); }
+.detalhe-txt p { margin-top: var(--space-3); font-size: 13.5px; color: var(--text-muted); }
+.detalhe-acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.detalhe-acoes .button { min-height: 44px; padding: 0 var(--space-5); font-size: 13.5px; }
+.detalhe-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bg-alt); color: var(--text); font-size: 16px; cursor: pointer; }
+.aviso { position: fixed; left: 50%; bottom: 84px; z-index: 80; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg);
+  font-size: 13px; opacity: 0; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+.foot { padding: var(--space-6) var(--gutter); border-top: 1px solid var(--border); font-size: 11.5px; color: var(--text-subtle); text-align: center; }
+.foot p + p { margin-top: var(--space-1); }
+@media (max-width: 1100px) { .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) {
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
+  .contato { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); justify-items: center; text-align: center; }
+  .contato-lista { width: 100%; }
+  .detalhe-caixa { grid-template-columns: minmax(0, 1fr); max-height: calc(100% - 32px); }
+  .detalhe-caixa img { max-height: 42vh; }
+  .hero-strip { gap: var(--space-2); }
+  .qr { width: 160px; height: 160px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="topnav-title">Farfalle</span>
+  <div class="topnav-links">
+    <a href="#pecas">As peças</a>
+    <a href="#colecao">A coleção</a>
+    <a href="#contato">Fale com a gente</a>
+  </div>
+  <button class="topnav-cta" type="button" id="abrir-sacola">
+    <span class="rotulo">Sacola</span>
+    <span class="count" id="contador">0</span>
+  </button>
+</nav>
+
+<main>
+
+  <header class="band biz-hero hero-farfalle">
+    <p class="eyebrow">Farfalle · Verão</p>
+    <h1 class="biz-name">Riviera<span class="colecao-word">fim de ano</span></h1>
+    <p class="biz-tagline">A coleção de fim de ano da Farfalle: 28 peças em 17 looks, do linho bordado ao paetê.</p>
+    <div class="biz-actions">
+      <a class="button" href="https://wa.me/5531973197375?text=Ol%C3%A1%21%20Vim%20pela%20lojinha%20da%20cole%C3%A7%C3%A3o%20Riviera%20e%20quero%20saber%20mais%20sobre%20as%20pe%C3%A7as." target="_blank" rel="noopener">FALAR COM A LOJA</a>
+      <a class="button is-secondary" href="https://ig.me/m/farfalleloja" target="_blank" rel="noopener">INSTAGRAM</a>
+      <button class="button is-secondary" type="button" id="btn-compartilhar">COMPARTILHAR</button>
+    </div>
+    <p class="biz-facts">
+      <span>28 peças</span>
+      <span>17 looks</span>
+      <span>Preço no lookbook</span>
+    </p>
+    <div class="hero-strip">
+      <img src="img/p02_0.jpg" width="1080" height="1440" alt="Conjunto Antonia">
+      <img src="img/p13_0.jpg" width="1080" height="1440" alt="Vestido Lorena">
+      <img src="img/p25_0.jpg" width="1080" height="1440" alt="Vestido Luciana">
+    </div>
+  </header>
+
+  <section class="band is-alt" id="colecao">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">A coleção</p>
+        <h2 class="headline">Peças que se combinam entre si</h2>
+        <p class="lede">Cada look reúne peças que também funcionam separadas. Monte a sua sacola e feche o pedido direto com a loja.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <h3>Renda e linho</h3>
+          <p>Conjunto Antonia em renda bordada, Blusa Guipir Lorena e Calça Samantha em linho com cinto de corrente.</p>
+        </div>
+        <div class="feature">
+          <h3>Paetê e tafetá</h3>
+          <p>Blusa Sasha em paetê bronze, Casaqueto Thamires em tafetá estampado e o Vestido Lorena com listras douradas.</p>
+        </div>
+        <div class="feature">
+          <h3>Jeans e alfaiataria</h3>
+          <p>Calça Lavínia e Calça Fran em jeans, Calça Cibele e Calça Katia em alfaiataria de média gramatura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pecas">
+    <div class="wrap">
+      <div class="band-head">
+        <p class="eyebrow">As peças</p>
+        <h2 class="headline">28 peças, look por look</h2>
+        <p class="lede">Fotos do lookbook da coleção, com o preço de cada peça. Toque na foto para ver os detalhes, ou adicione direto à sacola.</p>
+      </div>
+      <div class="filtros">
+        <button class="filtro" type="button" data-filtro="todas" aria-pressed="true">Todas (28)</button>
+        <button class="filtro" type="button" data-filtro="Conjuntos" aria-pressed="false">Conjuntos (2)</button>
+        <button class="filtro" type="button" data-filtro="Corsets" aria-pressed="false">Corsets (1)</button>
+        <button class="filtro" type="button" data-filtro="Calças" aria-pressed="false">Calças (10)</button>
+        <button class="filtro" type="button" data-filtro="Blusas e camisas" aria-pressed="false">Blusas e camisas (9)</button>
+        <button class="filtro" type="button" data-filtro="Vestidos" aria-pressed="false">Vestidos (3)</button>
+        <button class="filtro" type="button" data-filtro="Regatas" aria-pressed="false">Regatas (1)</button>
+        <button class="filtro" type="button" data-filtro="Shorts" aria-pressed="false">Shorts (1)</button>
+        <button class="filtro" type="button" data-filtro="Kimonos" aria-pressed="false">Kimonos (1)</button>
+      </div>
+      <div class="grade">
+      <article class="peca" data-cat="Conjuntos">
+        <button class="peca-foto" type="button" data-abrir="conjunto-antonia" aria-label="Ver Conjunto Antonia">
+          <img src="img/p02_0.jpg" alt="Conjunto Antonia" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">01</span>
+        </button>
+        <p class="peca-cat">Conjuntos</p>
+        <h3 class="peca-nome">Conjunto Antonia</h3>
+        <p class="peca-preco">R$ 829,90</p>
+        <p class="peca-tec">Conjunto em renda bordada, com top e calça pantalona</p>
+        <button class="peca-add" type="button" data-add="conjunto-antonia">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Corsets">
+        <button class="peca-foto" type="button" data-abrir="corset-nathalia" aria-label="Ver Corset Nathalia">
+          <img src="img/p03_0.jpg" alt="Corset Nathalia" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">02</span>
+        </button>
+        <p class="peca-cat">Corsets</p>
+        <h3 class="peca-nome">Corset Nathalia</h3>
+        <p class="peca-preco">R$ 249,90</p>
+        <p class="peca-tec">Corset em alfaiataria com barbatanas e amarração</p>
+        <button class="peca-add" type="button" data-add="corset-nathalia">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-estampada-liz" aria-label="Ver Calça Estampada Liz">
+          <img src="img/p03_0.jpg" alt="Calça Estampada Liz" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">03</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Estampada Liz</h3>
+        <p class="peca-preco">R$ 449,90</p>
+        <p class="peca-tec">Calça pantalona em crepe com estampa exclusiva</p>
+        <button class="peca-add" type="button" data-add="calca-estampada-liz">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-sasha" aria-label="Ver Blusa Sasha">
+          <img src="img/p05_0.jpg" alt="Blusa Sasha" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">04</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Sasha</h3>
+        <p class="peca-preco">R$ 219,90</p>
+        <p class="peca-tec">Blusa em paetê bronze com decote V</p>
+        <button class="peca-add" type="button" data-add="blusa-sasha">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-cibele" aria-label="Ver Calça Cibele">
+          <img src="img/p05_0.jpg" alt="Calça Cibele" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">05</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Cibele</h3>
+        <p class="peca-preco">R$ 389,90</p>
+        <p class="peca-tec">Calça pantalona em alfaiataria de média gramatura</p>
+        <button class="peca-add" type="button" data-add="calca-cibele">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-guipir-lorena" aria-label="Ver Blusa Guipir Lorena">
+          <img src="img/p07_0.jpg" alt="Blusa Guipir Lorena" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">06</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Guipir Lorena</h3>
+        <p class="peca-preco">R$ 319,90</p>
+        <p class="peca-tec">Blusa em guipir de algodão com manga curta</p>
+        <button class="peca-add" type="button" data-add="blusa-guipir-lorena">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-samantha" aria-label="Ver Calça Samantha">
+          <img src="img/p07_0.jpg" alt="Calça Samantha" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">07</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Samantha</h3>
+        <p class="peca-preco">R$ 479,90</p>
+        <p class="peca-tec">Calça reta em linho com cinto de corrente</p>
+        <button class="peca-add" type="button" data-add="calca-samantha">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-renda-laura" aria-label="Ver Blusa Renda Laura">
+          <img src="img/p09_0.jpg" alt="Blusa Renda Laura" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">08</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Renda Laura</h3>
+        <p class="peca-preco">R$ 289,90</p>
+        <p class="peca-tec">Blusa em renda preta com manga longa</p>
+        <button class="peca-add" type="button" data-add="blusa-renda-laura">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-renda-anne" aria-label="Ver Calça Renda Anne">
+          <img src="img/p09_0.jpg" alt="Calça Renda Anne" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">09</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Renda Anne</h3>
+        <p class="peca-preco">R$ 549,90</p>
+        <p class="peca-tec">Calça jeans com barra em renda</p>
+        <button class="peca-add" type="button" data-add="calca-renda-anne">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-renda-amanda" aria-label="Ver Blusa Renda Amanda">
+          <img src="img/p11_0.jpg" alt="Blusa Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">10</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Renda Amanda</h3>
+        <p class="peca-preco">R$ 279,90</p>
+        <p class="peca-tec">Blusa em renda creme com manga curta</p>
+        <button class="peca-add" type="button" data-add="blusa-renda-amanda">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-renda-amanda" aria-label="Ver Calça Renda Amanda">
+          <img src="img/p11_0.jpg" alt="Calça Renda Amanda" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">11</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Renda Amanda</h3>
+        <p class="peca-preco">R$ 389,90</p>
+        <p class="peca-tec">Calça em renda creme com forro</p>
+        <button class="peca-add" type="button" data-add="calca-renda-amanda">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Vestidos">
+        <button class="peca-foto" type="button" data-abrir="vestido-lorena" aria-label="Ver Vestido Lorena">
+          <img src="img/p13_0.jpg" alt="Vestido Lorena" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">12</span>
+        </button>
+        <p class="peca-cat">Vestidos</p>
+        <h3 class="peca-nome">Vestido Lorena</h3>
+        <p class="peca-preco">R$ 489,90</p>
+        <p class="peca-tec">Vestido longo em crepe com listras douradas</p>
+        <button class="peca-add" type="button" data-add="vestido-lorena">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Conjuntos">
+        <button class="peca-foto" type="button" data-abrir="conjunto-jane" aria-label="Ver Conjunto Jane">
+          <img src="img/p15_0.jpg" alt="Conjunto Jane" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">13</span>
+        </button>
+        <p class="peca-cat">Conjuntos</p>
+        <h3 class="peca-nome">Conjunto Jane</h3>
+        <p class="peca-preco">R$ 589,90</p>
+        <p class="peca-tec">Conjunto em crepe com top e calça pantalona</p>
+        <button class="peca-add" type="button" data-add="conjunto-jane">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Regatas">
+        <button class="peca-foto" type="button" data-abrir="regata-camila" aria-label="Ver Regata Camila">
+          <img src="img/p17_0.jpg" alt="Regata Camila" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">14</span>
+        </button>
+        <p class="peca-cat">Regatas</p>
+        <h3 class="peca-nome">Regata Camila</h3>
+        <p class="peca-preco">R$ 189,90</p>
+        <p class="peca-tec">Regata em malha canelada com decote quadrado</p>
+        <button class="peca-add" type="button" data-add="regata-camila">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-camila" aria-label="Ver Calça Camila">
+          <img src="img/p17_0.jpg" alt="Calça Camila" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">15</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Camila</h3>
+        <p class="peca-preco">R$ 329,90</p>
+        <p class="peca-tec">Calça pantalona em malha canelada</p>
+        <button class="peca-add" type="button" data-add="calca-camila">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-katia" aria-label="Ver Blusa Katia">
+          <img src="img/p19_0.jpg" alt="Blusa Katia" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">16</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Katia</h3>
+        <p class="peca-preco">R$ 229,90</p>
+        <p class="peca-tec">Blusa em crepe com amarração e manga curta</p>
+        <button class="peca-add" type="button" data-add="blusa-katia">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-katia" aria-label="Ver Calça Katia">
+          <img src="img/p19_0.jpg" alt="Calça Katia" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">17</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Katia</h3>
+        <p class="peca-preco">R$ 389,90</p>
+        <p class="peca-tec">Calça pantalona em crepe com cinto</p>
+        <button class="peca-add" type="button" data-add="calca-katia">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-oriental-helena" aria-label="Ver Blusa Oriental Helena">
+          <img src="img/p21_0.jpg" alt="Blusa Oriental Helena" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">18</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Oriental Helena</h3>
+        <p class="peca-preco">R$ 289,90</p>
+        <p class="peca-tec">Blusa em crepe com detalhe oriental</p>
+        <button class="peca-add" type="button" data-add="blusa-oriental-helena">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Shorts">
+        <button class="peca-foto" type="button" data-abrir="bermuda-lisa" aria-label="Ver Bermuda Lisa">
+          <img src="img/p21_0.jpg" alt="Bermuda Lisa" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">19</span>
+        </button>
+        <p class="peca-cat">Shorts</p>
+        <h3 class="peca-nome">Bermuda Lisa</h3>
+        <p class="peca-preco">R$ 294,90</p>
+        <p class="peca-tec">Bermuda em alfaiataria com pregas</p>
+        <button class="peca-add" type="button" data-add="bermuda-lisa">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Vestidos">
+        <button class="peca-foto" type="button" data-abrir="vestido-duda" aria-label="Ver Vestido Duda">
+          <img src="img/p23_0.jpg" alt="Vestido Duda" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">20</span>
+        </button>
+        <p class="peca-cat">Vestidos</p>
+        <h3 class="peca-nome">Vestido Duda</h3>
+        <p class="peca-preco">R$ 479,90</p>
+        <p class="peca-tec">Vestido midi em crepe com estampa floral</p>
+        <button class="peca-add" type="button" data-add="vestido-duda">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Vestidos">
+        <button class="peca-foto" type="button" data-abrir="vestido-luciana" aria-label="Ver Vestido Luciana">
+          <img src="img/p25_0.jpg" alt="Vestido Luciana" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">21</span>
+        </button>
+        <p class="peca-cat">Vestidos</p>
+        <h3 class="peca-nome">Vestido Luciana</h3>
+        <p class="peca-preco">R$ 339,90</p>
+        <p class="peca-tec">Vestido curto em crepe com decote V</p>
+        <button class="peca-add" type="button" data-add="vestido-luciana">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="casaqueto-tafeta-thamires" aria-label="Ver Casaqueto Tafetá Thamires">
+          <img src="img/p27_0.jpg" alt="Casaqueto Tafetá Thamires" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">22</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Casaqueto Tafetá Thamires</h3>
+        <p class="peca-preco">R$ 319,90</p>
+        <p class="peca-tec">Casaqueto em tafetá com estampa exclusiva</p>
+        <button class="peca-add" type="button" data-add="casaqueto-tafeta-thamires">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-lavinia" aria-label="Ver Calça Lavínia">
+          <img src="img/p28_0.jpg" alt="Calça Lavínia" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">23</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Lavínia</h3>
+        <p class="peca-preco">R$ 459,90</p>
+        <p class="peca-tec">Calça jeans barrel com lavagem clara</p>
+        <button class="peca-add" type="button" data-add="calca-lavinia">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Kimonos">
+        <button class="peca-foto" type="button" data-abrir="kimono-malu" aria-label="Ver Kimono Malu">
+          <img src="img/p29_0.jpg" alt="Kimono Malu" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">24</span>
+        </button>
+        <p class="peca-cat">Kimonos</p>
+        <h3 class="peca-nome">Kimono Malu</h3>
+        <p class="peca-preco">R$ 439,90</p>
+        <p class="peca-tec">Kimono em crochê com franjas</p>
+        <button class="peca-add" type="button" data-add="kimono-malu">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-nara" aria-label="Ver Blusa Nara">
+          <img src="img/p31_0.jpg" alt="Blusa Nara" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">25</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Nara</h3>
+        <p class="peca-preco">R$ 329,90</p>
+        <p class="peca-tec">Blusa em crepe com manga bufante</p>
+        <button class="peca-add" type="button" data-add="blusa-nara">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-fran" aria-label="Ver Calça Fran">
+          <img src="img/p31_0.jpg" alt="Calça Fran" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">26</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Fran</h3>
+        <p class="peca-preco">R$ 459,90</p>
+        <p class="peca-tec">Calça jeans escuro com cintura alta</p>
+        <button class="peca-add" type="button" data-add="calca-fran">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Blusas e camisas">
+        <button class="peca-foto" type="button" data-abrir="blusa-baby" aria-label="Ver Blusa Baby">
+          <img src="img/p33_0.jpg" alt="Blusa Baby" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">27</span>
+        </button>
+        <p class="peca-cat">Blusas e camisas</p>
+        <h3 class="peca-nome">Blusa Baby</h3>
+        <p class="peca-preco">R$ 259,90</p>
+        <p class="peca-tec">Blusa em malha texturizada com lurex</p>
+        <button class="peca-add" type="button" data-add="blusa-baby">Adicionar</button>
+      </article>
+      <article class="peca" data-cat="Calças">
+        <button class="peca-foto" type="button" data-abrir="calca-maria" aria-label="Ver Calça Maria">
+          <img src="img/p33_0.jpg" alt="Calça Maria" width="1080" height="1440" loading="lazy" decoding="async">
+        <span class="peca-num">28</span>
+        </button>
+        <p class="peca-cat">Calças</p>
+        <h3 class="peca-nome">Calça Maria</h3>
+        <p class="peca-preco">R$ 359,90</p>
+        <p class="peca-tec">Calça reta em crepe com pregas</p>
+        <button class="peca-add" type="button" data-add="calca-maria">Adicionar</button>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band is-alt" id="contato">
+    <div class="wrap">
+      <div class="contato">
+        <div>
+          <p class="eyebrow">Fale com a gente</p>
+          <h2 class="headline">Tamanho, pagamento e entrega</h2>
+          <p class="lede" style="margin-top:var(--space-4)">A loja confirma os tamanhos disponíveis, o pagamento e a entrega pelo WhatsApp.</p>
+          <div class="contato-lista">
+            <a class="contato-item" href="https://wa.me/5531973197375?text=Ol%C3%A1%21%20Vim%20pela%20lojinha%20da%20cole%C3%A7%C3%A3o%20Riviera%20e%20quero%20saber%20mais%20sobre%20as%20pe%C3%A7as." target="_blank" rel="noopener">
+              <span>WhatsApp</span><strong>(31) 97319-7375</strong>
+            </a>
+            <a class="contato-item" href="https://ig.me/m/farfalleloja" target="_blank" rel="noopener">
+              <span>Instagram</span><strong>@farfalleloja</strong>
+            </a>
+            <a class="contato-item" href="https://www.farfalleloja.com.br" target="_blank" rel="noopener">
+              <span>Loja</span><strong>Rua Araguari, 1687 · Santo Agostinho</strong>
+            </a>
+          </div>
+          <div class="biz-actions" style="justify-content:flex-start;margin-top:var(--space-5)">
+            <button class="button is-secondary" type="button" id="btn-compartilhar-2">COMPARTILHAR A LOJINHA</button>
+          </div>
+        </div>
+        <div class="qr-caixa">
+          <img class="qr" src="img/qr.png" width="400" height="400" alt="QR code do WhatsApp da Farfalle">
+          <p>Aponte a câmera para abrir o WhatsApp da loja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Farfalle · Coleção Riviera</p>
+  <p>Fotos e descrições do lookbook da coleção. Tamanhos e entrega com a loja.</p>
+</footer>
+
+<div class="barra" id="barra">
+  <span id="barra-txt">0 peças na sacola</span>
+  <button type="button" id="abrir-sacola-2" onclick="document.getElementById('abrir-sacola').click()">Ver sacola</button>
+</div>
+
+<div class="sacola" id="sacola" role="dialog" aria-modal="true" aria-label="Sacola">
+  <div class="sacola-fundo" id="sacola-fundo"></div>
+  <div class="sacola-painel">
+    <div class="sacola-topo">
+      <h2>Sacola</h2>
+      <button class="sacola-x" type="button" id="fechar-sacola" aria-label="Fechar">×</button>
+    </div>
+    <div class="sacola-itens" id="sacola-itens"></div>
+    <div class="sacola-pe">
+      <div class="sacola-sub"><span id="sacola-total">0 peças</span><strong id="sacola-valor">R$ 0,00</strong></div>
+      <p class="sacola-obs">O valor é o do lookbook. A loja confirma tamanhos, pagamento e entrega pelo WhatsApp.</p>
+      <button class="button" type="button" id="btn-finalizar">FINALIZAR NO WHATSAPP</button>
+    </div>
+  </div>
+</div>
+
+<div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-label="Peça">
+  <div class="detalhe-fundo" id="detalhe-fundo"></div>
+  <div class="detalhe-caixa">
+    <img id="detalhe-img" alt="">
+    <div class="detalhe-txt">
+      <p class="peca-cat" id="detalhe-cat"></p>
+      <h3 id="detalhe-nome"></h3>
+      <p class="detalhe-preco" id="detalhe-preco"></p>
+      <p id="detalhe-tec"></p>
+      <div class="detalhe-acoes">
+        <button class="button" type="button" id="detalhe-add" data-add="">ADICIONAR À SACOLA</button>
+        <a class="button is-secondary" id="detalhe-zap" href="#" target="_blank" rel="noopener">PERGUNTAR NO WHATSAPP</a>
+      </div>
+    </div>
+    <button class="detalhe-x" type="button" id="fechar-detalhe" aria-label="Fechar">×</button>
+  </div>
+</div>
+
+<div class="aviso" id="aviso"></div>
+
+<script>
+const PECAS = {
+"conjunto-antonia": {
+"num": "01",
+"nome": "Conjunto Antonia",
+"cat": "Conjuntos",
+"tec": "Conjunto em renda bordada, com top e calça pantalona",
+"preco": 829.9,
+"foto": "img/p02_0.jpg",
+"look": "1"
+},
+"corset-nathalia": {
+"num": "02",
+"nome": "Corset Nathalia",
+"cat": "Corsets",
+"tec": "Corset em alfaiataria com barbatanas e amarração",
+"preco": 249.9,
+"foto": "img/p03_0.jpg",
+"look": "2"
+},
+"calca-estampada-liz": {
+"num": "03",
+"nome": "Calça Estampada Liz",
+"cat": "Calças",
+"tec": "Calça pantalona em crepe com estampa exclusiva",
+"preco": 449.9,
+"foto": "img/p03_0.jpg",
+"look": "2"
+},
+"blusa-sasha": {
+"num": "04",
+"nome": "Blusa Sasha",
+"cat": "Blusas e camisas",
+"tec": "Blusa em paetê bronze com decote V",
+"preco": 219.9,
+"foto": "img/p05_0.jpg",
+"look": "3"
+},
+"calca-cibele": {
+"num": "05",
+"nome": "Calça Cibele",
+"cat": "Calças",
+"tec": "Calça pantalona em alfaiataria de média gramatura",
+"preco": 389.9,
+"foto": "img/p05_0.jpg",
+"look": "3"
+},
+"blusa-guipir-lorena": {
+"num": "06",
+"nome": "Blusa Guipir Lorena",
+"cat": "Blusas e camisas",
+"tec": "Blusa em guipir de algodão com manga curta",
+"preco": 319.9,
+"foto": "img/p07_0.jpg",
+"look": "4"
+},
+"calca-samantha": {
+"num": "07",
+"nome": "Calça Samantha",
+"cat": "Calças",
+"tec": "Calça reta em linho com cinto de corrente",
+"preco": 479.9,
+"foto": "img/p07_0.jpg",
+"look": "4"
+},
+"blusa-renda-laura": {
+"num": "08",
+"nome": "Blusa Renda Laura",
+"cat": "Blusas e camisas",
+"tec": "Blusa em renda preta com manga longa",
+"preco": 289.9,
+"foto": "img/p09_0.jpg",
+"look": "5"
+},
+"calca-renda-anne": {
+"num": "09",
+"nome": "Calça Renda Anne",
+"cat": "Calças",
+"tec": "Calça jeans com barra em renda",
+"preco": 549.9,
+"foto": "img/p09_0.jpg",
+"look": "5"
+},
+"blusa-renda-amanda": {
+"num": "10",
+"nome": "Blusa Renda Amanda",
+"cat": "Blusas e camisas",
+"tec": "Blusa em renda creme com manga curta",
+"preco": 279.9,
+"foto": "img/p11_0.jpg",
+"look": "6"
+},
+"calca-renda-amanda": {
+"num": "11",
+"nome": "Calça Renda Amanda",
+"cat": "Calças",
+"tec": "Calça em renda creme com forro",
+"preco": 389.9,
+"foto": "img/p11_0.jpg",
+"look": "6"
+},
+"vestido-lorena": {
+"num": "12",
+"nome": "Vestido Lorena",
+"cat": "Vestidos",
+"tec": "Vestido longo em crepe com listras douradas",
+"preco": 489.9,
+"foto": "img/p13_0.jpg",
+"look": "7"
+},
+"conjunto-jane": {
+"num": "13",
+"nome": "Conjunto Jane",
+"cat": "Conjuntos",
+"tec": "Conjunto em crepe com top e calça pantalona",
+"preco": 589.9,
+"foto": "img/p15_0.jpg",
+"look": "8"
+},
+"regata-camila": {
+"num": "14",
+"nome": "Regata Camila",
+"cat": "Regatas",
+"tec": "Regata em malha canelada com decote quadrado",
+"preco": 189.9,
+"foto": "img/p17_0.jpg",
+"look": "9"
+},
+"calca-camila": {
+"num": "15",
+"nome": "Calça Camila",
+"cat": "Calças",
+"tec": "Calça pantalona em malha canelada",
+"preco": 329.9,
+"foto": "img/p17_0.jpg",
+"look": "9"
+},
+"blusa-katia": {
+"num": "16",
+"nome": "Blusa Katia",
+"cat": "Blusas e camisas",
+"tec": "Blusa em crepe com amarração e manga curta",
+"preco": 229.9,
+"foto": "img/p19_0.jpg",
+"look": "10"
+},
+"calca-katia": {
+"num": "17",
+"nome": "Calça Katia",
+"cat": "Calças",
+"tec": "Calça pantalona em crepe com cinto",
+"preco": 389.9,
+"foto": "img/p19_0.jpg",
+"look": "10"
+},
+"blusa-oriental-helena": {
+"num": "18",
+"nome": "Blusa Oriental Helena",
+"cat": "Blusas e camisas",
+"tec": "Blusa em crepe com detalhe oriental",
+"preco": 289.9,
+"foto": "img/p21_0.jpg",
+"look": "11"
+},
+"bermuda-lisa": {
+"num": "19",
+"nome": "Bermuda Lisa",
+"cat": "Shorts",
+"tec": "Bermuda em alfaiataria com pregas",
+"preco": 294.9,
+"foto": "img/p21_0.jpg",
+"look": "11"
+},
+"vestido-duda": {
+"num": "20",
+"nome": "Vestido Duda",
+"cat": "Vestidos",
+"tec": "Vestido midi em crepe com estampa floral",
+"preco": 479.9,
+"foto": "img/p23_0.jpg",
+"look": "12"
+},
+"vestido-luciana": {
+"num": "21",
+"nome": "Vestido Luciana",
+"cat": "Vestidos",
+"tec": "Vestido curto em crepe com decote V",
+"preco": 339.9,
+"foto": "img/p25_0.jpg",
+"look": "13"
+},
+"casaqueto-tafeta-thamires": {
+"num": "22",
+"nome": "Casaqueto Tafetá Thamires",
+"cat": "Blusas e camisas",
+"tec": "Casaqueto em tafetá com estampa exclusiva",
+"preco": 319.9,
+"foto": "img/p27_0.jpg",
+"look": "14"
+},
+"calca-lavinia": {
+"num": "23",
+"nome": "Calça Lavínia",
+"cat": "Calças",
+"tec": "Calça jeans barrel com lavagem clara",
+"preco": 459.9,
+"foto": "img/p28_0.jpg",
+"look": "14"
+},
+"kimono-malu": {
+"num": "24",
+"nome": "Kimono Malu",
+"cat": "Kimonos",
+"tec": "Kimono em crochê com franjas",
+"preco": 439.9,
+"foto": "img/p29_0.jpg",
+"look": "15"
+},
+"blusa-nara": {
+"num": "25",
+"nome": "Blusa Nara",
+"cat": "Blusas e camisas",
+"tec": "Blusa em crepe com manga bufante",
+"preco": 329.9,
+"foto": "img/p31_0.jpg",
+"look": "16"
+},
+"calca-fran": {
+"num": "26",
+"nome": "Calça Fran",
+"cat": "Calças",
+"tec": "Calça jeans escuro com cintura alta",
+"preco": 459.9,
+"foto": "img/p31_0.jpg",
+"look": "16"
+},
+"blusa-baby": {
+"num": "27",
+"nome": "Blusa Baby",
+"cat": "Blusas e camisas",
+"tec": "Blusa em malha texturizada com lurex",
+"preco": 259.9,
+"foto": "img/p33_0.jpg",
+"look": "17"
+},
+"calca-maria": {
+"num": "28",
+"nome": "Calça Maria",
+"cat": "Calças",
+"tec": "Calça reta em crepe com pregas",
+"preco": 359.9,
+"foto": "img/p33_0.jpg",
+"look": "17"
+}
+};
+const CHAVE = 'farfalle-riviera-sacola';
+const ZAP = '5531973197375';
+let sacola = {};
+try { sacola = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { sacola = {}; }
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+
+function money(v) {
+  const p = v.toFixed(2).split('.');
+  return 'R$ ' + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1];
+}
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(sacola)); } catch (e) {} }
+function contar() { return Object.keys(sacola).reduce((t, id) => t + sacola[id], 0); }
+function total() { return Object.keys(sacola).reduce((t, id) => t + PECAS[id].preco * sacola[id], 0); }
+
+function aviso(txt) {
+  const el = $('#aviso');
+  el.textContent = txt;
+  el.classList.add('visivel');
+  clearTimeout(aviso.t);
+  aviso.t = setTimeout(() => el.classList.remove('visivel'), 2200);
+}
+
+function addItem(id) {
+  sacola[id] = (sacola[id] || 0) + 1;
+  salvar(); render();
+  aviso(PECAS[id].nome + ' na sacola');
+}
+
+function mudarQtd(id, delta) {
+  sacola[id] = (sacola[id] || 0) + delta;
+  if (sacola[id] <= 0) delete sacola[id];
+  salvar(); render();
+}
+
+function tirar(id) { delete sacola[id]; salvar(); render(); }
+
+function render() {
+  const n = contar();
+  const contador = $('#contador');
+  contador.textContent = n;
+  contador.style.display = n ? 'inline-grid' : 'none';
+  $('#barra').classList.toggle('visivel', n > 0 && !$('#sacola').classList.contains('aberta'));
+  $('#barra-txt').textContent = n === 1 ? '1 peça na sacola' : n + ' peças na sacola';
+
+  const lista = $('#sacola-itens');
+  const ids = Object.keys(sacola);
+  if (!ids.length) {
+    lista.innerHTML = '<p class="sacola-vazia">Sua sacola está vazia. Escolha as peças na coleção.</p>';
+  } else {
+    lista.innerHTML = ids.map(id => {
+      const p = PECAS[id];
+      return '<div class="item">' +
+        '<img src="' + p.foto + '" alt="' + p.nome + '">' +
+        '<div><p class="item-nome">Nº ' + p.num + ' · ' + p.nome + '</p><p class="item-cat">' + p.cat + '</p>' +
+        '<p class="item-preco">' + money(p.preco * sacola[id]) + '</p>' +
+        '<span class="item-qtd"><button type="button" data-menos="' + id + '" aria-label="Tirar uma">−</button>' +
+        '<span>' + sacola[id] + '</span>' +
+        '<button type="button" data-mais="' + id + '" aria-label="Somar uma">+</button></span></div>' +
+        '<button type="button" class="item-x" data-tirar="' + id + '">remover</button>' +
+        '</div>';
+    }).join('');
+  }
+  $('#sacola-total').textContent = n === 1 ? '1 peça' : n + ' peças';
+  $('#sacola-valor').textContent = money(total());
+  $('#btn-finalizar').disabled = !n;
+  $('#btn-finalizar').style.opacity = n ? 1 : .45;
+  $('#btn-finalizar').style.pointerEvents = n ? 'auto' : 'none';
+}
+
+function msgPedido() {
+  const linhas = Object.keys(sacola).map(id => '• Nº ' + PECAS[id].num + ' · ' + PECAS[id].nome + ' (' + sacola[id] + 'x) — ' + money(PECAS[id].preco * sacola[id]));
+  const n = contar();
+  return 'Olá! Vim pela lojinha da coleção Riviera e quero encomendar:\n' + linhas.join('\n') +
+    '\n\nTotal: ' + money(total()) + '\nSão ' + n + (n === 1 ? ' peça' : ' peças') + '. Pode confirmar os tamanhos disponíveis?';
+}
+
+function linkPedido() { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msgPedido()); }
+
+function abrirSacola() { $('#sacola').classList.add('aberta'); render(); }
+function fecharSacola() { $('#sacola').classList.remove('aberta'); render(); }
+
+function abrirDetalhe(id) {
+  const p = PECAS[id];
+  $('#detalhe-img').src = p.foto;
+  $('#detalhe-img').alt = p.nome;
+  $('#detalhe-cat').textContent = p.cat + ' · Nº ' + p.num + ' · Look ' + p.look;
+  $('#detalhe-nome').textContent = p.nome;
+  $('#detalhe-preco').textContent = money(p.preco);
+  $('#detalhe-tec').textContent = p.tec;
+  $('#detalhe-add').dataset.add = id;
+  $('#detalhe-zap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Olá! Queria saber mais sobre a peça Nº ' + p.num + ' · ' + p.nome + ' da coleção Riviera.');
+  $('#detalhe').classList.add('aberta');
+}
+function fecharDetalhe() { $('#detalhe').classList.remove('aberta'); }
+
+function copiarLink() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(location.href).then(() => aviso('Link copiado')).catch(() => aviso('Copie o endereço da página'));
+  } else {
+    aviso('Copie o endereço da página');
+  }
+}
+
+function compartilhar() {
+  const dados = { title: 'Coleção Riviera · Farfalle', text: 'A coleção Riviera da Farfalle', url: location.href };
+  if (navigator.share) {
+    navigator.share(dados).catch(copiarLink);
+    return;
+  }
+  copiarLink();
+}
+
+document.addEventListener('click', function (ev) {
+  const t = ev.target.closest('[data-add],[data-abrir],[data-mais],[data-menos],[data-tirar],[data-filtro]');
+  if (!t) return;
+  if (t.dataset.add) { addItem(t.dataset.add); if (t.id !== 'detalhe-add') fecharDetalhe(); }
+  else if (t.dataset.abrir) abrirDetalhe(t.dataset.abrir);
+  else if (t.dataset.mais) mudarQtd(t.dataset.mais, 1);
+  else if (t.dataset.menos) mudarQtd(t.dataset.menos, -1);
+  else if (t.dataset.tirar) tirar(t.dataset.tirar);
+  else if (t.dataset.filtro) {
+    const f = t.dataset.filtro;
+    $$('.filtro').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
+    $$('.peca').forEach(c => { c.style.display = (f === 'todas' || c.dataset.cat === f) ? '' : 'none'; });
+  }
+});
+
+$('#abrir-sacola').addEventListener('click', abrirSacola);
+$('#fechar-sacola').addEventListener('click', fecharSacola);
+$('#sacola-fundo').addEventListener('click', fecharSacola);
+$('#fechar-detalhe').addEventListener('click', fecharDetalhe);
+$('#detalhe-fundo').addEventListener('click', fecharDetalhe);
+$('#btn-finalizar').addEventListener('click', function () { window.open(linkPedido(), '_blank', 'noopener'); });
+$('#btn-compartilhar').addEventListener('click', compartilhar);
+$('#btn-compartilhar-2').addEventListener('click', compartilhar);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fecharSacola(); fecharDetalhe(); } });
+
+render();
+</script>
+</body>
+</html>
