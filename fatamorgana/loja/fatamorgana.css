@@ -1,0 +1,27 @@
+@import url("../../celebrate/loja/celebrate.css");
+/* ---------- Fata Morgana · Verão 27 ---------- */
+:root{
+  --bg:#f2efe9;--bg-alt:#e7e3da;--surface:#fbfaf6;
+  --text:#1b1a17;--text-muted:#5d584f;--text-subtle:#8b857a;
+  --border:rgba(27,26,23,.12);--rule:#1b1a17;
+  --accent:#8a7a5c;--accent-ink:#1b1a17;
+}
+.hero-fatamorgana{background:#1b1a17;color:#f4f1ea;padding-bottom:var(--space-8);
+  --text:#f4f1ea;--text-muted:#c9c3b6;--text-subtle:#a49d8e;
+  --border:rgba(244,241,234,.18);--rule:#f4f1ea;--accent:#d8cfb8;--accent-ink:#1b1a17}
+.hero-fatamorgana .biz-name{font-family:var(--font-display);font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.hero-fatamorgana .eyebrow{color:#c9c3b6}
+.hero-fatamorgana .eyebrow::before{background:#b8a888}
+.hero-fatamorgana .button{background:#f4f1ea;color:#1b1a17;border-color:#f4f1ea}
+.hero-fatamorgana .button.is-secondary{background:transparent;color:#f4f1ea;border-color:rgba(244,241,234,.45)}
+.hero-fatamorgana .hero-strip img{filter:saturate(.96)}
+.peca-num{letter-spacing:.1em}
+.detalhe-pecas{margin-top:var(--space-4);border-top:1px solid var(--border)}
+.detalhe-peca{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:11px 0;border-bottom:1px solid var(--border)}
+.detalhe-peca-txt{min-width:0}
+.detalhe-peca-txt b{display:block;font-size:13.5px;font-weight:500;color:var(--text)}
+.detalhe-peca-txt span{display:block;margin-top:2px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle)}
+.detalhe-peca button{flex:none;padding:7px 13px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:11.5px;font-weight:500;cursor:pointer}
+.detalhe-peca button:hover{background:var(--text);color:var(--bg)}
+.contato-lista .contato-item strong{font-size:14px}
+@media (max-width:640px){.detalhe-peca button{padding:6px 11px;font-size:11px}}
