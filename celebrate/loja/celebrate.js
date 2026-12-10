@@ -40,6 +40,13 @@ const PECAS = {
 };
 const CHAVE = 'celebrate-sacola';
 const ZAP = '553132843022';
+const VENDEDORAS = [
+{nome:'Ana', zap:'553192797779', tel:'(31) 9279-7779'},
+{nome:'Rose', zap:'553192650269', tel:'(31) 9265-0269'},
+{nome:'Alessandra', zap:'553197216616', tel:'(31) 9721-6616'}
+];
+let vendedora = 0;
+try { const vv = parseInt(localStorage.getItem('celebrate-vendedora'), 10); if (vv >= 0 && vv < VENDEDORAS.length) vendedora = vv; } catch (e) {}
 let sacola = {};
 try { sacola = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { sacola = {}; }
 const $ = (s, r) => (r || document).querySelector(s);
@@ -92,14 +99,41 @@ $('#sacola-total').textContent = n === 1 ? '1 peça' : n + ' peças';
 $('#btn-finalizar').disabled = !n;
 $('#btn-finalizar').style.opacity = n ? 1 : .45;
 $('#btn-finalizar').style.pointerEvents = n ? 'auto' : 'none';
+montarVendedoras();
+atualizarVendedoras();
 }
 function msgPedido() {
+const v = VENDEDORAS[vendedora];
 const linhas = Object.keys(sacola).map(id => '• Nº ' + PECAS[id].num + ' · ' + PECAS[id].nome + ' (' + sacola[id] + 'x)');
 const n = contar();
-return 'Olá! Vim pela lojinha da cápsula Celebrate e quero encomendar:\n' + linhas.join('\n') +
-'\n\nSão ' + n + (n === 1 ? ' peça' : ' peças') + '. Pode confirmar os tamanhos disponíveis?';
+return 'Olá, ' + v.nome + '! Vim pela lojinha da cápsula Celebrate e quero encomendar:\n' + linhas.join('\n') +
+'\n\nSão ' + n + (n === 1 ? ' peça' : ' peças') + '. Gostaria de solicitar o preço das peças e saber os tamanhos disponíveis.';
 }
-function linkPedido() { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msgPedido()); }
+function linkPedido() { return 'https://wa.me/' + VENDEDORAS[vendedora].zap + '?text=' + encodeURIComponent(msgPedido()); }
+function montarVendedoras() {
+const btn = document.getElementById('btn-finalizar');
+if (!btn || document.getElementById('vend-escolha')) return;
+const pe = document.querySelector('.sacola-pe') || btn.parentNode;
+const box = document.createElement('div');
+box.id = 'vend-escolha';
+box.style.cssText = 'margin:0 0 14px';
+box.innerHTML = '<p style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a6c">Enviar para a vendedora</p>' +
+'<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+VENDEDORAS.map((v, i) => '<button type="button" class="vend-chip" data-vend="' + i + '">' + v.nome + '</button>').join('') +
+'</div><p id="vend-nota" style="margin:8px 0 0;font-size:12px;line-height:1.4;color:#7a6a6c"></p>';
+pe.insertBefore(box, btn);
+}
+function atualizarVendedoras() {
+const v = VENDEDORAS[vendedora];
+$$('.vend-chip').forEach(function (b) {
+const on = Number(b.dataset.vend) === vendedora;
+b.setAttribute('aria-pressed', String(on));
+b.style.cssText = 'font:inherit;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid #2a1719;' +
+(on ? 'background:#2a1719;color:#fff' : 'background:transparent;color:#2a1719');
+});
+const nota = document.getElementById('vend-nota');
+if (nota) nota.textContent = 'A mensagem vai para o WhatsApp da ' + v.nome + ' · ' + v.tel;
+}
 function abrirSacola() { $('#sacola').classList.add('aberta'); render(); }
 function fecharSacola() { $('#sacola').classList.remove('aberta'); render(); }
 function abrirDetalhe(id) {
@@ -143,6 +177,13 @@ const f = t.dataset.filtro;
 $$('.filtro').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
 $$('.peca').forEach(c => { c.style.display = (f === 'todas' || c.dataset.cat === f) ? '' : 'none'; });
 }
+});
+document.addEventListener('click', function (ev) {
+const c = ev.target.closest('[data-vend]');
+if (!c) return;
+vendedora = Number(c.dataset.vend);
+try { localStorage.setItem('celebrate-vendedora', String(vendedora)); } catch (e) {}
+atualizarVendedoras();
 });
 $('#abrir-sacola').addEventListener('click', abrirSacola);
 $('#fechar-sacola').addEventListener('click', fecharSacola);
