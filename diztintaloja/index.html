@@ -358,7 +358,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
    (name, mark and subtitle) shrinks together, down to 55%, instead of growing the bar or pushing its buttons.
    A name too long even then wraps onto lines, and grows back as far as its lines still fit the space.
    Mark the brand with data-fit (its value: the tallest it may get, in px; default 48, a 64 px bar less its padding), or use .topnav-title.
-   Load it with <script src="/_assets/fit-brand.js" defer></script>. */
+   Load it with the fit-brand script, deferred. */
 (function () {
   function fit(el) {
     var max = parseFloat(el.dataset.fit) || 48;
