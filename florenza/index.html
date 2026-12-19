@@ -10,24 +10,24 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #f6e7ea; }
   .wrap { max-width: 480px; margin: 0 auto; }
   .story { display: block; width: 100%; height: auto; }
-  .acoes { padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
+  .acoes { padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
   .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-size: 16px; font-weight: 600; letter-spacing: .04em; padding: 15px 16px; border-radius: 999px; border: 1px solid #e7a9b8; background: transparent; color: #f6dbe1; cursor: pointer; font-family: inherit; }
   .btn.principal { background: #e7a9b8; color: #1a0d10; border-color: #e7a9b8; }
-  .vendedoras { display: none; flex-direction: column; gap: 10px; }
-  .vendedoras.aberto { display: flex; }
-  .vendedoras a { display: block; text-align: center; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 16px; border-radius: 999px; background: #1c1416; border: 1px solid #4a3238; color: #f6dbe1; }
-  .vendedoras a span { display: block; font-size: 12px; font-weight: 400; color: #b99aa2; margin-top: 2px; }
+  .vendedores { display: none; flex-direction: column; gap: 10px; }
+  .vendedores.aberto { display: flex; }
+  .vendedores a { display: block; text-align: center; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 16px; border-radius: 999px; background: #1c1416; border: 1px solid #4a3238; color: #f6dbe1; }
+  .vendedores a span { display: block; font-size: 12px; font-weight: 400; color: #b99aa2; margin-top: 2px; }
   .credito { text-align: right; padding: 10px 16px 22px; font-size: 11px; }
   .credito a { color: #8a6f76; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img class="story" src="story-natal.png" alt="Feliz Natal! A Holiday Collection, de festas de fim de ano, traz vestidos, corsets, macacão e sobressaia para brilhar.">
+  <img class="story" src="story-natal-v3.png" alt="Feliz Natal! A Holiday Collection, de festas de fim de ano, traz vestidos, corsets, macacão e sobressaia para brilhar.">
   <div class="acoes">
     <a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">VER NO INSTAGRAM</a>
-    <button class="btn principal" type="button" id="abrir" aria-expanded="false" aria-controls="vendedoras">FALAR COM AS VENDEDORAS</button>
-    <div class="vendedoras" id="vendedoras">
+    <button class="btn principal" type="button" id="abrir" aria-expanded="false" aria-controls="vendedores">FALAR COM OS VENDEDORES</button>
+    <div class="vendedores" id="vendedores">
       <a href="https://wa.me/5531996540058" target="_blank" rel="noopener">Flá<span>31 99654-0058</span></a>
       <a href="https://wa.me/5531972296419" target="_blank" rel="noopener">Duda<span>31 97229-6419</span></a>
       <a href="https://wa.me/5531995799815" target="_blank" rel="noopener">Victor<span>31 99579-9815</span></a>
@@ -36,7 +36,7 @@
   <div class="credito"><a href="https://wa.me/5531982526877" target="_blank" rel="noopener">Feito por lukpresscomunicacao</a></div>
 </div>
 <script>
-  var b = document.getElementById('abrir'), p = document.getElementById('vendedoras');
+  var b = document.getElementById('abrir'), p = document.getElementById('vendedores');
   b.addEventListener('click', function () {
     var aberto = p.classList.toggle('aberto');
     b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
