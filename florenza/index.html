@@ -5,42 +5,246 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Florenza · Holiday Collection</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0b0b0b; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #f6e7ea; }
-  .wrap { max-width: 480px; margin: 0 auto; }
-  .story { display: block; width: 100%; height: auto; }
-  .acoes { padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
-  .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-size: 16px; font-weight: 600; letter-spacing: .04em; padding: 15px 16px; border-radius: 999px; border: 1px solid #e7a9b8; background: transparent; color: #f6dbe1; cursor: pointer; font-family: inherit; }
-  .btn.principal { background: #e7a9b8; color: #1a0d10; border-color: #e7a9b8; }
-  .vendedores { display: none; flex-direction: column; gap: 10px; }
-  .vendedores.aberto { display: flex; }
-  .vendedores a { display: block; text-align: center; text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 16px; border-radius: 999px; background: #1c1416; border: 1px solid #4a3238; color: #f6dbe1; }
-  .vendedores a span { display: block; font-size: 12px; font-weight: 400; color: #b99aa2; margin-top: 2px; }
-  .credito { text-align: right; padding: 10px 16px 22px; font-size: 11px; }
-  .credito a { color: #8a6f76; text-decoration: none; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b0b0b; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #f6e7ea; }
+.wrap { max-width: 480px; margin: 0 auto; }
+.capa { display: block; width: 100%; height: auto; }
+.pagina { padding: 16px 12px 14px; border-top: 1px solid #241a1d; }
+.numero { text-align: center; font-size: 12px; letter-spacing: .18em; color: #b99aa2; margin: 0 0 10px; }
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fotos.uma { grid-template-columns: 1fr; }
+.fotos img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.rodape { padding: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.btn { display: block; width: 100%; text-align: center; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: .04em; padding: 14px 16px; border-radius: 999px; border: 1px solid #e7a9b8; background: transparent; color: #f6dbe1; }
+.btn.principal { background: #e7a9b8; color: #1a0d10; border-color: #e7a9b8; }
+.credito { text-align: right; padding: 12px 12px 24px; font-size: 11px; }
+.credito a { color: #8a6f76; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img class="story" src="story-natal-v4.png" alt="A Holiday Collection, de festas de fim de ano, traz vestidos, corsets, macacão e sobressaia para brilhar.">
-  <div class="acoes">
-    <a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">VER NO INSTAGRAM</a>
-    <button class="btn principal" type="button" id="abrir" aria-expanded="false" aria-controls="vendedores">FALAR COM OS VENDEDORES</button>
-    <div class="vendedores" id="vendedores">
-      <a href="https://wa.me/5531996540058" target="_blank" rel="noopener">Flá<span>31 99654-0058</span></a>
-      <a href="https://wa.me/5531972296419" target="_blank" rel="noopener">Duda<span>31 97229-6419</span></a>
-      <a href="https://wa.me/5531995799815" target="_blank" rel="noopener">Victor<span>31 99579-9815</span></a>
-    </div>
-  </div>
-  <div class="credito"><a href="https://wa.me/5531982526877" target="_blank" rel="noopener">Feito por lukpresscomunicacao</a></div>
+<img class="capa" src="galeria/capa-sem-texto.png" alt="Florenza · Holiday Collection">
+<section class="pagina">
+<p class="numero">1 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-12199604.jpg" alt="Florenza · Holiday Collection" loading="lazy">
 </div>
-<script>
-  var b = document.getElementById('abrir'), p = document.getElementById('vendedores');
-  b.addEventListener('click', function () {
-    var aberto = p.classList.toggle('aberto');
-    b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-  });
-</script>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">2 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-91823805.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-16955396.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">3 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-11153464.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-11411542.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">4 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-17052102.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-16071562.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">5 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-26738416.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-18604200.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">6 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-19872664.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-30241413.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">7 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-11796808.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-16505140.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">8 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-14106162.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-92927810.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">9 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-11787324.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-12001178.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">10 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-16811255.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-22462383.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">11 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-11417216.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-11735576.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">12 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-15027661.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-11913026.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">13 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-14735633.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-43561963.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">14 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-12089935.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-34338946.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">15 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-49696799.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-18241991.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">16 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-18012479.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-17361375.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">17 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-22641350.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-37942254.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">18 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-10264325.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-36814557.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">19 / 20</p>
+<div class="fotos">
+<img src="galeria/imagem-14940039.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+<img src="galeria/imagem-30361550.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<section class="pagina">
+<p class="numero">20 / 20</p>
+<div class="fotos uma">
+<img src="galeria/imagem-14986504.jpg" alt="Florenza · Holiday Collection" loading="lazy">
+</div>
+<div class="rodape">
+<a class="btn principal" href="https://wa.me/5531972296419" target="_blank" rel="noopener">Falar com a Duda</a>
+<a class="btn" href="https://www.instagram.com/loja_florenza_/" target="_blank" rel="noopener">Ver no Instagram</a>
+</div>
+</section>
+<div class="credito"><a href="https://wa.me/5531982526877" target="_blank" rel="noopener">Feito por lukpresscomunicacao</a></div>
+</div>
 </body>
 </html>
