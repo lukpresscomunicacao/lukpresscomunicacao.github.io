@@ -109,7 +109,7 @@ body{
   letter-spacing:.05em;
   text-transform:uppercase;
 }
-.capa .masthead img{max-height:165px;max-width:640px;margin:0 auto;object-fit:contain;filter:brightness(1.5)}
+.capa .masthead img{max-height:165px;max-width:640px;margin:0 auto;object-fit:contain;filter:brightness(1.7) contrast(1.6)}
 .capa .edicao{
   position:relative;z-index:2;
   margin:14px 0 0;
