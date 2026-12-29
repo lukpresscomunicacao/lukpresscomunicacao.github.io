@@ -1,0 +1,371 @@
+/* ============================================================
+   REVISTA DIGITAL — ESTILO DAS PÁGINAS
+   Cada página tem 900 x 1200 px (proporção 3:4) e é reduzida
+   automaticamente para caber na tela.
+   ============================================================ */
+
+:root{
+  --papel:#F6F1E9;
+  --papel-2:#EDE4D6;
+  --tinta:#1B1612;
+  --tinta-2:#5E5248;
+  --nude:#DCC3AC;
+  --champanhe:#C2A05A;
+  --destaque:#8C3B2E;
+  --linha:rgba(27,22,18,.16);
+  --claro:#F6F1E9;
+  --pagina-largura:56.25rem;
+  --pagina-altura:75rem;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#141210;
+  color:var(--tinta);
+  font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- a página ---------- */
+.pagina{
+  position:relative;
+  width:var(--pagina-largura);
+  height:var(--pagina-altura);
+  overflow:hidden;
+  background:var(--papel);
+  color:var(--tinta);
+  display:flex;
+  flex-direction:column;
+  font-size:19px;
+  line-height:1.5;
+}
+.pagina img{display:block}
+.pagina a{color:inherit}
+
+.kicker{
+  margin:0 0 16px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--destaque);
+}
+
+.pe{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:0 64px 40px;
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--tinta-2);
+  flex:none;
+}
+.pe.claro{color:rgba(246,241,233,.86)}
+
+/* ---------- botão de WhatsApp ---------- */
+.btn-wa{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  padding:22px 24px;
+  background:var(--destaque);
+  color:#fff !important;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  border-radius:2px;
+  transition:filter .2s;
+}
+.btn-wa:hover{filter:brightness(1.12)}
+.btn-wa svg{width:22px;height:22px;flex:none;fill:currentColor}
+
+/* botão no rodapé das páginas de carta e sumário */
+.carta .rodape-wa,.sumario .rodape-wa{margin:26px 0 0}
+
+/* ---------- capa ---------- */
+.pagina.capa{background:#0d0b09}
+.capa .foto{position:absolute;inset:0;margin:0}
+.capa .foto img{width:100%;height:100%;object-fit:cover}
+.capa::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,11,9,.62) 0%,rgba(13,11,9,.10) 34%,rgba(13,11,9,.06) 52%,rgba(13,11,9,.70) 100%);
+}
+.capa .topo{position:relative;z-index:2;padding:70px 64px 0;text-align:center;color:var(--claro)}
+.capa .masthead{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  line-height:.92;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.capa .masthead img{max-height:130px;max-width:640px;margin:0 auto;object-fit:contain}
+.capa .edicao{
+  margin:22px 0 0;
+  font-size:14px;
+  letter-spacing:.36em;
+  text-transform:uppercase;
+  color:rgba(246,241,233,.92);
+}
+.capa .base{position:relative;z-index:2;margin-top:auto;padding:0 64px 64px;color:var(--claro)}
+.capa .chamada{
+  margin:0 0 18px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:40px;
+  line-height:1.12;
+  max-width:640px;
+}
+.capa .cidade{
+  margin:0;
+  font-size:13px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:rgba(246,241,233,.82);
+}
+
+/* ---------- divisória de seção ---------- */
+.pagina.divisoria{background:#0d0b09}
+.divisoria .foto{position:absolute;inset:0;margin:0}
+.divisoria .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.divisoria::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,11,9,.66) 0%,rgba(13,11,9,.12) 42%,rgba(13,11,9,.10) 58%,rgba(13,11,9,.72) 100%);
+}
+.divisoria .topo{position:relative;z-index:2;padding:76px 64px 0;color:var(--claro)}
+.divisoria .num{
+  margin:0 0 22px;
+  font-size:14px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:rgba(246,241,233,.9);
+}
+.divisoria .titulo{
+  margin:0;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
+  font-size:104px;
+  line-height:.92;
+  letter-spacing:-.01em;
+  max-width:700px;
+}
+.divisoria .chamada{
+  margin:26px 0 0;
+  font-size:20px;
+  line-height:1.5;
+  max-width:520px;
+  color:rgba(246,241,233,.94);
+}
+.divisoria .pe{margin-top:auto;position:relative;z-index:2}
+
+/* ---------- produto ---------- */
+.pagina.produto{background:var(--papel)}
+.produto .foto{position:relative;flex:1 1 0;min-height:0;margin:0;overflow:hidden;background:var(--papel)}
+.produto .foto img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.produto .foto.dupla{display:flex;justify-content:center;align-items:center;gap:6px;background:var(--papel)}
+.produto .foto.dupla img{flex:0 1 auto;width:auto;height:100%;max-width:50%;object-fit:contain;object-position:50% 50%}
+.produto .conteudo{
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  padding:36px 64px 0;
+}
+.produto .nome{
+  margin:0 0 14px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  font-size:50px;
+  line-height:1.02;
+  letter-spacing:-.005em;
+}
+.produto .desc{
+  margin:0 0 16px;
+  font-size:18px;
+  line-height:1.5;
+  color:var(--tinta-2);
+  max-width:680px;
+}
+.produto .pecas{
+  list-style:none;
+  margin:0 0 12px;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.produto .pecas li{display:flex;flex-direction:column;gap:2px}
+.produto .pecas b{
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--tinta);
+}
+.produto .pecas span{
+  font-size:17px;
+  line-height:1.45;
+  color:var(--tinta-2);
+}
+.produto .carac{
+  list-style:none;
+  margin:0 0 16px;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 20px;
+  font-size:15px;
+  color:var(--tinta-2);
+}
+.produto .carac li{display:flex;align-items:center;gap:8px}
+.produto .carac li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--champanhe);flex:none}
+.produto .tamanhos{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 20px;
+  font-size:13px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--tinta-2);
+}
+.produto .tamanhos b{font-weight:600;margin-right:6px}
+.produto .tamanhos .chip{
+  border:1px solid var(--linha);
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:13px;
+  letter-spacing:.06em;
+  color:var(--tinta);
+}
+.produto .btn-wa{margin-top:auto;margin-bottom:22px}
+
+/* ---------- carta ---------- */
+.pagina.carta{padding:96px 80px 0;background:var(--papel)}
+.carta .titulo{
+  margin:0 0 34px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
+  font-size:76px;
+  line-height:1.0;
+  max-width:660px;
+}
+.carta .texto{
+  margin:0 0 20px;
+  font-size:20px;
+  line-height:1.62;
+  color:var(--tinta-2);
+  max-width:640px;
+}
+.carta .assinatura{
+  margin:auto 0 0;
+  padding:28px 0 0;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:36px;
+  color:var(--tinta);
+}
+.carta .pe{padding-left:0;padding-right:0}
+
+/* ---------- sumário ---------- */
+.pagina.sumario{padding:96px 80px 0;background:var(--papel)}
+.sumario .titulo{
+  margin:0 0 8px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
+  font-size:76px;
+  line-height:1;
+}
+.sumario .linha{height:1px;background:var(--linha);margin:30px 0 0}
+.sumario ol{list-style:none;margin:0;padding:0}
+.sumario li{padding:22px 0;border-bottom:1px solid var(--linha)}
+.sumario li a{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  text-decoration:none;
+  color:var(--tinta);
+}
+.sumario .s-num{
+  font-size:13px;
+  letter-spacing:.2em;
+  color:var(--destaque);
+  width:34px;
+  flex:none;
+}
+.sumario .s-nome{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:38px;
+  line-height:1.05;
+}
+.sumario .s-pontos{flex:1;border-bottom:1px dotted rgba(27,22,18,.35);transform:translateY(-8px)}
+.sumario .s-pag{font-size:15px;letter-spacing:.14em;color:var(--tinta-2)}
+.sumario .s-itens{
+  margin:8px 0 0 48px;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--tinta-2);
+}
+.sumario .nota{
+  margin:26px 0 0;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--tinta-2);
+  max-width:600px;
+}
+.sumario .pe{padding-left:0;padding-right:0}
+
+/* ---------- contracapa ---------- */
+.pagina.contracapa{
+  background:var(--tinta);
+  color:var(--claro);
+  padding:96px 80px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.contracapa .kicker{color:var(--champanhe)}
+.contracapa .titulo{
+  margin:0 0 22px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;
+  font-size:88px;
+  line-height:.98;
+}
+.contracapa .texto{
+  margin:0 0 40px;
+  font-size:20px;
+  line-height:1.6;
+  color:rgba(246,241,233,.82);
+  max-width:560px;
+}
+.contracapa .btn-wa{max-width:520px;background:var(--champanhe);color:var(--tinta) !important}
+.contracapa .redes{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px 28px;
+  margin:36px 0 0;
+  padding:0;
+  font-size:14px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.contracapa .redes a{color:rgba(246,241,233,.9);text-decoration:none;border-bottom:1px solid rgba(246,241,233,.35);padding-bottom:3px}
+.contracapa .cc-pe{
+  margin:56px 0 0;
+  font-size:13px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(246,241,233,.6);
+}

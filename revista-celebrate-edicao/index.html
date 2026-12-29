@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celebrate · Revista Digital</title>
+<meta name="description" content="Celebrate · Cápsula 2026: revista digital folheável com os 22 looks da coleção, fotos, descrições e consulta pelo WhatsApp.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="revista.css">
+<style>
+  html,body{height:100%;overflow:hidden}
+  .app{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#2b2521 0%,#141210 62%)}
+  .barra{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;color:#F6F1E9;flex:none}
+  .marca{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .marca b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .marca span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,241,233,.5)}
+  .acoes{display:flex;gap:8px;flex:none}
+  .acoes button,.acoes a{background:rgba(246,241,233,.08);border:1px solid rgba(246,241,233,.18);color:#F6F1E9;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .acoes button:hover,.acoes a:hover{background:rgba(246,241,233,.18)}
+  .acoes a.pdf{background:#C2A05A;border-color:#C2A05A;color:#1B1612;font-weight:600}
+  .acoes a.pdf:hover{background:#D4B472}
+  .palco{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;padding:0}
+  .livro-area{position:relative}
+  .livro{position:relative;width:var(--pagina-largura);height:var(--pagina-altura);transform-origin:top left}
+  .folha{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(0);transition:opacity .32s ease,transform .32s ease,visibility 0s linear .32s;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .folha.ativa{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transition:opacity .32s ease,transform .32s ease,visibility 0s}
+  .folha.de-dir{transform:translateX(4%)}
+  .folha.de-esq{transform:translateX(-4%)}
+  html.visualizador .app{padding-bottom:44px}
+  .rodape{position:relative;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 18px calc(16px + env(safe-area-inset-bottom));color:#F6F1E9;flex:none}
+  .rodape button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,241,233,.45);background:rgba(246,241,233,.16);color:#F6F1E9;font-size:24px;line-height:1;cursor:pointer;flex:none}
+  .rodape button:disabled{opacity:.3;cursor:default}
+  .contador{font-size:13px;letter-spacing:.16em;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+  .progresso{flex:1;height:2px;background:rgba(246,241,233,.16);border-radius:2px;overflow:hidden}
+  .progresso i{display:block;height:100%;width:0;background:#C2A05A;transition:width .45s}
+
+  /* painel de edição */
+  .editor{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:#1c1917;color:#F6F1E9;display:flex;flex-direction:column;z-index:60;box-shadow:-24px 0 70px rgba(0,0,0,.6);font-size:14px}
+  .editor[hidden]{display:none}
+  .editor header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(246,241,233,.12)}
+  .editor header strong{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .editor header button{background:none;border:1px solid rgba(246,241,233,.22);color:#F6F1E9;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .editor-corpo{flex:1;overflow:auto;padding:6px 16px 20px}
+  .editor h3{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#C2A05A;margin:20px 0 10px}
+  .editor label{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,241,233,.62)}
+  .editor input[type=text],.editor textarea{width:100%;margin-top:5px;background:#12100e;border:1px solid rgba(246,241,233,.16);color:#F6F1E9;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
+  .editor textarea{min-height:72px;resize:vertical;line-height:1.45}
+  .editor input[type=file]{margin-top:6px;font-size:11px;color:rgba(246,241,233,.7);max-width:100%}
+  .editor select{width:100%;margin-top:5px;background:#12100e;border:1px solid rgba(246,241,233,.16);color:#F6F1E9;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px}
+  .editor label.check{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:13px;letter-spacing:0;text-transform:none;color:#F6F1E9;cursor:pointer}
+  .editor label.check input{width:16px;height:16px;accent-color:#C2A05A;margin:0;flex:none}
+  .editor .dica{font-size:11px;line-height:1.45;color:rgba(246,241,233,.55);margin:0 0 10px}
+  .editor details{border:1px solid rgba(246,241,233,.12);border-radius:8px;margin:0 0 8px;padding:8px 10px}
+  .editor summary{cursor:pointer;font-size:13px;line-height:1.3}
+  .editor details[open] summary{margin-bottom:10px}
+  .editor .mini{display:flex;gap:6px;margin-top:8px}
+  .editor .mini button{flex:1;padding:7px;border-radius:6px;border:1px solid rgba(246,241,233,.18);background:rgba(246,241,233,.06);color:#F6F1E9;font:inherit;font-size:11px;cursor:pointer}
+  .editor .mini button:hover{background:rgba(246,241,233,.14)}
+  .editor .add{display:flex;gap:6px;margin:10px 0 0}
+  .editor .add button{flex:1;padding:9px;border-radius:8px;border:1px dashed rgba(246,241,233,.3);background:none;color:#F6F1E9;font:inherit;font-size:11px;cursor:pointer}
+  .editor .editor-pe{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(246,241,233,.12);flex-wrap:wrap}
+  .editor .editor-pe button{flex:1;min-width:110px;padding:10px;border-radius:8px;border:1px solid rgba(246,241,233,.2);background:rgba(246,241,233,.08);color:#F6F1E9;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .editor .editor-pe button:hover{background:rgba(246,241,233,.16)}
+  .aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#F6F1E9;color:#1B1612;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}
+  .aviso.on{opacity:1}
+  @media (max-width:520px){
+    .barra{padding:10px 12px}
+    .marca b{font-size:18px}
+    .acoes button,.acoes a{padding:8px 10px;font-size:11px}
+    .rodape{padding:8px 12px calc(12px + env(safe-area-inset-bottom));gap:10px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="barra">
+    <div class="marca"><b id="marca-nome">Celebrate</b><span>Revista digital</span></div>
+    <nav class="acoes">
+      <button id="btn-sumario" type="button">Sumário</button>
+      <a id="btn-pdf" class="pdf" href="print.html" target="_blank" rel="noopener">Abrir PDF</a>
+    </nav>
+  </header>
+
+  <main class="palco" id="palco">
+    <div class="livro-area" id="livro-area">
+      <div class="livro" id="livro"></div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <button id="btn-ant" type="button" aria-label="Página anterior">‹</button>
+    <div class="contador"><span id="pag-atual">01</span> / <span id="pag-total">20</span></div>
+    <div class="progresso"><i id="progresso"></i></div>
+    <button id="btn-prox" type="button" aria-label="Próxima página">›</button>
+  </footer>
+</div>
+
+<aside class="editor" id="editor" hidden>
+  <header><strong>Editar revista</strong><button id="fechar-editor" type="button">Fechar</button></header>
+  <div class="editor-corpo" id="editor-corpo"></div>
+  <div class="editor-pe">
+    <button id="salvar" type="button">Salvar neste navegador</button>
+    <button id="exportar" type="button">Baixar dados.js</button>
+    <button id="restaurar" type="button">Restaurar original</button>
+  </div>
+</aside>
+
+<div class="aviso" id="aviso"></div>
+
+<script src="dados.js"></script>
+<script src="revista.js"></script>
+<script>
+(function () {
+  var CHAVE = 'revista-celebrate-v1';
+  var livro = document.getElementById('livro');
+  var area = document.getElementById('livro-area');
+  var palco = document.getElementById('palco');
+  var editor = document.getElementById('editor');
+  var corpo = document.getElementById('editor-corpo');
+  var aviso = document.getElementById('aviso');
+
+  if (window.self !== window.top) document.documentElement.classList.add('visualizador');
+
+  var dados = carregar();
+  var atual = 0;
+  var folhas = [];
+  var total = 0;
+
+  function clonar(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function carregar() {
+    try {
+      var s = localStorage.getItem(CHAVE);
+      if (s) { var d = JSON.parse(s); if (d && d.paginas && d.loja) { if (d.loja.whatsapp === '5531982526877') d.loja.whatsapp = '553132843022'; return d; } }
+    } catch (e) {}
+    return clonar(window.REVISTA);
+  }
+
+  function mostrarAviso(txt) {
+    aviso.textContent = txt;
+    aviso.classList.add('on');
+    clearTimeout(mostrarAviso.t);
+    mostrarAviso.t = setTimeout(function () { aviso.classList.remove('on'); }, 2200);
+  }
+
+  /* ---------- montagem ---------- */
+  function render() {
+    var htmls = Revista.montar(dados);
+    total = htmls.length;
+    livro.innerHTML = htmls.map(function (h, i) {
+      return '<div class="folha" data-i="' + i + '">' + h + '</div>';
+    }).join('');
+    folhas = Array.prototype.slice.call(livro.children);
+    if (atual > total - 1) atual = total - 1;
+    if (atual < 0) atual = 0;
+    aplicar();
+    document.getElementById('pag-total').textContent = Revista.num(total);
+    document.getElementById('marca-nome').textContent = dados.loja.nome || 'Revista';
+    document.title = (dados.loja.nome || 'Revista') + ' · Revista Digital';
+    ajustar();
+  }
+
+  function aplicar() {
+    folhas.forEach(function (f, i) {
+      f.classList.toggle('ativa', i === atual);
+      f.style.zIndex = i === atual ? 2 : 1;
+    });
+    document.getElementById('pag-atual').textContent = Revista.num(atual + 1);
+    document.getElementById('progresso').style.width = ((atual + 1) / total * 100) + '%';
+    document.getElementById('btn-ant').disabled = atual === 0;
+    document.getElementById('btn-prox').disabled = atual === total - 1;
+  }
+
+  function irPara(n) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === atual) return;
+    var dir = n > atual ? 1 : -1;
+    atual = n;
+    aplicar();
+    var f = folhas[atual];
+    if (f) {
+      f.classList.add(dir > 0 ? 'de-dir' : 'de-esq');
+      void f.offsetWidth;
+      f.classList.remove('de-dir', 'de-esq');
+    }
+  }
+
+  function ajustar() {
+    var w = palco.clientWidth - 28;
+    var h = palco.clientHeight - 12;
+    var s = Math.min(w / 900, h / 1200);
+    if (!isFinite(s) || s <= 0) s = 0.3;
+    livro.style.transform = 'scale(' + s + ')';
+    area.style.width = (900 * s) + 'px';
+    area.style.height = (1200 * s) + 'px';
+  }
+
+  /* ---------- navegação ---------- */
+  document.getElementById('btn-ant').addEventListener('click', function () { irPara(atual - 1); });
+  document.getElementById('btn-prox').addEventListener('click', function () { irPara(atual + 1); });
+
+  document.getElementById('btn-sumario').addEventListener('click', function () {
+    var vis = Revista.visiveis(dados);
+    for (var i = 0; i < vis.length; i++) {
+      if (vis[i].tipo === 'sumario') { irPara(i); return; }
+    }
+    irPara(0);
+  });
+
+  livro.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('[data-ir]') : null;
+    if (a) { ev.preventDefault(); irPara(parseInt(a.getAttribute('data-ir'), 10)); }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!editor.hidden) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') { ev.preventDefault(); irPara(atual + 1); }
+    if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); irPara(atual - 1); }
+    if (ev.key === 'Home') irPara(0);
+    if (ev.key === 'End') irPara(total - 1);
+  });
+
+  var toqueX = null, toqueY = null;
+  palco.addEventListener('pointerdown', function (ev) { toqueX = ev.clientX; toqueY = ev.clientY; });
+  palco.addEventListener('pointerup', function (ev) {
+    if (toqueX === null) return;
+    var dx = ev.clientX - toqueX, dy = ev.clientY - toqueY;
+    toqueX = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      irPara(dx < 0 ? atual + 1 : atual - 1);
+    }
+  });
+
+  window.addEventListener('resize', ajustar);
+
+  /* ---------- editor ---------- */
+  function campo(rotulo, valor, aoMudar, multiline) {
+    var lab = document.createElement('label');
+    lab.textContent = rotulo;
+    var el = multiline ? document.createElement('textarea') : document.createElement('input');
+    if (!multiline) el.type = 'text';
+    el.value = valor == null ? '' : valor;
+    el.addEventListener('input', function () { aoMudar(el.value); });
+    lab.appendChild(el);
+    return lab;
+  }
+
+  function campoFoto(rotulo, obj, chave) {
+    var wrap = document.createElement('div');
+    wrap.appendChild(campo(rotulo, obj[chave] || '', function (v) { obj[chave] = v; render(); }));
+    var f = document.createElement('input');
+    f.type = 'file';
+    f.accept = 'image/*';
+    f.addEventListener('change', function () {
+      var file = f.files && f.files[0];
+      if (!file) return;
+      var r = new FileReader();
+      r.onload = function () { obj[chave] = r.result; render(); montarEditor(); };
+      r.readAsDataURL(file);
+    });
+    wrap.appendChild(f);
+    return wrap;
+  }
+
+  function tituloPagina(p, i) {
+    var t = p.tipo || 'produto';
+    var nome = p.nome || p.titulo || (t === 'capa' ? 'Capa' : t === 'sumario' ? 'Sumário' : t === 'contracapa' ? 'Contracapa' : t);
+    var vis = Revista.visiveis(dados);
+    var idx = vis.indexOf(p);
+    var num = idx >= 0 ? Revista.num(idx + 1) : '--';
+    var oculta = p.segmento && (dados.loja.segmentos || []).indexOf(p.segmento) < 0;
+    return num + ' · ' + nome + ' (' + t + ')' + (oculta ? ' · oculta' : '');
+  }
+
+  function campoSegmento(p) {
+    var lab = document.createElement('label');
+    lab.textContent = 'Segmento';
+    var sel = document.createElement('select');
+    Revista.SEGMENTOS.forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = s.nome;
+      sel.appendChild(o);
+    });
+    sel.value = p.segmento || Revista.SEGMENTOS[0].id;
+    sel.addEventListener('change', function () { p.segmento = sel.value; render(); montarEditor(); });
+    lab.appendChild(sel);
+    return lab;
+  }
+
+  var aberta = -1;
+
+  function montarEditor() {
+    corpo.innerHTML = '';
+    var loja = dados.loja;
+
+    var h = document.createElement('h3'); h.textContent = 'Loja'; corpo.appendChild(h);
+    corpo.appendChild(campo('Nome da loja', loja.nome, function (v) { loja.nome = v; render(); }));
+    corpo.appendChild(campoFoto('Logotipo (vazio = só o nome)', loja, 'logo'));
+    corpo.appendChild(campo('Edição', loja.edicao, function (v) { loja.edicao = v; render(); }));
+    corpo.appendChild(campo('Temporada', loja.temporada, function (v) { loja.temporada = v; render(); }));
+    corpo.appendChild(campo('Chamada da capa ({Segmentos} = lista dos segmentos)', loja.chamada, function (v) { loja.chamada = v; render(); }));
+    corpo.appendChild(campo('Cidade', loja.cidade, function (v) { loja.cidade = v; render(); }));
+    corpo.appendChild(campo('WhatsApp (DDI + DDD + número)', loja.whatsapp, function (v) { loja.whatsapp = v; render(); }));
+    corpo.appendChild(campo('Mensagem do WhatsApp', loja.mensagem, function (v) { loja.mensagem = v; render(); }));
+    corpo.appendChild(campo('Instagram', loja.instagram, function (v) { loja.instagram = v; render(); }));
+    corpo.appendChild(campo('Facebook', loja.facebook, function (v) { loja.facebook = v; render(); }));
+    corpo.appendChild(campo('Site', loja.site, function (v) { loja.site = v; render(); }));
+    corpo.appendChild(campo('Outras redes (uma por linha: Nome | link)', (loja.outrasRedes || []).map(function (r) { return r.nome + ' | ' + r.url; }).join('\n'), function (v) {
+      loja.outrasRedes = v.split('\n').map(function (l) {
+        var p = l.split('|');
+        return { nome: (p[0] || '').trim(), url: (p[1] || '').trim() };
+      }).filter(function (r) { return r.nome && r.url; });
+      render();
+    }, true));
+    corpo.appendChild(campo('Cor dos botões (hex)', loja.corDestaque, function (v) {
+      loja.corDestaque = v;
+      document.documentElement.style.setProperty('--destaque', v || '#8C3B2E');
+      render();
+    }));
+
+    var hSeg = document.createElement('h3'); hSeg.textContent = 'Segmentos da loja'; corpo.appendChild(hSeg);
+    var dica = document.createElement('p');
+    dica.className = 'dica';
+    dica.textContent = 'A revista mostra só as seções dos segmentos marcados. As páginas dos outros ficam guardadas aqui, prontas para voltar. Sem nenhum marcado, a revista mostra todos.';
+    corpo.appendChild(dica);
+    Revista.SEGMENTOS.forEach(function (s) {
+      var lab = document.createElement('label');
+      lab.className = 'check';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = (loja.segmentos || []).indexOf(s.id) >= 0;
+      cb.addEventListener('change', function () {
+        var arr = (loja.segmentos || []).slice();
+        if (cb.checked) { if (arr.indexOf(s.id) < 0) arr.push(s.id); }
+        else { arr = arr.filter(function (x) { return x !== s.id; }); }
+        loja.segmentos = arr;
+        render(); montarEditor();
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(s.nome));
+      corpo.appendChild(lab);
+    });
+
+    var h2 = document.createElement('h3');
+    h2.textContent = 'Páginas (' + Revista.visiveis(dados).length + ' na revista, ' + dados.paginas.length + ' no total)';
+    corpo.appendChild(h2);
+
+    dados.paginas.forEach(function (p, i) {
+      var d = document.createElement('details');
+      d.open = (i === aberta);
+      d.addEventListener('toggle', function () {
+        if (d.open) aberta = i; else if (aberta === i) aberta = -1;
+      });
+      var s = document.createElement('summary');
+      s.textContent = tituloPagina(p, i);
+      d.appendChild(s);
+
+      if (p.tipo === 'capa') {
+        d.appendChild(campo('Título da capa (vazio = nome da loja)', p.titulo, function (v) { p.titulo = v; render(); }));
+        d.appendChild(campoFoto('Foto da capa', p, 'foto'));
+      } else if (p.tipo === 'divisoria') {
+        d.appendChild(campoSegmento(p));
+        d.appendChild(campo('Título da seção', p.titulo, function (v) { p.titulo = v; render(); }));
+        d.appendChild(campo('Chamada', p.chamada, function (v) { p.chamada = v; render(); }));
+        d.appendChild(campo('Número da seção (opcional)', p.numero, function (v) { p.numero = v; render(); }));
+        d.appendChild(campoFoto('Foto da seção', p, 'foto'));
+      } else if (p.tipo === 'produto') {
+        d.appendChild(campoSegmento(p));
+        d.appendChild(campo('Categoria', p.categoria, function (v) { p.categoria = v; render(); }));
+        d.appendChild(campo('Nome do produto', p.nome, function (v) { p.nome = v; render(); }));
+        d.appendChild(campo('Referência', p.ref, function (v) { p.ref = v; render(); }));
+        d.appendChild(campo('Descrição', p.descricao, function (v) { p.descricao = v; render(); }, true));
+        d.appendChild(campo('Peças do look (uma por linha: Nome | descrição)', (p.pecas || []).map(function (x) { return (x.nome || '') + ' | ' + (x.descricao || ''); }).join('\n'), function (v) {
+          p.pecas = v.split('\n').map(function (l) {
+            var q = l.split('|');
+            return { nome: (q[0] || '').trim(), descricao: (q[1] || '').trim() };
+          }).filter(function (x) { return x.nome || x.descricao; });
+          render();
+        }, true));
+        d.appendChild(campo('Características (uma por linha)', (p.caracteristicas || []).join('\n'), function (v) {
+          p.caracteristicas = v.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+          render();
+        }, true));
+        d.appendChild(campo('Tamanhos (separados por vírgula)', (p.tamanhos || []).join(', '), function (v) {
+          p.tamanhos = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+          render();
+        }));
+        d.appendChild(campoFoto('Foto do produto', p, 'foto'));
+        d.appendChild(campoFoto('Segunda foto (opcional, aparece ao lado)', p, 'foto2'));
+      } else if (p.tipo === 'carta') {
+        d.appendChild(campo('Título', p.titulo, function (v) { p.titulo = v; render(); }));
+        d.appendChild(campo('Texto (parágrafos separados por linha em branco; {segmentos} = lista dos segmentos)', p.texto, function (v) { p.texto = v; render(); }, true));
+        d.appendChild(campo('Assinatura', p.assinatura, function (v) { p.assinatura = v; render(); }));
+      } else if (p.tipo === 'contracapa') {
+        d.appendChild(campo('Título', p.titulo, function (v) { p.titulo = v; render(); }));
+        d.appendChild(campo('Texto', p.texto, function (v) { p.texto = v; render(); }, true));
+      } else if (p.tipo === 'sumario') {
+        var nota = document.createElement('p');
+        nota.style.cssText = 'font-size:12px;color:rgba(246,241,233,.6);margin:0';
+        nota.textContent = 'O sumário é montado sozinho a partir das seções e dos produtos.';
+        d.appendChild(nota);
+      }
+
+      var mini = document.createElement('div');
+      mini.className = 'mini';
+      var bUp = document.createElement('button'); bUp.type = 'button'; bUp.textContent = '↑ Subir';
+      bUp.addEventListener('click', function () { mover(i, -1); });
+      var bDown = document.createElement('button'); bDown.type = 'button'; bDown.textContent = '↓ Descer';
+      bDown.addEventListener('click', function () { mover(i, 1); });
+      var bDel = document.createElement('button'); bDel.type = 'button'; bDel.textContent = 'Excluir';
+      bDel.addEventListener('click', function () {
+        if (!confirm('Excluir esta página?')) return;
+        dados.paginas.splice(i, 1);
+        render(); montarEditor();
+      });
+      mini.appendChild(bUp); mini.appendChild(bDown); mini.appendChild(bDel);
+      d.appendChild(mini);
+
+      corpo.appendChild(d);
+    });
+
+    var add = document.createElement('div');
+    add.className = 'add';
+    [['produto', '+ Produto'], ['divisoria', '+ Seção'], ['carta', '+ Carta']].forEach(function (par) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = par[1];
+      b.addEventListener('click', function () { adicionar(par[0]); });
+      add.appendChild(b);
+    });
+    corpo.appendChild(add);
+  }
+
+  function mover(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= dados.paginas.length) return;
+    var tmp = dados.paginas[i];
+    dados.paginas[i] = dados.paginas[j];
+    dados.paginas[j] = tmp;
+    render(); montarEditor();
+  }
+
+  function adicionar(tipo) {
+    var segs = dados.loja.segmentos || [];
+    var seg = segs.length ? segs[segs.length - 1] : Revista.SEGMENTOS[0].id;
+    var nova;
+    if (tipo === 'produto') {
+      nova = { tipo: 'produto', segmento: seg, categoria: 'Nova categoria', nome: 'Nome do produto', ref: '', descricao: 'Descrição do produto.', pecas: [], caracteristicas: [], tamanhos: [], foto: '', foto2: '' };
+    } else if (tipo === 'divisoria') {
+      nova = { tipo: 'divisoria', segmento: seg, titulo: 'Nova seção', chamada: '', foto: '' };
+    } else {
+      nova = { tipo: 'carta', titulo: 'Novo texto', texto: '', assinatura: '' };
+    }
+    var pags = dados.paginas;
+    var pos = -1;
+    if (nova.segmento) {
+      for (var i = 0; i < pags.length; i++) if (pags[i].segmento === seg) pos = i;
+    }
+    if (pos < 0) {
+      pos = pags.length;
+      for (var j = 0; j < pags.length; j++) if (pags[j].tipo === 'contracapa') { pos = j; break; }
+    } else {
+      pos = pos + 1;
+    }
+    pags.splice(pos, 0, nova);
+    render(); montarEditor();
+    var vis = Revista.visiveis(dados);
+    var idx = vis.indexOf(nova);
+    if (idx >= 0) irPara(idx);
+  }
+
+  function abrirEditor() {
+    editor.hidden = false;
+    montarEditor();
+  }
+  if (/[?&]editar=1/.test(location.search)) abrirEditor();
+  (function () {
+    var marca = document.querySelector('.marca'), toques = 0, t = 0;
+    if (!marca) return;
+    marca.addEventListener('click', function () {
+      var agora = Date.now();
+      toques = (agora - t < 1200) ? toques + 1 : 1;
+      t = agora;
+      if (toques >= 5) { toques = 0; abrirEditor(); }
+    });
+  })();
+  document.addEventListener('keydown', function (ev) {
+    if (ev.ctrlKey && ev.shiftKey && (ev.key === 'E' || ev.key === 'e')) {
+      ev.preventDefault();
+      editor.hidden = !editor.hidden;
+      if (!editor.hidden) montarEditor();
+    }
+  });
+  document.getElementById('fechar-editor').addEventListener('click', function () { editor.hidden = true; });
+
+  document.getElementById('salvar').addEventListener('click', function () {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(dados));
+      mostrarAviso('Salvo neste navegador');
+    } catch (e) {
+      mostrarAviso('Não foi possível salvar aqui');
+    }
+  });
+
+  document.getElementById('exportar').addEventListener('click', function () {
+    var txt = '/* Revista digital — dados exportados */\nwindow.REVISTA = ' + JSON.stringify(dados, null, 2) + ';\n';
+    var blob = new Blob([txt], { type: 'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dados.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    mostrarAviso('Arquivo dados.js baixado');
+  });
+
+  document.getElementById('restaurar').addEventListener('click', function () {
+    if (!confirm('Voltar aos dados originais do arquivo dados.js?')) return;
+    try { localStorage.removeItem(CHAVE); } catch (e) {}
+    dados = clonar(window.REVISTA);
+    render(); montarEditor();
+    mostrarAviso('Dados originais restaurados');
+  });
+
+  /* ---------- início ---------- */
+  if (dados.loja && dados.loja.corDestaque) {
+    document.documentElement.style.setProperty('--destaque', dados.loja.corDestaque);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
