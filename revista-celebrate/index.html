@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt - Revista Digital Celebrate</title>
+<style>
+body{margin:0;background:#141210;color:#1B1612;font:16px/1.6 system-ui,sans-serif}
+header{background:#1B1612;color:#F6F1E9;padding:20px}
+header b{display:block;font:600 20px Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+header span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9b0a4}
+header a{color:#C2A05A;font-size:13px}
+main{max-width:860px;margin:0 auto;padding:26px 20px 70px;background:#F6F1E9;min-height:100vh}
+h1{font:600 32px/1.1 Georgia,serif;margin:0 0 8px}
+h2{font:600 25px/1.15 Georgia,serif;margin:34px 0 10px;padding-top:16px;border-top:1px solid #ddd3c4}
+h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8C3B2E;margin:24px 0 8px}
+p,li{color:#5E5248}
+code{background:#EDE4D6;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1B1612;color:#F6F1E9;padding:14px;border-radius:8px;overflow:auto;font-size:13px}
+pre code{background:none;color:inherit;padding:0}
+</style></head><body>
+<header><b>Prompt - Revista Digital</b><span>Modelo Celebrate - 29/12/2026</span><div><a href="PROMPT-REVISTA-CELEBRATE.md" download>Baixar o arquivo .md</a></div></header>
+<main id="c">Carregando...</main>
+<script>
+var e=function(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var i=function(s){return e(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')};
+fetch('PROMPT-REVISTA-CELEBRATE.md').then(function(r){return r.text()}).then(function(t){
+var L=t.replace(/\r/g,'').split('\n'),o=[],k=0,code=false,buf=[],li=null;
+function fl(){if(li){o.push('</'+li+'>');li=null}}
+while(k<L.length){var l=L[k];
+if(/^```/.test(l)){if(!code){code=true;buf=[];fl()}else{code=false;o.push('<pre><code>'+e(buf.join('\n'))+'</code></pre>')}k++;continue}
+if(code){buf.push(l);k++;continue}
+if(/^###\s/.test(l)){fl();o.push('<h3>'+i(l.slice(4))+'</h3>');k++;continue}
+if(/^##\s/.test(l)){fl();o.push('<h2>'+i(l.slice(3))+'</h2>');k++;continue}
+if(/^#\s/.test(l)){fl();o.push('<h1>'+i(l.slice(2))+'</h1>');k++;continue}
+if(/^---+\s*$/.test(l)){fl();o.push('<hr>');k++;continue}
+var m=l.match(/^\s*[-*]\s+(.*)$/);
+if(m){if(li!=='ul'){fl();o.push('<ul>');li='ul'}o.push('<li>'+i(m[1])+'</li>');k++;continue}
+var n=l.match(/^\s*\d+\.\s+(.*)$/);
+if(n){if(li!=='ol'){fl();o.push('<ol>');li='ol'}o.push('<li>'+i(n[1])+'</li>');k++;continue}
+if(/^\s*$/.test(l)){fl();k++;continue}
+fl();var p=[l];
+while(k+1<L.length&&!/^\s*$/.test(L[k+1])&&!/^(#|```|---|\s*[-*]\s|\s*\d+\.\s)/.test(L[k+1])){k++;p.push(L[k])}
+o.push('<p>'+i(p.join(' '))+'</p>');k++}
+fl();document.getElementById('c').innerHTML=o.join('\n')+'<p style="margin-top:40px;font-size:12px;letter-spacing:.16em;text-transform:uppercase">Lukpress Comunicacao e Marketing</p>'
+}).catch(function(){document.getElementById('c').innerHTML='<p>Nao foi possivel carregar. <a href="PROMPT-REVISTA-CELEBRATE.md">Abrir o arquivo .md</a>.</p>'});
+</script></body></html>
