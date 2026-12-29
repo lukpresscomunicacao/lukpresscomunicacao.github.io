@@ -10,7 +10,7 @@
 window.REVISTA = {
   loja: {
     nome: "Celebrate",
-    logo: "",                       /* caminho de uma imagem, ex.: "img/logo.png" (vazio = só o nome) */
+    logo: "img/logo-simonelit.jpg",  /* caminho de uma imagem, ex.: "img/logo.png" (vazio = só o nome) */
     edicao: "Coleção",
     temporada: "2026",
     chamada: "Uma coleção que celebra a vida com brilho, leveza e encanto.",

@@ -99,17 +99,20 @@ body{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(13,11,9,.62) 0%,rgba(13,11,9,.10) 34%,rgba(13,11,9,.06) 52%,rgba(13,11,9,.70) 100%);
 }
-.capa .topo{position:relative;z-index:2;padding:70px 64px 0;text-align:center;color:var(--claro)}
+.capa .topo{position:relative;padding:40px 64px 0;text-align:center;color:var(--claro)}
 .capa .masthead{
+  position:relative;z-index:2;
+  mix-blend-mode:screen;
   font-family:'Cormorant Garamond',Georgia,serif;
   font-weight:600;
   line-height:.92;
   letter-spacing:.05em;
   text-transform:uppercase;
 }
-.capa .masthead img{max-height:130px;max-width:640px;margin:0 auto;object-fit:contain}
+.capa .masthead img{max-height:165px;max-width:640px;margin:0 auto;object-fit:contain;filter:brightness(1.5)}
 .capa .edicao{
-  margin:22px 0 0;
+  position:relative;z-index:2;
+  margin:14px 0 0;
   font-size:14px;
   letter-spacing:.36em;
   text-transform:uppercase;
