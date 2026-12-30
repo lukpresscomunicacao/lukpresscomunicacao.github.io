@@ -102,6 +102,7 @@ body{
 .capa .topo{position:relative;padding:40px 64px 0;text-align:center;color:var(--claro)}
 .capa .masthead{
   position:relative;z-index:2;
+  display:inline-block;
   mix-blend-mode:screen;
   font-family:'Cormorant Garamond',Georgia,serif;
   font-weight:600;
@@ -109,7 +110,20 @@ body{
   letter-spacing:.05em;
   text-transform:uppercase;
 }
-.capa .masthead img{max-height:165px;max-width:640px;margin:0 auto;object-fit:contain;filter:brightness(1.7) contrast(1.6)}
+.capa .masthead img{
+  max-height:165px;max-width:640px;margin:0 auto;object-fit:contain;
+  filter:brightness(1.7) contrast(1.6);
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 0 74%,transparent 82%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%,#000 0 74%,transparent 82%);
+}
+.capa .masthead.com-logo::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:83.5%;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);
+  border:2.5px solid rgba(255,255,255,.92);
+  border-radius:50%;
+  pointer-events:none;
+}
 .capa .edicao{
   position:relative;z-index:2;
   margin:14px 0 0;

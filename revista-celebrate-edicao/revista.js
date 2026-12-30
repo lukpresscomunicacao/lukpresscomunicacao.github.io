@@ -92,7 +92,7 @@
       html = '<article class="pagina capa">' +
         '<figure class="foto"><img src="' + R.esc(p.foto || '') + '" alt=""></figure>' +
         '<div class="topo">' +
-          '<div class="masthead"' + (loja.logo ? '' : ' style="font-size:' + R.mastheadSize(tituloCapa) + 'px"') + '>' + mh + '</div>' +
+          '<div class="masthead' + (loja.logo ? ' com-logo' : '') + '"' + (loja.logo ? '' : ' style="font-size:' + R.mastheadSize(tituloCapa) + 'px"') + '>' + mh + '</div>' +
           '<p class="edicao">' + R.esc([loja.edicao, loja.temporada].filter(Boolean).join(' · ')) + '</p>' +
         '</div>' +
         '<div class="base">' +
