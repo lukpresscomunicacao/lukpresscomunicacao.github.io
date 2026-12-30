@@ -85,7 +85,7 @@ function md(txt){
   fechaLista();
   return out.join('\n');
 }
-fetch('PROMPT-PADRAO-REVISTA-DIGITAL.md').then(function(r){ return r.text(); }).then(function(t){
+fetch('PROMPT-PADRAO-REVISTA-DIGITAL.md?v=' + Date.now()).then(function(r){ return r.text(); }).then(function(t){
   document.getElementById('conteudo').innerHTML = md(t) + '<p class="pe">Lukpress Comunicação &amp; Marketing</p>';
 }).catch(function(){
   document.getElementById('conteudo').innerHTML = '<p>Não foi possível carregar o texto. <a href="PROMPT-PADRAO-REVISTA-DIGITAL.md">Abrir o arquivo .md</a>.</p>';
