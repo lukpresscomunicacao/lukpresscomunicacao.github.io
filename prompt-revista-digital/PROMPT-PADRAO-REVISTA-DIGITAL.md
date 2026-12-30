@@ -66,8 +66,7 @@ Regras do comando:
 
 ### Revista Instagram (perfil da loja, sem site)
 - Puxar as fotos dos **posts** do perfil @ informado.
-- Montar a **seleção** (lista de peças com a foto e o link do post) e **mostrar ao
-  cliente antes de publicar**; só publicar depois do "ok".
+- Montar a **seleção** (lista de peças com a foto e o link do post) e **mostrar ao cliente antes de publicar**; só publicar depois do "ok".
 - Peça sem nome no post recebe nome provisório e é confirmada na seleção.
 - O link de cada peça leva ao post ou ao perfil; o botão de WhatsApp leva à loja.
 
