@@ -9,14 +9,14 @@
 
 window.REVISTA = {
   loja: {
-    nome: "Celebrate",
+    nome: "Simonelit",
     logo: "img/logo-simonelit.jpg",  /* caminho de uma imagem, ex.: "img/logo.png" (vazio = só o nome) */
     edicao: "Coleção",
     temporada: "2026",
     chamada: "Uma coleção que celebra a vida com brilho, leveza e encanto.",
     cidade: "Belo Horizonte · MG",
     whatsapp: "553132843022",      /* DDI + DDD + número, só dígitos */
-    mensagem: "Olá! Vi a revista Celebrate e quero saber mais sobre",
+    mensagem: "Olá! Vi a revista Simonelit e quero saber mais sobre",
     instagram: "https://instagram.com/simonelit_loja",
     facebook: "",
     site: "",
@@ -38,13 +38,13 @@ window.REVISTA = {
       assinatura: "soft bloom COLLECTION"
     },
 
-    { tipo: "sumario" },
+    { tipo: "sumario", titulo: "A nova coleção Celebrate" },
 
     {
       tipo: "divisoria",
       segmento: "feminina",
       numero: "01",
-      titulo: "Moda feminina",
+      titulo: "Novidades da Coleção",
       chamada: "Vestidos, macacões, conjuntos e alfaiataria para celebrar cada momento.",
       foto: "img/21-isadora.jpg"
     },

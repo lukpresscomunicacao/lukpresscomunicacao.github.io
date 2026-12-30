@@ -174,7 +174,7 @@
       }
       html = '<article class="pagina sumario">' +
         '<p class="kicker">Sumário</p>' +
-        '<h2 class="titulo">Nesta edição</h2>' +
+        '<h2 class="titulo">' + R.esc(p.titulo || 'Nesta edição') + '</h2>' +
         '<div class="linha"></div>' +
         '<ol>' + itens.map(function (it, n) {
           return '<li><a href="#" data-ir="' + (it.pag - 1) + '">' +
