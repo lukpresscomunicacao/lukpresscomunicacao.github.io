@@ -36,7 +36,7 @@ window.REVISTA = {
   },
 
   paginas: [
-    { tipo: "capa", titulo: "Bella Rocca", foto: "img/capa.jpg" },
+    { tipo: "capa", titulo: "Bella Rocca", foto: "capa.jpg" },
 
     {
       tipo: "carta",
@@ -53,7 +53,7 @@ window.REVISTA = {
       numero: "01",
       titulo: "Liquidação de Verão",
       chamada: "Vestidos, batas e saias com preço de liquidação, enquanto durar o estoque.",
-      foto: "img/13-vitrine.jpg"
+      foto: "13-vitrine.jpg"
     },
 
     {
@@ -67,7 +67,7 @@ window.REVISTA = {
       preco: "R$ 289,90",
       precoAntigo: "",
       desconto: "",
-      foto: "img/01-vestido-paty.jpg"
+      foto: "01-vestido-paty.jpg"
     },
     {
       tipo: "produto",
@@ -80,7 +80,7 @@ window.REVISTA = {
       preco: "R$ 179,90",
       precoAntigo: "",
       desconto: "",
-      foto: "img/02-saia-liberty.jpg"
+      foto: "02-saia-liberty.jpg"
     },
     {
       tipo: "produto",
@@ -91,7 +91,7 @@ window.REVISTA = {
       caracteristicas: ["Crochê", "Alça no pescoço", "Franjas na barra"],
       tamanhos: [],
       preco: "",
-      foto: "img/03-vestido-croche-franjas.jpg"
+      foto: "03-vestido-croche-franjas.jpg"
     },
     {
       tipo: "produto",
@@ -102,7 +102,7 @@ window.REVISTA = {
       caracteristicas: ["Crochê", "Gola alta", "Faixa na cintura"],
       tamanhos: [],
       preco: "",
-      foto: "img/04-vestido-croche-gola.jpg"
+      foto: "04-vestido-croche-gola.jpg"
     },
     {
       tipo: "produto",
@@ -113,7 +113,7 @@ window.REVISTA = {
       caracteristicas: ["Comprimento longo", "Alças finas", "Bordado inglês"],
       tamanhos: [],
       preco: "",
-      foto: "img/05-vestido-bordado.jpg"
+      foto: "05-vestido-bordado.jpg"
     },
     {
       tipo: "produto",
@@ -124,7 +124,7 @@ window.REVISTA = {
       caracteristicas: ["Crochê na parte de cima", "Saia em poá", "Barra em camadas"],
       tamanhos: [],
       preco: "",
-      foto: "img/06-vestido-croche-poa.jpg"
+      foto: "06-vestido-croche-poa.jpg"
     },
     {
       tipo: "produto",
@@ -135,7 +135,7 @@ window.REVISTA = {
       caracteristicas: ["Manga 3/4", "Estampa floral", "Barra arredondada"],
       tamanhos: [],
       preco: "",
-      foto: "img/07-bata-floral.jpg"
+      foto: "07-bata-floral.jpg"
     },
     {
       tipo: "produto",
@@ -146,7 +146,7 @@ window.REVISTA = {
       caracteristicas: ["Manga 3/4", "Estampa exclusiva", "Barra arredondada"],
       tamanhos: [],
       preco: "",
-      foto: "img/08-bata-azulejo.jpg"
+      foto: "08-bata-azulejo.jpg"
     },
     {
       tipo: "produto",
@@ -157,7 +157,7 @@ window.REVISTA = {
       caracteristicas: ["Manga 3/4", "Estampa exclusiva", "Barra arredondada"],
       tamanhos: [],
       preco: "",
-      foto: "img/09-bata-arara.jpg"
+      foto: "09-bata-arara.jpg"
     },
     {
       tipo: "produto",
@@ -168,7 +168,7 @@ window.REVISTA = {
       caracteristicas: ["Manga 3/4", "Estampa exclusiva", "Barra arredondada"],
       tamanhos: [],
       preco: "",
-      foto: "img/10-bata-abacaxi.jpg"
+      foto: "10-bata-abacaxi.jpg"
     },
     {
       tipo: "produto",
@@ -179,7 +179,7 @@ window.REVISTA = {
       caracteristicas: ["Manga 3/4", "Estampa exclusiva", "Barra arredondada"],
       tamanhos: [],
       preco: "",
-      foto: "img/11-bata-arara-azul.jpg"
+      foto: "11-bata-arara-azul.jpg"
     },
 
     {
@@ -188,7 +188,7 @@ window.REVISTA = {
       numero: "02",
       titulo: "Acessórios",
       chamada: "Bonés Bella Rocca em várias cores e frases.",
-      foto: "img/12-bones-2.jpg"
+      foto: "12-bones-2.jpg"
     },
 
     {
@@ -202,8 +202,8 @@ window.REVISTA = {
       preco: "R$ 119,90",
       precoAntigo: "",
       desconto: "",
-      foto: "img/12-bones.jpg",
-      foto2: "img/12-bones-2.jpg"
+      foto: "12-bones.jpg",
+      foto2: "12-bones-2.jpg"
     },
 
     {
