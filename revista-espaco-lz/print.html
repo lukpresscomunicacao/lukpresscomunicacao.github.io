@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaço LZ · Revista Digital (PDF)</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="revista.css">
+<style>
+  html,body{margin:0;padding:0;background:#e9e4dc}
+  .barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;background:#1B1612;color:#F6F1E9}
+  .barra p{margin:0;font-size:13px;line-height:1.4;color:rgba(246,241,233,.8);max-width:640px}
+  .barra button{background:#C2A05A;color:#1B1612;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .barra a{color:#F6F1E9;font-size:13px;text-decoration:underline}
+  :root{--esc:1}
+  .folhas{padding:24px 12px 60px}
+  html.visualizador .folhas{padding-bottom:110px}
+  .folha-impressa{width:calc(210mm * var(--esc));height:calc(280mm * var(--esc));overflow:hidden;margin:0 auto 24px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .folha-impressa .pagina{transform:scale(calc(0.88194 * var(--esc)));transform-origin:top left}
+
+  @page{size:210mm 280mm;margin:0}
+  @media print{
+    :root{--esc:1 !important}
+    html,body{background:#fff}
+    .barra{display:none}
+    .folhas{padding:0}
+    .folha-impressa{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+    .folha-impressa .pagina{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .folha-impressa:last-child{page-break-after:auto;break-after:auto}
+  }
+</style>
+</head>
+<body>
+<div class="barra">
+  <p>Versão para PDF: cada página sai em 210 × 280 mm, sem margens. Toque em <strong>Imprimir / Salvar em PDF</strong> e escolha “Salvar como PDF”.</p>
+  <div style="display:flex;gap:14px;align-items:center">
+    <a href="index.html?revista=1">Voltar à revista</a>
+    <button type="button" onclick="window.print()">Imprimir / Salvar em PDF</button>
+  </div>
+</div>
+<div class="folhas" id="folhas"></div>
+
+<script src="dados.js"></script>
+<script src="revista.js"></script>
+<script>
+(function () {
+  if (window.self !== window.top) document.documentElement.classList.add('visualizador');
+  var dados = window.REVISTA;
+  try {
+    var s = localStorage.getItem('revista-espaco-lz-v1');
+    if (s) { var d = JSON.parse(s); if (d && d.paginas && d.loja) dados = d; }
+  } catch (e) {}
+  if (dados.loja && dados.loja.corDestaque) {
+    document.documentElement.style.setProperty('--destaque', dados.loja.corDestaque);
+  }
+  document.title = (dados.loja.nome || 'Revista') + ' · Revista Digital (PDF)';
+  var htmls = Revista.montar(dados);
+  document.getElementById('folhas').innerHTML = htmls.map(function (h) {
+    return '<div class="folha-impressa">' + h + '</div>';
+  }).join('');
+
+  /* Na tela, a folha de 210 mm é reduzida para caber na largura do aparelho.
+     Na impressão, --esc volta a 1 e cada página sai em 210 x 280 mm. */
+  function ajustarEscala() {
+    var largura = document.documentElement.clientWidth || window.innerWidth || 1024;
+    var esc = Math.min(1, (largura - 24) / 793.7);
+    if (!isFinite(esc) || esc <= 0) esc = 1;
+    document.documentElement.style.setProperty('--esc', String(esc));
+  }
+  window.addEventListener('resize', ajustarEscala);
+  window.addEventListener('orientationchange', ajustarEscala);
+  window.addEventListener('beforeprint', function () {
+    document.documentElement.style.setProperty('--esc', '1');
+  });
+  window.addEventListener('afterprint', ajustarEscala);
+  ajustarEscala();
+})();
+</script>
+</body>
+</html>
